@@ -51,7 +51,7 @@ public class Menu {
                 case 9 -> menutop5scoringplayers();
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
-            System.out.println("Press enter to see menu again.");
+            System.out.println("\nPress enter to see menu again.");
             scanner.nextLine();
             scanner.nextLine();
             System.out.println("\nBasketball Team Roster management menu:\n");
@@ -64,16 +64,19 @@ public class Menu {
     }
 
 
-    public static int menuAddTeam(){
-        System.out.println("What is the name of the team:");
-        String teamname = scanner.nextLine();
-        System.out.println("How many points has this team scored:");
-        int teampoints = scanner.nextInt();
-        System.out.println("How many wins of that team:");
-        int teamwins = scanner.nextInt();
-        System.out.println("How many games has this team lost:");
-        int teamlosses = scanner.nextInt();
-        Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);
+    public static void menuAddTeam(){
+        boolean success;
+        do{
+            System.out.println("What is the name of the team:");
+            String teamname = scanner.nextLine();
+            System.out.println("How many points has this team scored:");
+            int teampoints = scanner.nextInt();
+            System.out.println("How many wins of that team:");
+            int teamwins = scanner.nextInt();
+            System.out.println("How many games has this team lost:");
+            int teamlosses = scanner.nextInt();
+            success = Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);
+        }while(!success);
     }
 
     public static void menuaddteamplayer(){

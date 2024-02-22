@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="the menu function is operational now">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="added function in data file to store team data">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members">
@@ -46,10 +48,10 @@
   <component name="LineStatusTrackerManager">
     <file path="$PROJECT_DIR$/src/Menu.java">
       <ranges>
-        <range start1="24" end1="25" start2="24" end2="25" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="66" end1="67" start2="66" end2="76" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="136" end1="148" start2="145" end2="145" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-        <range start1="149" end1="155" start2="146" end2="146" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="53" end1="54" start2="53" end2="54" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="66" end1="76" start2="66" end2="79" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="155" end1="167" start2="158" end2="158" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="168" end1="174" start2="159" end2="159" changelist="64db79db-28a3-42c0-b272-17b983571207" />
       </ranges>
     </file>
   </component>
@@ -62,22 +64,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233GroupProject/src/Main.java",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233GroupProject/src/Main.java&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -95,7 +97,7 @@
       <updated>1708390522310</updated>
       <workItem from="1708390523642" duration="1008000" />
       <workItem from="1708539948087" duration="498000" />
-      <workItem from="1708540527059" duration="16584000" />
+      <workItem from="1708540527059" duration="18714000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -137,7 +139,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708578715415</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="added function in data file to store team data">
+      <option name="closed" value="true" />
+      <created>1708581832906</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1708581832906</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -160,6 +170,7 @@
     <MESSAGE value="started the menu option function" />
     <MESSAGE value="Changes by group members" />
     <MESSAGE value="the menu function is operational now" />
-    <option name="LAST_COMMIT_MESSAGE" value="the menu function is operational now" />
+    <MESSAGE value="added function in data file to store team data" />
+    <option name="LAST_COMMIT_MESSAGE" value="added function in data file to store team data" />
   </component>
 </project>

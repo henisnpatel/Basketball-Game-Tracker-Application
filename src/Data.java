@@ -1,9 +1,14 @@
 import java.util.HashMap;
 import java.util.ArrayList;
 public class Data {
-    HashMap<String, ArrayList<String>> ams = new HashMap<>();
-    HashMap<String, String[]> teamstats = new HashMap<>();
-    public static void storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses){
+    public static HashMap<String, ArrayList<String>> ams = new HashMap<>();
+    public static HashMap<String, int[]> teams = new HashMap<>();
+    public static boolean storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses){
+        int[] teamstats = {teampoints, teamwins, teamlosses};
+        teams.put(teamname, teamstats);
+
+        System.out.println("Stored");
+        return true;
     }
     public static void storeplayerdata(String playername, int playerbirthdate, int playernumber, int playerpoints){
     }
