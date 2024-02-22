@@ -153,25 +153,7 @@ etc etc etc, we can keep going for each of these
  */
 
 
-    public static String optMessage = """
-            Store and access teams, team stats, and players
-            """;
 
-    static {
-        StringBuilder sb = new StringBuilder();
-        sb.append(optMessage);
-        for (int i = 0; i < menuoptions.size(); i++) {
-            sb.append(String.format("\t%d. %s\n", i, menuoptions.get(i)));
-        }
-        optMessage = sb.toString();
-    }
-
-    public static void menuloop() {
-        System.out.println(optMessage);
-
-    }
-
-}
 //    public static void AddAGame(){
 //        Scanner scanner = new Scanner(System.in);
 //    }
