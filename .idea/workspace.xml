@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="started the menu option function">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="the menu function is operational now">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members">
@@ -47,15 +46,10 @@
   <component name="LineStatusTrackerManager">
     <file path="$PROJECT_DIR$/src/Menu.java">
       <ranges>
-        <range start1="4" end1="4" start2="4" end2="11" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="5" end1="6" start2="12" end2="12" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="8" end1="9" start2="14" end2="14" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="10" end1="11" start2="15" end2="15" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="13" end1="21" start2="17" end2="26" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="22" end1="23" start2="27" end2="105" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="54" end1="66" start2="136" end2="136" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-        <range start1="67" end1="73" start2="137" end2="137" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-        <range start1="122" end1="155" start2="186" end2="186" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="24" end1="25" start2="24" end2="25" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="66" end1="67" start2="66" end2="76" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="136" end1="148" start2="145" end2="145" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="149" end1="155" start2="146" end2="146" changelist="64db79db-28a3-42c0-b272-17b983571207" />
       </ranges>
     </file>
   </component>
@@ -101,7 +95,7 @@
       <updated>1708390522310</updated>
       <workItem from="1708390523642" duration="1008000" />
       <workItem from="1708539948087" duration="498000" />
-      <workItem from="1708540527059" duration="14122000" />
+      <workItem from="1708540527059" duration="16584000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -135,7 +129,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708545233048</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="the menu function is operational now">
+      <option name="closed" value="true" />
+      <created>1708578715415</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1708578715415</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -157,6 +159,7 @@
     <MESSAGE value="created all the files" />
     <MESSAGE value="started the menu option function" />
     <MESSAGE value="Changes by group members" />
-    <option name="LAST_COMMIT_MESSAGE" value="Changes by group members" />
+    <MESSAGE value="the menu function is operational now" />
+    <option name="LAST_COMMIT_MESSAGE" value="the menu function is operational now" />
   </component>
 </project>

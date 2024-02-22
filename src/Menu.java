@@ -22,7 +22,7 @@ public class Menu {
         menuoptions.add("See the team's stats");
         menuoptions.add("See the team player stats");
         menuoptions.add("How many teams are there");
-        menuoptions.add("View the highest scoring team");
+        menuoptions.add("View team with most wins");
         menuoptions.add("Top 5 most scoring players of that winning team");
     }
 
@@ -64,10 +64,29 @@ public class Menu {
     }
 
 
-    public static void menuAddTeam(){
+    public static int menuAddTeam(){
+        System.out.println("What is the name of the team:");
+        String teamname = scanner.nextLine();
+        System.out.println("How many points has this team scored:");
+        int teampoints = scanner.nextInt();
+        System.out.println("How many wins of that team:");
+        int teamwins = scanner.nextInt();
+        System.out.println("How many games has this team lost:");
+        int teamlosses = scanner.nextInt();
+        Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);
     }
 
     public static void menuaddteamplayer(){
+        System.out.println("What is the name of the team:");
+        String playername = scanner.nextLine();
+        System.out.println("How many points has this team scored:");
+        int playerbirthdate = scanner.nextInt();
+        System.out.println("How many wins of that team:");
+        int playernumber = scanner.nextInt();
+        System.out.println("How many games has this team lost:");
+        int playerpoints = scanner.nextInt();
+        Data.storeplayerdata(playername, playerbirthdate, playernumber, playerpoints);
+
     }
 
     public static void menuviewteamlist(){
