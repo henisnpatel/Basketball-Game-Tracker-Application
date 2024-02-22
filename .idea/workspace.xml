@@ -4,12 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="started the menu option function">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
-    </list>
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Newer commit" />
     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
     <list id="636cb33e-36b6-42ee-b76a-835d66fb3833" name="Changes by henis" comment="">
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
@@ -46,18 +41,6 @@
     &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
   }
 }</component>
-  <component name="LineStatusTrackerManager">
-    <file path="$PROJECT_DIR$/src/Menu.java">
-      <ranges>
-        <range start1="24" end1="25" start2="24" end2="25" changelist="636cb33e-36b6-42ee-b76a-835d66fb3833" />
-        <range start1="66" end1="67" start2="66" end2="76" changelist="636cb33e-36b6-42ee-b76a-835d66fb3833" />
-        <range start1="70" end1="70" start2="79" end2="89" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="135" end1="136" start2="154" end2="155" changelist="636cb33e-36b6-42ee-b76a-835d66fb3833" />
-        <range start1="153" end1="153" start2="172" end2="173" changelist="636cb33e-36b6-42ee-b76a-835d66fb3833" />
-        <range start1="154" end1="155" start2="174" end2="174" changelist="636cb33e-36b6-42ee-b76a-835d66fb3833" />
-      </ranges>
-    </file>
-  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -134,7 +117,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708545233048</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Newer commit">
+      <option name="closed" value="true" />
+      <created>1708581377621</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1708581377621</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -156,6 +147,7 @@
     <MESSAGE value="created all the files" />
     <MESSAGE value="started the menu option function" />
     <MESSAGE value="Changes by group members" />
-    <option name="LAST_COMMIT_MESSAGE" value="Changes by group members" />
+    <MESSAGE value="Newer commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="Newer commit" />
   </component>
 </project>
