@@ -2,25 +2,107 @@ import java.lang.reflect.Array;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.ArrayList;
-public class Menu {
 
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: February 29th, 2024
+ * Tutorial: 04
+ */
+
+public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
 
-
     public static final ArrayList<String> menuoptions = new ArrayList<>();
-
     static {
         menuoptions.add("Exit");
-        menuoptions.add("Would you like to add a game");
-        menuoptions.add("Would you like to add a team to the roster");
-        menuoptions.add("Would you like to see the team with the most wins");
-        menuoptions.add("Would you like to see a list of the teams");
-        menuoptions.add("Would you like to see a list of the players in a team");
-        menuoptions.add("Would you like to seee a team's stats");
-        menuoptions.add("Would you like to see the stats of a previous game");
-        menuoptions.add("Exit");
+        menuoptions.add("Add a basketball team");
+        menuoptions.add("Add a player for the team roster");
+        menuoptions.add("View list of the teams");
+        menuoptions.add("View list of the players in a team");
+        menuoptions.add("See the team's stats");
+        menuoptions.add("See the team player stats");
+        menuoptions.add("How many teams are there");
+        menuoptions.add("View the highest scoring team");
+        menuoptions.add("Top 5 most scoring players of that winning team");
     }
-/*
+
+    public static void displaymenu() {
+        System.out.println("\nBasketball Team Roster management menu:\n");
+        for (int i=0; i < menuoptions.size(); i++) {
+            System.out.println("\t" + (i) + ". " + menuoptions.get(i));
+        }
+        int choice = scanner.nextInt();
+        while (choice != 0) {
+            if(choice>0 && choice<menuoptions.size()){
+                System.out.printf("Selected option %d. %s\n", choice, menuoptions.get(choice));
+                System.out.println("Press enter to continue");
+                scanner.nextLine();
+                scanner.nextLine();
+            }
+            switch (choice) {
+                case 1 -> menuAddTeam();
+                case 2 -> menuaddteamplayer();
+                case 3 -> menuviewteamlist();
+                case 4 -> menuteamplayerlist();
+                case 5 -> menuviewteamstats();
+                case 6 -> menuviewteamplayerstats();
+                case 7 -> menunumberofteams();
+                case 8 -> menuhighestscoringteam();
+                case 9 -> menutop5scoringplayers();
+                default -> System.out.printf("Option %d not recognized!\n", choice);
+            }
+            System.out.println("Press enter to see menu again.");
+            scanner.nextLine();
+            scanner.nextLine();
+            System.out.println("\nBasketball Team Roster management menu:\n");
+            for (int i = 0; i < menuoptions.size(); i++) {
+                System.out.println("\t" + (i) + ". " + menuoptions.get(i));
+            }
+            choice = scanner.nextInt();
+        }
+        System.out.println("Thanks for using this menu program.");
+    }
+
+
+    public static void menuAddTeam(){
+    }
+
+    public static void menuaddteamplayer(){
+    }
+
+    public static void menuviewteamlist(){
+    }
+
+    public static void menuteamplayerlist(){
+    }
+
+    public static void menuviewteamstats(){
+    }
+
+    public static void menuviewteamplayerstats(){
+    }
+
+    public static void menunumberofteams(){
+    }
+
+    public static void menuhighestscoringteam(){
+    }
+
+    public static void menutop5scoringplayers(){
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+    /*
 overall layout idea
 --would oyu like to add a team to the roster
 sub options:
@@ -120,35 +202,3 @@ public static void addtohashmap(String team){
     
 }
 */
-
-
-/*
-overall layout idea
---would oyu like to add a team to the roster
-sub options:
-        --name player, and some extra details
---would you like to add a player to a team
-sub options:
-        --team they would like to be added to
---would you like to remove a player from a team
-sub options:
-        --team from which they are leaving and being added to (might add some extra options
-(for this i was thinking that we can add a feature where players can
-switch teams while still holding their previous stats)
-
---would you like to add a game played
-sub options:
-        would you like to update individual player stats and team stats?
-                **add all the shi from the participation 3**
-(individual player stats should only be updated after a game is played)
-
---would you like to check the stats of a player or a team
-sub options:
-        would you like to check the stats of a player
-                *add options for points, 3s, freethrows etc*
-or
-        would you like to check the stats of a team
-                **add options for team*
-etc etc etc, we can keep going for each of these
-
- */
