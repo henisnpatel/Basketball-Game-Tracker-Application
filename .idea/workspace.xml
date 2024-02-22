@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="I can store the team now">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="I can check if team is already stored.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
@@ -84,7 +84,8 @@
       <updated>1708390522310</updated>
       <workItem from="1708390523642" duration="1008000" />
       <workItem from="1708539948087" duration="498000" />
-      <workItem from="1708540527059" duration="20979000" />
+      <workItem from="1708540527059" duration="21288000" />
+      <workItem from="1708619727707" duration="3556000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -150,7 +151,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708583875282</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="I can check if team is already stored.">
+      <option name="closed" value="true" />
+      <created>1708586478094</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1708586478094</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -175,6 +184,7 @@
     <MESSAGE value="added function in data file to store team data" />
     <MESSAGE value="Changes by group members" />
     <MESSAGE value="I can store the team now" />
-    <option name="LAST_COMMIT_MESSAGE" value="I can store the team now" />
+    <MESSAGE value="I can check if team is already stored." />
+    <option name="LAST_COMMIT_MESSAGE" value="I can check if team is already stored." />
   </component>
 </project>

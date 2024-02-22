@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class Menu {
     public static final Scanner scanner = new Scanner(System.in);
 
-    public static final ArrayList<String> menuoptions = new ArrayList<>();
+    private static final ArrayList<String> menuoptions = new ArrayList<>();
     static {
         menuoptions.add("Exit");
         menuoptions.add("Add a basketball team");
@@ -31,12 +31,13 @@ public class Menu {
         for (int i=0; i < menuoptions.size(); i++) {
             System.out.println("\t" + (i) + ". " + menuoptions.get(i));
         }
-        int choice = scanner.nextInt();
+        String option = scanner.nextLine();
+        int choice = Integer.parseInt(option);
         while (choice != 0) {
             if(choice>0 && choice<menuoptions.size()){
                 System.out.printf("Selected option %d. %s%n", choice, menuoptions.get(choice));
                 System.out.println("Press enter to continue...");
-                Object enter = scanner.nextLine();
+                scanner.nextLine();
             }
             switch (choice) {
                 case 1 -> menuAddTeam();
@@ -50,13 +51,14 @@ public class Menu {
                 case 9 -> menutop5scoringplayers();
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
-            System.out.println("\nPress enter to see menu again.");
+            System.out.println("Press enter to see menu again...");
             scanner.nextLine();
             System.out.println("\nBasketball Team Roster management menu:\n");
             for (int i = 0; i < menuoptions.size(); i++) {
                 System.out.println("\t" + (i) + ". " + menuoptions.get(i));
             }
-            choice = scanner.nextInt();
+            option = scanner.nextLine();
+            choice = Integer.parseInt(option);
         }
         System.out.println("Thanks for using this menu program.");
     }
@@ -64,18 +66,25 @@ public class Menu {
 
     public static void menuAddTeam(){
         boolean success;
+        String teamname;
+        int teampoints;
+        int teamwins;
+        int teamlosses;
         do{
             System.out.println("What is the name of the team:");
-            String teamname = scanner.nextLine();
+            teamname = scanner.nextLine().trim();
             System.out.println("How many points has this team scored:");
-            int teampoints = scanner.nextInt();
+            teampoints = scanner.nextInt();
+            scanner.nextLine();
             System.out.println("How many wins of that team:");
-            int teamwins = scanner.nextInt();
+            teamwins = scanner.nextInt();
+            scanner.nextLine();
             System.out.println("How many games has this team lost:");
-            int teamlosses = scanner.nextInt();
+            teamlosses = scanner.nextInt();
+            scanner.nextLine();
             success = Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);
             if (!success){
-                System.out.println("Team already exists.");
+                System.out.println("Team already exists. Try Again.\n");
             }
         }while(!success);
     }
