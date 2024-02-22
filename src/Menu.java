@@ -90,14 +90,51 @@ public class Menu {
     }
 
     public static void menuaddteamplayer(){
+        boolean success;
+        boolean quit;
+        int teamwins;
+        int teamlosses;
+        do{
+            System.out.println("What is the name of the team you would like to add the player to:");
+            String teamname = scanner.nextLine().trim();
+            if (Data.DoesTeamNameExist(teamname)){
+                System.out.println("What is this player's name?:");
+                String playername = scanner.nextLine();
+                if (Data.DoesPlayerNameExist(playername)){
+
+                }
+            }
+            else{
+                System.out.println("This team does not exist would you like to retype it?:");
+                String YesOrNo = scanner.nextLine();
+                if (YesOrNo == 'No'){
+                    quit = true
+                }
+            }
+
+
+//            System.out.println("How many wins of that team:");
+//            teamwins = scanner.nextInt();
+//            scanner.nextLine();
+//            System.out.println("How many games has this team lost:");
+//            teamlosses = scanner.nextInt();
+//            scanner.nextLine();
+            if (!success && !quit){
+                System.out.println("Team already exists. Try Again.\n");
+            }
+        }while(!success);
 
     }
 
     public static void menuviewteamlist(){
+        System.out.println("The team names in the system are: ");
+        for (String key : Data.teams.keySet()) {
+            System.out.println(key);
 
     }
 
     public static void menuteamplayerlist(){
+        System.out.println("WHat team would you like to see");
     }
 
     public static void menuviewteamstats(){
@@ -106,7 +143,7 @@ public class Menu {
     public static void menuviewteamplayerstats(){
     }
 
-    public static void menunumberofteams(){
+    public static void menulistofteams(){
     }
 
     public static void menuhighestscoringteam(){
