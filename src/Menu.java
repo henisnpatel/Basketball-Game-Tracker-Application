@@ -68,9 +68,20 @@ public class Menu {
     }
 
     public static void menuaddteamplayer(){
+        System.out.println("What is the name of the team:");
+        String playername = scanner.nextLine();
+        System.out.println("How many points has this team scored:");
+        int playerbirthdate = scanner.nextInt();
+        System.out.println("How many wins of that team:");
+        int playernumber = scanner.nextInt();
+        System.out.println("How many games has this team lost:");
+        int playerpoints = scanner.nextInt();
+        Data.storeplayerdata(playername, playerbirthdate, playernumber, playerpoints);
+
     }
 
     public static void menuviewteamlist(){
+
     }
 
     public static void menuteamplayerlist(){
@@ -90,7 +101,6 @@ public class Menu {
 
     public static void menutop5scoringplayers(){
     }
-
 }
 
 
