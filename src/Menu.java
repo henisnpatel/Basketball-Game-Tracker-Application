@@ -90,6 +90,7 @@ public class Menu {
     }
 
     public static void menuviewteamlist(){
+
     }
 
     public static void menuteamplayerlist(){
@@ -109,7 +110,6 @@ public class Menu {
 
     public static void menutop5scoringplayers(){
     }
-
 }
 
 
