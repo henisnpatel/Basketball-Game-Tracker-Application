@@ -10,7 +10,7 @@ import java.util.ArrayList;
  */
 
 public class Menu {
-    private static final Scanner scanner = new Scanner(System.in);
+    public static final Scanner scanner = new Scanner(System.in);
 
     public static final ArrayList<String> menuoptions = new ArrayList<>();
     static {
@@ -34,10 +34,9 @@ public class Menu {
         int choice = scanner.nextInt();
         while (choice != 0) {
             if(choice>0 && choice<menuoptions.size()){
-                System.out.printf("Selected option %d. %s\n", choice, menuoptions.get(choice));
-                System.out.println("Press enter to continue");
-                scanner.nextLine();
-                scanner.nextLine();
+                System.out.printf("Selected option %d. %s%n", choice, menuoptions.get(choice));
+                System.out.println("Press enter to continue...");
+                Object enter = scanner.nextLine();
             }
             switch (choice) {
                 case 1 -> menuAddTeam();
@@ -52,7 +51,6 @@ public class Menu {
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
             System.out.println("\nPress enter to see menu again.");
-            scanner.nextLine();
             scanner.nextLine();
             System.out.println("\nBasketball Team Roster management menu:\n");
             for (int i = 0; i < menuoptions.size(); i++) {
@@ -76,19 +74,13 @@ public class Menu {
             System.out.println("How many games has this team lost:");
             int teamlosses = scanner.nextInt();
             success = Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);
+            if (!success){
+                System.out.println("Team already exists.");
+            }
         }while(!success);
     }
 
     public static void menuaddteamplayer(){
-        System.out.println("What is the name of the team:");
-        String playername = scanner.nextLine();
-        System.out.println("How many points has this team scored:");
-        int playerbirthdate = scanner.nextInt();
-        System.out.println("How many wins of that team:");
-        int playernumber = scanner.nextInt();
-        System.out.println("How many games has this team lost:");
-        int playerpoints = scanner.nextInt();
-        Data.storeplayerdata(playername, playerbirthdate, playernumber, playerpoints);
 
     }
 

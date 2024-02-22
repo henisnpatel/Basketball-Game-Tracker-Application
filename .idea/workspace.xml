@@ -4,15 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="added function in data file to store team data">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="I can store the team now">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
-    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members">
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
-    </list>
+    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -45,16 +42,6 @@
     &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
   }
 }</component>
-  <component name="LineStatusTrackerManager">
-    <file path="$PROJECT_DIR$/src/Menu.java">
-      <ranges>
-        <range start1="53" end1="54" start2="53" end2="54" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="66" end1="76" start2="66" end2="79" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="155" end1="167" start2="158" end2="158" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-        <range start1="168" end1="174" start2="159" end2="159" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-      </ranges>
-    </file>
-  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -97,7 +84,7 @@
       <updated>1708390522310</updated>
       <workItem from="1708390523642" duration="1008000" />
       <workItem from="1708539948087" duration="498000" />
-      <workItem from="1708540527059" duration="18714000" />
+      <workItem from="1708540527059" duration="20979000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -147,7 +134,23 @@
       <option name="project" value="LOCAL" />
       <updated>1708581832906</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Changes by group members">
+      <option name="closed" value="true" />
+      <created>1708583851004</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1708583851004</updated>
+    </task>
+    <task id="LOCAL-00008" summary="I can store the team now">
+      <option name="closed" value="true" />
+      <created>1708583875282</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1708583875282</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -168,9 +171,10 @@
     <MESSAGE value="Initial commit" />
     <MESSAGE value="created all the files" />
     <MESSAGE value="started the menu option function" />
-    <MESSAGE value="Changes by group members" />
     <MESSAGE value="the menu function is operational now" />
     <MESSAGE value="added function in data file to store team data" />
-    <option name="LAST_COMMIT_MESSAGE" value="added function in data file to store team data" />
+    <MESSAGE value="Changes by group members" />
+    <MESSAGE value="I can store the team now" />
+    <option name="LAST_COMMIT_MESSAGE" value="I can store the team now" />
   </component>
 </project>
