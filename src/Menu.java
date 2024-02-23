@@ -134,10 +134,39 @@ public class Menu {
     }
 
     public static void menuviewteamlist(){
-
+        if (Data.teams.isEmpty()) {
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }
+        else{
+            System.out.println("Here is the list of all the Basketball Teams in the system:");
+            for (String key : Data.teams.keySet()) {
+                System.out.println("--" + key);
+            }
+        }
+        System.out.print("\n");
     }
 
     public static void menuteamplayerlist(){
+        System.out.println("Which team would you like to see the player roster for? (if you would like to see the list of teams press enter):");
+        String teamname = scanner.nextLine();
+        if (teamname.isEmpty() && !Data.teams.isEmpty()){
+            menuviewteamlist();
+            System.out.println("Which team would you like to see the player roster for?");
+            String teamname1 = scanner.nextLine();
+            if (Data.DoesTeamNameExist(teamname1)){
+                System.out.println(Data.teams.get(teamname1));
+            }
+            else{
+                System.out.println("There is no team of such name in the system, please go back to the menu and ");
+            }
+        }
+        else if (Data.teams.isEmpty()){
+            menuviewteamlist();
+        }
+        else{
+
+        }
+
     }
 
     public static void menuviewteamplayerstats(){

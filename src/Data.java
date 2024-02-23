@@ -4,7 +4,7 @@ import java.util.Set;
 
 public class Data {
     public static final HashMap<String, ArrayList<String>> teamplayers = new HashMap<>();
-    private static final HashMap<String, int[]> teams = new HashMap<>();
+    public static final HashMap<String, int[]> teams = new HashMap<>();
 
     public static ArrayList<String> roster = new ArrayList<>();
 
