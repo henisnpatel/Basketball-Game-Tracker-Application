@@ -24,7 +24,7 @@ public class Data {
         }
         return false;
     }
-    public static boolean storeplayerdata(String playername, int playerbirthdate, int playernumber, int playerpoints, int playerfreethrows, int playerballpossesion){
+    public static boolean storeplayerdata(String playername, int playerage, int playerpoints, int player3pointers, int playerfreethrows, int playerballpossesion){
         return true;
     }
     public static boolean DoesTeamNameExist(String teamname){
