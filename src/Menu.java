@@ -10,7 +10,7 @@ import java.util.ArrayList;
  */
 
 public class Menu {
-    public static final Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = new Scanner(System.in);
 
     private static final ArrayList<String> menuoptions = new ArrayList<>();
     static {
@@ -19,11 +19,12 @@ public class Menu {
         menuoptions.add("Add a player for the team roster");
         menuoptions.add("View list of the teams");
         menuoptions.add("View list of the players in a team");
-        menuoptions.add("See the team's stats");
         menuoptions.add("See the team player stats");
         menuoptions.add("How many teams are there");
         menuoptions.add("View team with most wins");
-        menuoptions.add("Top 5 most scoring players of that winning team");
+        menuoptions.add("Top 5 most scoring players");
+        menuoptions.add("Players nearing retirement like over the age of 35");
+        menuoptions.add("Rookie players, under the age of 25");
     }
 
     public static void displaymenu() {
@@ -44,11 +45,10 @@ public class Menu {
                 case 2 -> menuaddteamplayer();
                 case 3 -> menuviewteamlist();
                 case 4 -> menuteamplayerlist();
-                case 5 -> menuviewteamstats();
-                case 6 -> menuviewteamplayerstats();
-                case 7 -> menunumberofteams();
-                case 8 -> menuhighestscoringteam();
-                case 9 -> menutop5scoringplayers();
+                case 5 -> menuviewteamplayerstats();
+                case 6 -> menunumberofteams();
+                case 7 -> menuhighestscoringteam();
+                case 8 -> menutop5scoringplayers();
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
             System.out.println("Press enter to see menu again...");
@@ -87,20 +87,98 @@ public class Menu {
                 System.out.println("Team already exists. Try Again.\n");
             }
         }while(!success);
+        System.out.println("Stored a new team.\n");
     }
 
     public static void menuaddteamplayer(){
+        boolean success1;
+        String playername;
+        String teamname;
+        int playerpoints;
+        int player3pointers;
+        int playerfreethrows;
+        int playerage;
+        int playerballpossesion;
+        do{
+            System.out.println("What is the name of the team with the player you want to add:");
+            teamname = scanner.nextLine().trim();
+            if (Data.DoesTeamNameExist(teamname)){
+                do {
+                    System.out.println("Name of the player:");
+                    playername = scanner.nextLine();
+                    System.out.println("What is the age of the player:");
+                    playerage = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.println("How many points has the player scored:");
+                    playerpoints = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.println("How many 3 pointers has the player made:");
+                    player3pointers = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.println("How many freethrows has the player made:");
+                    playerfreethrows = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.println("What is the ball possesion percentage of the player:");
+                    playerballpossesion = scanner.nextInt();
+                    scanner.nextLine();
+                    success1 = Data.storeplayerinteam(teamname, playername);
+                    if (!success1)
+                        System.out.println("Player already exists. Try Again.\n");
+                }while(!success1);
+            }else{
+                System.out.println("Team does not exist. Please make team first then try again.");
+            }
+        }while(!success1);
+
+
+
+
+
+
+
+        boolean success;
+        boolean quit;
+        int teamwins;
+        int teamlosses;
+        do{
+            System.out.println("What is the name of the team you would like to add the player to:");
+            String teamname = scanner.nextLine().trim();
+            if (Data.DoesTeamNameExist(teamname)){
+                System.out.println("What is this player's name?:");
+                String playername = scanner.nextLine();
+                if (Data.DoesPlayerNameExist(playername)){
+
+                }
+            }
+            else{
+                System.out.println("This team does not exist would you like to retype it?:");
+                String YesOrNo = scanner.nextLine();
+                if (YesOrNo == 'No'){
+                    quit = true
+                }
+            }
+
+
+//            System.out.println("How many wins of that team:");
+//            teamwins = scanner.nextInt();
+//            scanner.nextLine();
+//            System.out.println("How many games has this team lost:");
+//            teamlosses = scanner.nextInt();
+//            scanner.nextLine();
+            if (!success && !quit){
+                System.out.println("Team already exists. Try Again.\n");
+            }
+        }while(!success);
 
     }
+
+
 
     public static void menuviewteamlist(){
 
     }
 
     public static void menuteamplayerlist(){
-    }
-
-    public static void menuviewteamstats(){
     }
 
     public static void menuviewteamplayerstats(){

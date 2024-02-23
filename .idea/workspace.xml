@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="I can check if team is already stored.">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Made the pausing feature working properly">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
@@ -85,7 +85,8 @@
       <workItem from="1708390523642" duration="1008000" />
       <workItem from="1708539948087" duration="498000" />
       <workItem from="1708540527059" duration="21288000" />
-      <workItem from="1708619727707" duration="3556000" />
+      <workItem from="1708619727707" duration="8995000" />
+      <workItem from="1708662630061" duration="697000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -159,7 +160,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708586478094</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Made the pausing feature working properly">
+      <option name="closed" value="true" />
+      <created>1708623874415</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1708623874415</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -185,6 +194,7 @@
     <MESSAGE value="Changes by group members" />
     <MESSAGE value="I can store the team now" />
     <MESSAGE value="I can check if team is already stored." />
-    <option name="LAST_COMMIT_MESSAGE" value="I can check if team is already stored." />
+    <MESSAGE value="Made the pausing feature working properly" />
+    <option name="LAST_COMMIT_MESSAGE" value="Made the pausing feature working properly" />
   </component>
 </project>
