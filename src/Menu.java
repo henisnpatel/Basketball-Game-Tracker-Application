@@ -8,6 +8,7 @@ import java.util.ArrayList;
  * Date: February 29th, 2024
  * Tutorial: 04
  */
+//Newest commit
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
