@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Newer commit" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Most functions done" />
     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -220,6 +220,7 @@
     <MESSAGE value="Made the pausing feature working properly" />
     <MESSAGE value="started on the add team player function" />
     <MESSAGE value="Newer commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="Newer commit" />
+    <MESSAGE value="Most functions done" />
+    <option name="LAST_COMMIT_MESSAGE" value="Most functions done" />
   </component>
 </project>
