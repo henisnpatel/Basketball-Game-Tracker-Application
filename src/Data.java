@@ -11,7 +11,6 @@ public class Data {
         if (!teams.containsKey(teamname)) {
             int[] teamstat = {teampoints, teamwins, teamlosses};
             teams.put(teamname, teamstat);
-            teams.put()
             return true;
         }
         return false;
@@ -32,14 +31,6 @@ public class Data {
     }
     public static boolean DoesTeamHavePlayers(String teamname){
         return (teamplayers.containsKey(teamname));
-    }
-    public static void PrintTeamPlayers(String teamname){
-        ArrayList<String> List = Data.teamplayers.get(teamname);
-        System.out.println("The names of the players on this team are:");
-        for (int x = 0; x < List.size(); x++){
-            System.out.println("--" + List.get(x));
-        }
-
     }
 
 

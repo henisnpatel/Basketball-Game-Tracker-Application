@@ -153,53 +153,49 @@ public class Menu {
             menuviewteamlist();
             System.out.println("Which team would you like to see the player roster for?");
             String teamname1 = scanner.nextLine();
-            if (Data.DoesTeamNameExist(teamname1)){
-                PrintTeamPlayers(teamname1);
-            }
-            else{
-                System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
-            }
+            PrintTeamPlayers(teamname1);
         }
         else if (Data.teams.isEmpty()){
             menuviewteamlist();
         }
-        else if ((teamlist.equals("no") || teamlist.equals("No"))){
+        else if ((teamlist.equals("no") || teamlist.equals("No")) && !(Data.teams.isEmpty())){
             System.out.println("Which team would you like to see the player roster for?");
             String teamname = scanner.nextLine();
-            if (Data.DoesTeamNameExist(teamname)) {
-                if (Data.DoesTeamHavePlayers(teamname)){
-                    PrintTeamPlayers(teamname);
-                }
-                else{
-                    System.out.println("This team has no players added to it, please go back to the menu and add them");
-                }
-
-            }
-            else {
-                System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
-            }
+            PrintTeamPlayers(teamname);
         }
 
     }
 
     public static void menuviewteamplayerstats(){
+        //are we going to account for duplicate names?
     }
 
     public static void menunumberofteams(){
+        //we can combine this with a different function
     }
 
     public static void menuhighestscoringteam(){
+
     }
 
     public static void menutop5scoringplayers(){
     }
     public static void PrintTeamPlayers(String teamname){
-        ArrayList<String> List = Data.teamplayers.get(teamname);
-        System.out.println("The names of the players on this team are:");
-        for (int x = 0; x < List.size(); x++){
-            System.out.println("--" + List.get(x));
+        if (Data.DoesTeamNameExist(teamname)) {
+            if (Data.DoesTeamHavePlayers(teamname)){
+                ArrayList<String> List = Data.teamplayers.get(teamname);
+                System.out.println("The names of the players on this team are:");
+                for (String s : List) {
+                    System.out.println("--" + s);
+                }
+            }
+            else{
+                System.out.println("This team has no players added to it, please go back to the menu and add them");
+            }
         }
-
+        else {
+            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
+        }
     }
 }
 
