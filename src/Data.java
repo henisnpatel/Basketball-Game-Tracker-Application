@@ -34,6 +34,9 @@ public class Data {
         players.put(playername, playerstat);
         return true;
     }
+    public static boolean DoesTeamHavePlayers(String teamname){
+        return teamplayers.containsKey(teamname);
+    }
 
 
     /*public static boolean DoesPlayerNameExist(String playername) {
