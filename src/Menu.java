@@ -60,7 +60,7 @@ public class Menu {
                 case 2 -> menuaddteamplayer();
                 case 3 -> menuviewteamlist();
                 case 4 -> menuteamplayerlist();
-                case 5 -> menuviewteamplayerstats();
+                case 5 -> menuTopFivePlayers();
                 case 6 -> menuTeamWinLossRatios();
                 case 7 -> menuhighestscoringteam();
                 case 8 -> menutop5scoringplayers();
@@ -177,8 +177,14 @@ public class Menu {
                     for (int i = 0; i < Player_format.length(); i++){
                         Player_sep += "-";
                     }
-                    System.out.println("Here is the list of all the players in their teams:\n");
-
+                    System.out.println("Here is the list of all the players in the team and their stats:\n");
+                    System.out.println(Player_HEADER );
+                    System.out.println(Player_sep);
+//                    for (String name : Data.teams.keySet()) {
+//                        int[] values = Data.teams.get(name);
+//                        System.out.printf(TEAM_FORMAT, name, values[0], values[1], values[2]);
+//                        System.out.println("\n");
+//                    } ***********CHANGE WITH HENIS***********  (problem is he separated the team and player hashset, makes it a lil inefficient)
 
 //                    ArrayList<String> List = Data.teamplayers.get(teamname);
 //                    System.out.println("The names of the players on this team are:");
@@ -186,15 +192,17 @@ public class Menu {
 //                        System.out.println("--" + s);
 
                 }
-            } else {
-                System.out.println("This team has no players added to it, please go back to the menu and add them");
+                else {
+                    System.out.println("This team has no players added to it, please go back to the menu and add them");
+                }
+            }
+            else {
+                System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
             }
         }
         else {
-            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
-        else{
-        System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
     }
 
 
@@ -215,14 +223,26 @@ public class Menu {
 //        }
 
 
-    }
-    public static void menuviewteamplayerstats(){
+
+    public static void menuTopFivePlayers(){
+        String teamname;
+        if (!Data.teams.isEmpty()) {
+            if (!Data.teamplayers.isEmpty()){
+
+            }
+            else{
+                System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
+            }
+        }
+        else{
+            System.out.println("**There are currently no teams or players in the system, please go back to the menu to add some**");
+        }
     }
 
     public static void menuTeamWinLossRatios(){
         if (!Data.teams.isEmpty()){
             System.out.println("Here is the list of all the teams:\n");
-            System.out.println(HEADER);
+            System.out.println("Team");
             System.out.println(TEAM_SEP);
             for (String name: Data.teams.keySet()){
                 System.out.println(name);
@@ -234,6 +254,7 @@ public class Menu {
     }
 
     public static void menuhighestscoringteam(){
+
     }
 
     public static void menutop5scoringplayers(){
