@@ -1,5 +1,3 @@
-import java.lang.reflect.Array;
-import java.util.HashMap;
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -11,8 +9,17 @@ import java.util.ArrayList;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
+    private static final String TEAM_FORMAT = "%-10s\t%-6s\t%-4s\t%-6s";
+    private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Points", "Wins","Losses");
+    private static String TEAM_SEP = "";
+    static {
+        for (int i = 0; i<HEADER.length(); i++){
+            TEAM_SEP += "-";
+        }
+    }
 
     private static final ArrayList<String> menuoptions = new ArrayList<>();
+
     static {
         menuoptions.add("Exit");
         menuoptions.add("Add a basketball team");
@@ -29,13 +36,13 @@ public class Menu {
 
     public static void displaymenu() {
         System.out.println("\nBasketball Team Roster management menu:\n");
-        for (int i=0; i < menuoptions.size(); i++) {
+        for (int i = 0; i < menuoptions.size(); i++) {
             System.out.println("\t" + (i) + ". " + menuoptions.get(i));
         }
         String option = scanner.nextLine();
         int choice = Integer.parseInt(option);
         while (choice != 0) {
-            if(choice>0 && choice<menuoptions.size()){
+            if (choice > 0 && choice < menuoptions.size()) {
                 System.out.printf("Selected option %d. %s%n", choice, menuoptions.get(choice));
                 System.out.println("Press enter to continue...");
                 scanner.nextLine();
@@ -64,13 +71,13 @@ public class Menu {
     }
 
 
-    public static void menuAddTeam(){
+    public static void menuAddTeam() {
         boolean success;
         String teamname;
         int teampoints;
         int teamwins;
         int teamlosses;
-        do{
+        do {
             System.out.println("What is the name of the team:");
             teamname = scanner.nextLine().trim();
             System.out.println("How many points has this team scored:");
@@ -83,10 +90,10 @@ public class Menu {
             teamlosses = scanner.nextInt();
             scanner.nextLine();
             success = Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);
-            if (!success){
+            if (!success) {
                 System.out.println("Team already exists. Try Again.\n");
             }
-        }while(!success);
+        } while (!success);
         System.out.println("Stored a new team.\n");
     }
 
@@ -103,7 +110,7 @@ public class Menu {
         teamname = scanner.nextLine().trim();
         if (Data.DoesTeamNameExist(teamname)) {
             do {
-                System.out.println("Name of the player:");
+                System.out.println("Full name of the player:");
                 playername = scanner.nextLine().trim();
                 System.out.println("What is the age of the player:");
                 playerage = scanner.nextInt();
@@ -124,7 +131,7 @@ public class Menu {
                 if (success1) {
                     Data.storeplayerdata(playername, playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion);
                 } else if (!success1) {
-                System.out.println("Player already exists. Try Again.\n");
+                    System.out.println("Player already exists. Try Again.\n");
                 }
             } while (!success1);
             System.out.println("Stored player in specified team");
@@ -132,14 +139,54 @@ public class Menu {
             System.out.println("Team does not exist. Please make team first then try again.");
         }
     }
+    public static void menuviewteamlist() {
+        if (Data.teams.isEmpty()){
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        } else{
+            System.out.println("Here is the list of all the teams with their stats:\n");
+            System.out.println(HEADER);
+            System.out.println(TEAM_SEP);
+            for(String name: Data.teams.keySet()){
+                int [] values = Data.teams.get(name);
+                System.out.printf(TEAM_FORMAT, name, values[0], values[1], values[2]);
+                System.out.println("\n");
+            }
+        }
+    }
 
-    public static void menuviewteamlist(){
+    public static void menuteamplayerlist() {
+        /*System.out.println("Would like you to see our list of teams? (Type yes or no)");
+        String teamlist = scanner.nextLine();
+        if ((teamlist.equals("yes") || teamlist.equals("Yes")) && !(Data.teams.isEmpty())) {
+            menuviewteamlist();
+            System.out.println("Which team would you like to see the player roster for?");
+            String teamname1 = scanner.nextLine();
+            PrintTeamPlayers(teamname1);
+        } else if (Data.teams.isEmpty()) {
+            menuviewteamlist();
+        } else if ((teamlist.equals("no") || teamlist.equals("No")) && !(Data.teams.isEmpty())){
+            System.out.println("Which team would you like to see the player roster for?");
+            String teamname = scanner.nextLine();
+            PrintTeamPlayers(teamname);
+        }*/
 
     }
 
-    public static void menuteamplayerlist(){
-    }
-
+    /*public static void PrintTeamPlayers(String teamname) {
+        if (Data.DoesTeamNameExist(teamname)) {
+            if (Data.DoesTeamHavePlayers(teamname)) {
+                ArrayList<String> List = Data.teamplayers.get(teamname);
+                System.out.println("The names of the players on this team are:");
+                for (String s : List) {
+                    System.out.println("--" + s);
+                }
+            } else {
+                System.out.println("This team has no players added to it, please go back to the menu and add them");
+            }
+        } else {
+            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
+        }
+    }*/
     public static void menuviewteamplayerstats(){
     }
 
@@ -151,6 +198,7 @@ public class Menu {
 
     public static void menutop5scoringplayers(){
     }
+
 }
 
 

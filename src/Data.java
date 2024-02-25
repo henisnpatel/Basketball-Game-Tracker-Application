@@ -1,12 +1,11 @@
 import java.util.HashMap;
 import java.util.ArrayList;
-import java.util.Set;
-
+import java.util.HashSet;
 public class Data {
-    public static final HashMap<String, ArrayList<String>> teamplayers = new HashMap<>();
-    private static final HashMap<String, int[]> teams = new HashMap<>();
+    public static final HashMap<String, HashSet<String>> teamplayers = new HashMap<>();
+    public static final HashMap<String, int[]> teams = new HashMap<>();
+    public static final HashMap<String, int[]> players = new HashMap<>();
 
-    public static ArrayList<String> roster = new ArrayList<>();
 
     public static boolean storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses) {
         if (!teams.containsKey(teamname)) {
@@ -16,19 +15,24 @@ public class Data {
         }
         return false;
     }
+    public static boolean DoesTeamNameExist(String teamname){
+        return (teams.containsKey(teamname));
+    }
     public static boolean storeplayerinteam(String teamname, String playername) {
-        if (!teamplayers.containsValue(playername)){
-            roster.add(playername);
-            teamplayers.put(teamname, roster);
+        HashSet<String> teamroster = teamplayers.get(teamname);
+        if (teamroster == null) {
+            teamroster = new HashSet<>();
+        }
+        if (teamroster.add(playername)){
+            teamplayers.put(teamname, teamroster);
             return true;
         }
         return false;
     }
     public static boolean storeplayerdata(String playername, int playerage, int playerpoints, int player3pointers, int playerfreethrows, int playerballpossesion){
+        int[] playerstat = {playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion};
+        players.put(playername, playerstat);
         return true;
-    }
-    public static boolean DoesTeamNameExist(String teamname){
-        return (teams.containsKey(teamname));
     }
 
 
