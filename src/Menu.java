@@ -247,11 +247,21 @@ public class Menu {
             for (String name: Data.teams.keySet()){
                 System.out.println(name);
             }
+            for (String name: Data.teams.keySet()){ // for every team in the system
+                ArrayList List = new Data.teams.get(name)) ArrayList; //save the value (the value is an array) into a list (can be array or array list or whatever)
+                int WinLossRatio = List[1] / List[2] // so from the list of data of the team, position 1 and 2 in the list is the wins and losses respectively, so we basically just dividing the two to get the value
+            }
         }
         else{
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
     }
+
+    /*Teams             Win-to-Loss-Ratio       Win Percentage       Loss Percentage
+    -----------------------------
+    Lakers              70:9
+    Bulls
+     */
 
     public static void menuhighestscoringteam(){
 

@@ -4,13 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="The view team list is working now">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="player list modification with Rehan 2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
-    <list id="1267cace-c118-4141-baa7-b54291da815e" name="Changes by rehanahmed" comment="" />
+    <list id="1267cace-c118-4141-baa7-b54291da815e" name="Changes by rehanahmed" comment="">
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -195,7 +195,23 @@
       <option name="project" value="LOCAL" />
       <updated>1708838024902</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="player list modification with Rehan">
+      <option name="closed" value="true" />
+      <created>1708845478016</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1708845478016</updated>
+    </task>
+    <task id="LOCAL-00015" summary="player list modification with Rehan 2">
+      <option name="closed" value="true" />
+      <created>1708846568957</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1708846568957</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -225,6 +241,8 @@
     <MESSAGE value="started on the add team player function" />
     <MESSAGE value="Cleaned up the add player mess" />
     <MESSAGE value="The view team list is working now" />
-    <option name="LAST_COMMIT_MESSAGE" value="The view team list is working now" />
+    <MESSAGE value="player list modification with Rehan" />
+    <MESSAGE value="player list modification with Rehan 2" />
+    <option name="LAST_COMMIT_MESSAGE" value="player list modification with Rehan 2" />
   </component>
 </project>
