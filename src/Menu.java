@@ -155,20 +155,53 @@ public class Menu {
     }
 
     public static void menuteamplayerlist() {
-        /*System.out.println("Would like you to see our list of teams? (Type yes or no)");
-        String teamlist = scanner.nextLine();
-        if ((teamlist.equals("yes") || teamlist.equals("Yes")) && !(Data.teams.isEmpty())) {
-            menuviewteamlist();
-            System.out.println("Which team would you like to see the player roster for?");
-            String teamname1 = scanner.nextLine();
-            PrintTeamPlayers(teamname1);
-        } else if (Data.teams.isEmpty()) {
-            menuviewteamlist();
-        } else if ((teamlist.equals("no") || teamlist.equals("No")) && !(Data.teams.isEmpty())){
-            System.out.println("Which team would you like to see the player roster for?");
-            String teamname = scanner.nextLine();
-            PrintTeamPlayers(teamname);
-        }*/
+
+//        else if (!Data.teams.containsKey(teamname)){
+//            System.out.println("This team does not exist, please make this team first then add players");
+//        } else {
+//
+//            PrintTeamPlayers(teamname);
+//        }
+//
+//        String teamname;
+//        System.out.println("Which team's roster would you like to see");
+//        teamname = scanner.nextLine();
+//
+//
+//        if (Data.teams.isEmpty()){
+//            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+//        }
+//        if (Data.DoesTeamNameExist(teamname)) {
+//            if (Data.DoesTeamHavePlayers(teamname)) {
+//                ArrayList<String> List = Data.teamplayers.get(teamname);
+//                System.out.println("The names of the players on this team are:");
+//                for (String s : List) {
+//                    System.out.println("--" + s);
+//                }
+//            }
+//            else {
+//                System.out.println("This team has no players added to it, please go back to the menu and add them");
+//            }
+//        }
+//        else {
+//            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
+//        }
+
+
+//        System.out.println("Would like you to see our list of teams? (Type yes or no)");
+//        String teamlist = scanner.nextLine();
+//        if ((teamlist.equals("yes") || teamlist.equals("Yes")) && !(Data.teams.isEmpty())) {
+//            menuviewteamlist();
+//            System.out.println("Which team would you like to see the player roster for?");
+//            String teamname1 = scanner.nextLine();
+//            PrintTeamPlayers(teamname1);
+//        } else if (Data.teams.isEmpty()) {
+//            menuviewteamlist();
+//        } else if ((teamlist.equals("no") || teamlist.equals("No")) && !(Data.teams.isEmpty())){
+//            System.out.println("Which team would you like to see the player roster for?");
+//            String teamname = scanner.nextLine();
+//            PrintTeamPlayers(teamname);
+//        }
 
     }
 

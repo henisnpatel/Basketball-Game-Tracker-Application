@@ -4,13 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Cleaned up the add player mess">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="The view team list is working now">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
-    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
+    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members">
+      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -43,6 +44,19 @@
     &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
   }
 }</component>
+  <component name="LineStatusTrackerManager">
+    <file path="$PROJECT_DIR$/src/Menu.java">
+      <ranges>
+        <range start1="29" end1="30" start2="29" end2="30" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="55" end1="56" start2="55" end2="56" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="157" end1="169" start2="157" end2="162" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="170" end1="171" start2="163" end2="204" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="174" end1="175" start2="207" end2="208" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="188" end1="189" start2="221" end2="222" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="192" end1="193" start2="225" end2="226" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+      </ranges>
+    </file>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -89,7 +103,7 @@
       <workItem from="1708619727707" duration="8995000" />
       <workItem from="1708662630061" duration="2923000" />
       <workItem from="1708666810468" duration="37000" />
-      <workItem from="1708806025100" duration="9160000" />
+      <workItem from="1708806025100" duration="12733000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -187,7 +201,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708666829077</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="The view team list is working now">
+      <option name="closed" value="true" />
+      <created>1708838024902</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1708838024902</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -216,6 +238,7 @@
     <MESSAGE value="Made the pausing feature working properly" />
     <MESSAGE value="started on the add team player function" />
     <MESSAGE value="Cleaned up the add player mess" />
-    <option name="LAST_COMMIT_MESSAGE" value="Cleaned up the add player mess" />
+    <MESSAGE value="The view team list is working now" />
+    <option name="LAST_COMMIT_MESSAGE" value="The view team list is working now" />
   </component>
 </project>
