@@ -2,10 +2,8 @@ import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.HashSet;
 public class Data {
-    public static final HashMap<String, HashSet<String>> teamplayers = new HashMap<>();
+    public static final HashMap<String, HashMap<String, int[]>> teamplayers = new HashMap<>();
     public static final HashMap<String, int[]> teams = new HashMap<>();
-    public static final HashMap<String, int[]> players = new HashMap<>();
-
 
     public static boolean storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses) {
         if (!teams.containsKey(teamname)) {
@@ -18,22 +16,25 @@ public class Data {
     public static boolean DoesTeamNameExist(String teamname){
         return (teams.containsKey(teamname));
     }
-    public static boolean storeplayerinteam(String teamname, String playername) {
-        HashSet<String> teamroster = teamplayers.get(teamname);
-        if (teamroster == null) {
-            teamroster = new HashSet<>();
+    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int playerpoints, int player3pointers, int playerfreethrows, int playerballpossesion) {
+        HashMap<String, int[]> players = teamplayers.get(teamname);
+        if (players == null) {
+            players = new HashMap<>();
         }
-        if (teamroster.add(playername)){
-            teamplayers.put(teamname, teamroster);
+        if (players.containsKey(playername)) {
+            return false;
+        } else {
+            int[] playerstat = {playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion};
+            players.put(playername, playerstat);
+            teamplayers.put(teamname, players);
             return true;
         }
-        return false;
     }
-    public static boolean storeplayerdata(String playername, int playerage, int playerpoints, int player3pointers, int playerfreethrows, int playerballpossesion){
-        int[] playerstat = {playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion};
-        players.put(playername, playerstat);
-        return true;
-    }
+    /*public static boolean DoesTeamHavePlayers(String teamname){
+        return (teamplayers.containsKey(teamname));
+    }*/
+
+
 
 
     /*public static boolean DoesPlayerNameExist(String playername) {

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
     private static final String TEAM_FORMAT = "%-10s\t%-6s\t%-4s\t%-6s";
-    private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Points", "Wins","Losses");
+    private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Points", "Wins", "Losses");
     private static String TEAM_SEP = "";
     static {
         for (int i = 0; i<HEADER.length(); i++){
@@ -26,12 +26,11 @@ public class Menu {
         menuoptions.add("Add a player for the team roster");
         menuoptions.add("View list of the teams");
         menuoptions.add("View list of the players in a team");
-        menuoptions.add("See the team player stats");
-        menuoptions.add("How many teams are there");
+        menuoptions.add("View specific player stats");
+        menuoptions.add("Whats the ranking of the teams based on win/loss ratios");
         menuoptions.add("View team with most wins");
         menuoptions.add("Top 5 most scoring players");
-        menuoptions.add("Players nearing retirement like over the age of 35");
-        menuoptions.add("Rookie players, under the age of 25");
+        menuoptions.add("See number of rookie players and number of players nearing retirement");
     }
 
     public static void displaymenu() {
@@ -56,6 +55,7 @@ public class Menu {
                 case 6 -> menunumberofteams();
                 case 7 -> menuhighestscoringteam();
                 case 8 -> menutop5scoringplayers();
+                case 9 -> menuplayeragecategory();
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
             System.out.println("Press enter to see menu again...");
@@ -98,7 +98,7 @@ public class Menu {
     }
 
     public static void menuaddteamplayer() {
-        boolean success1;
+        boolean success;
         String playername;
         String teamname;
         int playerpoints;
@@ -127,14 +127,12 @@ public class Menu {
                 System.out.println("What is the ball possesion percentage of the player:");
                 playerballpossesion = scanner.nextInt();
                 scanner.nextLine();
-                success1 = Data.storeplayerinteam(teamname, playername);
-                if (success1) {
-                    Data.storeplayerdata(playername, playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion);
-                } else if (!success1) {
+                success = Data.storeplayerinteam(teamname, playername, playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion);
+                if (!success) {
                     System.out.println("Player already exists. Try Again.\n");
                 }
-            } while (!success1);
-            System.out.println("Stored player in specified team");
+            } while (!success);
+            System.out.println("Stored player in specified team\n");
         } else {
             System.out.println("Team does not exist. Please make team first then try again.");
         }
@@ -156,52 +154,89 @@ public class Menu {
 
     public static void menuteamplayerlist() {
 
-//        else if (!Data.teams.containsKey(teamname)){
-//            System.out.println("This team does not exist, please make this team first then add players");
-//        } else {
-//
-//            PrintTeamPlayers(teamname);
-//        }
-//
-//        String teamname;
-//        System.out.println("Which team's roster would you like to see");
-//        teamname = scanner.nextLine();
-//
-//
-//        if (Data.teams.isEmpty()){
-//            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
-//        }
-//        if (Data.DoesTeamNameExist(teamname)) {
-//            if (Data.DoesTeamHavePlayers(teamname)) {
-//                ArrayList<String> List = Data.teamplayers.get(teamname);
-//                System.out.println("The names of the players on this team are:");
-//                for (String s : List) {
-//                    System.out.println("--" + s);
-//                }
-//            }
-//            else {
-//                System.out.println("This team has no players added to it, please go back to the menu and add them");
-//            }
-//        }
-//        else {
-//            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
-//        }
+
+        /*String teamname;
+        System.out.println("Which team's roster would you like to see");
+        teamname = scanner.nextLine();
+        if (!Data.teams.isEmpty()) {
+            if (Data.DoesTeamNameExist(teamname)) {
+                if (Data.DoesTeamHavePlayers(teamname)) {
+                    int x = 4 + teamname.length();
+                    String Player_format = String.format("%%-%ds\t%%-5s\t%%-3s\t%%-3s\t%%-4s", x);
+                    String Player_HEADER = String.format(Player_format, "Player","Age", "Points", "Three-Pointers", "Free-throw", "Ball-posession (%)");
+                    String Player_sep = "";
+                    for (int i = 0; i < Player_format.length(); i++){
+                        Player_sep += "-";
+                    }
+                    System.out.println("Here is the list of all the players in their teams:\n");
 
 
-//        System.out.println("Would like you to see our list of teams? (Type yes or no)");
-//        String teamlist = scanner.nextLine();
-//        if ((teamlist.equals("yes") || teamlist.equals("Yes")) && !(Data.teams.isEmpty())) {
-//            menuviewteamlist();
-//            System.out.println("Which team would you like to see the player roster for?");
-//            String teamname1 = scanner.nextLine();
-//            PrintTeamPlayers(teamname1);
-//        } else if (Data.teams.isEmpty()) {
-//            menuviewteamlist();
-//        } else if ((teamlist.equals("no") || teamlist.equals("No")) && !(Data.teams.isEmpty())){
-//            System.out.println("Which team would you like to see the player roster for?");
-//            String teamname = scanner.nextLine();
-//            PrintTeamPlayers(teamname);
-//        }
+//                    ArrayList<String> List = Data.teamplayers.get(teamname);
+//                    System.out.println("The names of the players on this team are:");
+//                    for (String s : List) {
+//                        System.out.println("--" + s);
+
+                }
+            } else {
+                System.out.println("This team has no players added to it, please go back to the menu and add them");
+            }
+        }
+        else {
+            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
+        }
+        else{
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }*/
+
+
+
+
+        /*else if (!Data.teams.containsKey(teamname)){
+            System.out.println("This team does not exist, please make this team first then add players");
+        } else {
+
+            PrintTeamPlayers(teamname);
+        }
+
+        String teamname;
+        System.out.println("Which team's roster would you like to see");
+        teamname = scanner.nextLine();
+
+
+        if (Data.teams.isEmpty()){
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }
+        if (Data.DoesTeamNameExist(teamname)) {
+            if (Data.DoesTeamHavePlayers(teamname)) {
+                ArrayList<String> List = Data.teamplayers.get(teamname);
+                System.out.println("The names of the players on this team are:");
+                for (String s : List) {
+                    System.out.println("--" + s);
+                }
+            }
+            else {
+                System.out.println("This team has no players added to it, please go back to the menu and add them");
+            }
+        }
+        else {
+            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
+        }*/
+
+
+        /*System.out.println("Would like you to see our list of teams? (Type yes or no)");
+        String teamlist = scanner.nextLine();
+        if ((teamlist.equals("yes") || teamlist.equals("Yes")) && !(Data.teams.isEmpty())) {
+            menuviewteamlist();
+            System.out.println("Which team would you like to see the player roster for?");
+            String teamname1 = scanner.nextLine();
+            PrintTeamPlayers(teamname1);
+        } else if (Data.teams.isEmpty()) {
+            menuviewteamlist();
+        } else if ((teamlist.equals("no") || teamlist.equals("No")) && !(Data.teams.isEmpty())){
+            System.out.println("Which team would you like to see the player roster for?");
+            String teamname = scanner.nextLine();
+            PrintTeamPlayers(teamname);
+        }*/
 
     }
 
@@ -220,7 +255,7 @@ public class Menu {
             System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
         }
     }*/
-    public static void menuviewteamplayerstats(){
+    public static void menuviewplayerstats(){
     }
 
     public static void menunumberofteams(){
@@ -230,6 +265,8 @@ public class Menu {
     }
 
     public static void menutop5scoringplayers(){
+    }
+    public static void menuplayeragecategory(){
     }
 
 }
