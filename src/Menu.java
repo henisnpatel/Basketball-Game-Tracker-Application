@@ -195,16 +195,26 @@ public class Menu {
     public static void menuviewteamplayerstats(){
     }
 
-    public static void menuteamwinpercent() { // ******NEED TO FIX***** it only ranks 2 out of 3 or 4 out of 5, need to fix
-        HashMap<Double, String> ReverseMap = new HashMap<>();
+    public static void menuteamwinpercent() {
+        HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
+        double ratio = 0;
         if (!Data.teams.isEmpty()) {
             for (String teamnames : Data.teams.keySet()) {
                 int[] teamstats = Data.teams.get(teamnames);
                 int tie = teamstats[0];
                 int win = teamstats[1];
                 int loss = teamstats[2];
-                double ratio = (double) win / (tie + win + loss);
-                ReverseMap.put(ratio, teamnames);
+                if ((tie + win + loss) != 0){
+                    ratio = (double) win / (tie + win + loss);
+                }
+                ArrayList<String> teamsList;
+                if (ReverseMap.containsKey(ratio)){
+                    teamsList = ReverseMap.get(ratio);
+                } else {
+                    teamsList = new ArrayList<>();
+                }
+                teamsList.add(teamnames);
+                ReverseMap.put(ratio, teamsList);
             }
             List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
             sortedKeys.sort(Double::compareTo);
@@ -213,15 +223,17 @@ public class Menu {
             System.out.println(TEAM_SEPERATE);
             for (int x = (sortedKeys.size()); x > 0; x--){
                 Double doublenum = sortedKeys.get(x - 1);
-                int[] finalstatslist = Data.teams.get(ReverseMap.get(doublenum));
-                int gamesplayed = finalstatslist[1] + finalstatslist[0] + finalstatslist[2];
-                System.out.printf(TEAMSTATS_FORMAT, (sortedKeys.size()+1) - x, ReverseMap.get(doublenum), finalstatslist[1], gamesplayed, doublenum);
-                System.out.println("\n");
+                for (String team : ReverseMap.get(doublenum)){
+                    int[] finalstatslist = Data.teams.get(team);
+                    int gamesplayed = finalstatslist[1] + finalstatslist[0] + finalstatslist[2];
+                    System.out.printf(TEAMSTATS_FORMAT, (sortedKeys.size()+1) - x, team, finalstatslist[1], gamesplayed, doublenum);
+                    System.out.println("\n");
+                }
             }
         } else {
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
-    } // ******NEED TO FIX***** it only ranks 2 out of 3 or 4 out of 5, need to fix
+    }
 
 
 
@@ -229,6 +241,17 @@ public class Menu {
     }
 
     public static void menumostscoringplayers(){
+        if (!Data.teams.isEmpty()){
+            if (!Data.teamplayers.isEmpty()){
+                for (String teamname : Data.teamplayers.keySet()){
+//                    for
+                }
+            }else{
+                System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
+            }
+        } else{
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }
 
 
     }
