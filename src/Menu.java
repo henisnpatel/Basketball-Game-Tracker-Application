@@ -36,6 +36,15 @@ public class Menu {
         }
     }
 
+    private static final String PLAYERPOINTFORMAT = "%-6s\t%-10s\t%-6s";
+    private static final String HEADERPOINT = String.format(PLAYERPOINTFORMAT, "Ranking", "Player", "Points");
+    private static String POINT_SEPERATE = "";
+    static {
+        for (int i = 0; i<HEADERPOINT.length(); i++){
+            POINT_SEPERATE += "-";
+        }
+    }
+
     private static final ArrayList<String> menuoptions = new ArrayList<>();
 
     static {
@@ -197,7 +206,7 @@ public class Menu {
 
     public static void menuteamwinpercent() {
         HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
-        double ratio = 0;
+        double ratio;
         if (!Data.teams.isEmpty()) {
             for (String teamnames : Data.teams.keySet()) {
                 int[] teamstats = Data.teams.get(teamnames);
@@ -206,6 +215,9 @@ public class Menu {
                 int loss = teamstats[2];
                 if ((tie + win + loss) != 0){
                     ratio = (double) win / (tie + win + loss);
+                }
+                else{
+                    ratio = 0;
                 }
                 ArrayList<String> teamsList;
                 if (ReverseMap.containsKey(ratio)){
@@ -218,7 +230,7 @@ public class Menu {
             }
             List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
             sortedKeys.sort(Double::compareTo);
-            System.out.println("Here is the ranking of all the teams with their stats:\n");
+            System.out.println("Here is the ranking of all the teams with their win ratios:\n");
             System.out.println(HEADERSTATS);
             System.out.println(TEAM_SEPERATE);
             for (int x = (sortedKeys.size()); x > 0; x--){
@@ -240,11 +252,36 @@ public class Menu {
     public static void menuhighestscoringteam(){
     }
 
-    public static void menumostscoringplayers(){
+    public static void menumostscoringplayers(){ // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
         if (!Data.teams.isEmpty()){
             if (!Data.teamplayers.isEmpty()){
+                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
                 for (String teamname : Data.teamplayers.keySet()){
-//                    for
+                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){
+                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
+                        int points = (2 * statlist[1]) + (3 * statlist[2]) + statlist[2];
+                        ArrayList<String> playerList;
+                        if (ReversePlayerMap.containsKey(points)){
+                            playerList = ReversePlayerMap.get(points);
+                        } else {
+                            playerList = new ArrayList<>();
+                        }
+                        playerList.add(playername);
+                        ReversePlayerMap.put(points, playerList);
+                    }
+
+                }
+                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
+                sortedKeys.sort(Integer::compareTo);
+                System.out.println("Here is the ranking of all the players according to their points:\n");
+                System.out.println(HEADERPOINT);
+                System.out.println(POINT_SEPERATE);
+                for (int x = (sortedKeys.size()); x > 0; x--){
+                    Integer Integernum = sortedKeys.get(x - 1);
+                    for (String player : ReversePlayerMap.get(Integernum)){
+                        System.out.printf(PLAYERPOINTFORMAT, (sortedKeys.size()+1) - x, player, Integernum);
+                        System.out.println("\n");
+                    }
                 }
             }else{
                 System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
@@ -256,9 +293,10 @@ public class Menu {
 
     }
     public static void menuplayeragecategory(){
+
     }
 
-}
+} // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
 
 
     /*
