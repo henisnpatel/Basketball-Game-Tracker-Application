@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
     private static final String PLAYER_FORMAT = "%-14s\t%-3s\t%-6s\t%-9s\t%-10s\t%-8s";
-    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername", "Age", "Points", "3Pointers", "Freethrows", "Ballposs");
+    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername", "Age", "2Pointers", "3Pointers", "Freethrows", "Ballposs");
     private static String PLAYER_SEP = "";
     static {
         for (int i = 0; i<PLAYER_HEADER.length(); i++){
@@ -20,7 +20,7 @@ public class Menu {
         }
     }
     private static final String TEAM_FORMAT = "%-10s\t%-6s\t%-4s\t%-6s";
-    private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Points", "Wins", "Losses");
+    private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Ties", "Wins", "Losses");
     private static String TEAM_SEP = "";
     static {
         for (int i = 0; i<HEADER.length(); i++){
@@ -28,7 +28,7 @@ public class Menu {
         }
     }
     private static final String TEAMSTATS_FORMAT = "%-4s\t%-10s\t%-6s\t%-4s\t%-6s";
-    private static final String HEADERSTATS = String.format(TEAMSTATS_FORMAT, "Ranking", "Team", "Wins", "Losses", "Ratio");
+    private static final String HEADERSTATS = String.format(TEAMSTATS_FORMAT, "Ranking", "Team", "Wins", "Games", "Ratio");
     private static String TEAM_SEPERATE = "";
     static {
         for (int i = 0; i<HEADERSTATS.length(); i++){
@@ -45,9 +45,9 @@ public class Menu {
         menuoptions.add("View list of the teams");
         menuoptions.add("View list of the players in a team");
         menuoptions.add("View specific player stats");
-        menuoptions.add("Whats the ranking of the teams based on win/loss ratios");
+        menuoptions.add("Whats the ranking of the teams based on win percentage");
         menuoptions.add("View team with most wins");
-        menuoptions.add("Top 5 most scoring players");
+        menuoptions.add("Whats the ranking of the most scoring players");
         menuoptions.add("See number of rookie players and number of players nearing retirement");
     }
 
@@ -70,9 +70,9 @@ public class Menu {
                 case 3 -> menuviewteamlist();
                 case 4 -> menuteamplayerlist();
                 case 5 -> menuviewteamplayerstats();
-                case 6 -> menuteamwinlossratios();
+                case 6 -> menuteamwinpercent();
                 case 7 -> menuhighestscoringteam();
-                case 8 -> menutop5scoringplayers();
+                case 8 -> menumostscoringplayers();
                 case 9 -> menuplayeragecategory();
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
@@ -98,7 +98,7 @@ public class Menu {
         do {
             System.out.println("What is the name of the team:");
             teamname = scanner.nextLine().trim();
-            System.out.println("How many points has this team scored:");
+            System.out.println("How games has this team tied:");
             teampoints = scanner.nextInt();
             scanner.nextLine();
             System.out.println("How many wins of that team:");
@@ -133,7 +133,7 @@ public class Menu {
                 System.out.println("What is the age of the player:");
                 playerage = scanner.nextInt();
                 scanner.nextLine();
-                System.out.println("How many points has the player scored:");
+                System.out.println("How many 2 pointers has this player made");
                 playerpoints = scanner.nextInt();
                 scanner.nextLine();
                 System.out.println("How many 3 pointers has the player made:");
@@ -195,45 +195,42 @@ public class Menu {
     public static void menuviewteamplayerstats(){
     }
 
-    public static void menuteamwinlossratios() {
+    public static void menuteamwinpercent() { // ******NEED TO FIX***** it only ranks 2 out of 3 or 4 out of 5, need to fix
         HashMap<Double, String> ReverseMap = new HashMap<>();
         if (!Data.teams.isEmpty()) {
             for (String teamnames : Data.teams.keySet()) {
                 int[] teamstats = Data.teams.get(teamnames);
+                int tie = teamstats[0];
                 int win = teamstats[1];
                 int loss = teamstats[2];
-                if (loss != 0) {
-                    double ratio = (double) win / loss;
-                    ReverseMap.put(ratio, teamnames);
-                }
-                else{
-                    double ratio = 100;
-                    ReverseMap.put(ratio, teamnames);
-                }
+                double ratio = (double) win / (tie + win + loss);
+                ReverseMap.put(ratio, teamnames);
             }
             List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
             sortedKeys.sort(Double::compareTo);
             System.out.println("Here is the ranking of all the teams with their stats:\n");
             System.out.println(HEADERSTATS);
             System.out.println(TEAM_SEPERATE);
-            int x = sortedKeys.size();
-            for (Double num : sortedKeys){
-                System.out.printf(TEAM_FORMAT, x, ReverseMap.get(num), Data.teams.get(ReverseMap.get(num))[1], Data.teams.get(ReverseMap.get(num))[2], num);
+            for (int x = (sortedKeys.size()); x > 0; x--){
+                Double doublenum = sortedKeys.get(x - 1);
+                int[] finalstatslist = Data.teams.get(ReverseMap.get(doublenum));
+                int gamesplayed = finalstatslist[1] + finalstatslist[0] + finalstatslist[2];
+                System.out.printf(TEAMSTATS_FORMAT, (sortedKeys.size()+1) - x, ReverseMap.get(doublenum), finalstatslist[1], gamesplayed, doublenum);
                 System.out.println("\n");
-                x -= 1;
             }
         } else {
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
-    }
-
+    } // ******NEED TO FIX***** it only ranks 2 out of 3 or 4 out of 5, need to fix
 
 
 
     public static void menuhighestscoringteam(){
     }
 
-    public static void menutop5scoringplayers(){
+    public static void menumostscoringplayers(){
+
+
     }
     public static void menuplayeragecategory(){
     }

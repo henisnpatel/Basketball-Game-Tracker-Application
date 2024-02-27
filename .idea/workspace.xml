@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="player list modification with Rehan 2">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="win/loss ratios done">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
@@ -38,7 +38,7 @@
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;first&quot;: &quot;https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git&quot;,
-    &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
+    &quot;second&quot;: &quot;b2b2636a-84b6-4486-9864-d81a5e7cb401&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
@@ -69,7 +69,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
+        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-322ed176" />
       </set>
     </attachedChunks>
   </component>
@@ -92,6 +92,9 @@
       <workItem from="1708981221888" duration="59000" />
       <workItem from="1709013616048" duration="4000" />
       <workItem from="1709052392908" duration="2359000" />
+      <workItem from="1709067493988" duration="1705000" />
+      <workItem from="1709069284616" duration="168000" />
+      <workItem from="1709069457323" duration="825000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -213,7 +216,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708930210102</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="win/loss ratios done">
+      <option name="closed" value="true" />
+      <created>1709067838816</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1709067838817</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -245,6 +256,7 @@
     <MESSAGE value="The view team list is working now" />
     <MESSAGE value="fixed the view player list" />
     <MESSAGE value="made teamplayers into one hashmaps" />
-    <option name="LAST_COMMIT_MESSAGE" value="made teamplayers into one hashmaps" />
+    <MESSAGE value="win/loss ratios done" />
+    <option name="LAST_COMMIT_MESSAGE" value="win/loss ratios done" />
   </component>
 </project>
