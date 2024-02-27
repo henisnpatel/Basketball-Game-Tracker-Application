@@ -4,13 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="fixed the view player list">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="made teamplayers into one hashmaps">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__10_23_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__10_23_p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__1_02_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__1_02_p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_by_henis_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_by_henis_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__2_31_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__2_31_p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__5_40_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__5_40_p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__10_28_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__10_28_p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_1.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members">
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -46,30 +53,13 @@
   }
 }</component>
   <component name="LineStatusTrackerManager">
-    <file path="$PROJECT_DIR$/src/Data.java">
-      <ranges>
-        <range start1="4" end1="5" start2="4" end2="5" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="6" end1="8" start2="6" end2="6" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="20" end1="22" start2="18" end2="34" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="30" end1="36" start2="42" end2="48" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-      </ranges>
-    </file>
     <file path="$PROJECT_DIR$/src/Menu.java">
       <ranges>
-        <range start1="12" end1="13" start2="12" end2="13" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="28" end1="30" start2="28" end2="30" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="32" end1="34" start2="32" end2="33" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="54" end1="56" start2="53" end2="55" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-        <range start1="58" end1="58" start2="57" end2="58" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="100" end1="101" start2="100" end2="101" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="129" end1="133" start2="129" end2="131" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="135" end1="137" start2="133" end2="135" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="157" end1="157" start2="155" end2="167" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="158" end1="188" start2="168" end2="203" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="190" end1="204" start2="205" end2="253" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="222" end1="223" start2="271" end2="272" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="225" end1="226" start2="274" end2="286" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-        <range start1="233" end1="233" start2="293" end2="295" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="0" end1="0" start2="0" end2="1" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="11" end1="11" start2="12" end2="20" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="53" end1="55" start2="62" end2="64" changelist="64db79db-28a3-42c0-b272-17b983571207" />
+        <range start1="155" end1="156" start2="164" end2="185" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="260" end1="261" start2="289" end2="301" changelist="64db79db-28a3-42c0-b272-17b983571207" />
       </ranges>
     </file>
   </component>
@@ -120,7 +110,10 @@
       <workItem from="1708662630061" duration="2923000" />
       <workItem from="1708666810468" duration="37000" />
       <workItem from="1708806025100" duration="13001000" />
-      <workItem from="1708926019638" duration="3357000" />
+      <workItem from="1708926019638" duration="4239000" />
+      <workItem from="1708981221888" duration="59000" />
+      <workItem from="1709013616048" duration="4000" />
+      <workItem from="1709052392908" duration="2359000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -234,7 +227,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708841621553</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="made teamplayers into one hashmaps">
+      <option name="closed" value="true" />
+      <created>1708930210102</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1708930210102</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -265,6 +266,7 @@
     <MESSAGE value="Cleaned up the add player mess" />
     <MESSAGE value="The view team list is working now" />
     <MESSAGE value="fixed the view player list" />
-    <option name="LAST_COMMIT_MESSAGE" value="fixed the view player list" />
+    <MESSAGE value="made teamplayers into one hashmaps" />
+    <option name="LAST_COMMIT_MESSAGE" value="made teamplayers into one hashmaps" />
   </component>
 </project>

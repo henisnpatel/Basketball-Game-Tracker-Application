@@ -1,3 +1,4 @@
+import java.util.HashMap;
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -9,6 +10,14 @@ import java.util.ArrayList;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
+    private static final String PLAYER_FORMAT = "%-14s\t%-3s\t%-6s\t%-9s\t%-10s\t%-8s";
+    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername", "Age", "Points", "3Pointers", "Freethrows", "Ballposs");
+    private static String PLAYER_SEP = "";
+    static {
+        for (int i = 0; i<PLAYER_HEADER.length(); i++){
+            PLAYER_SEP += "-";
+        }
+    }
     private static final String TEAM_FORMAT = "%-10s\t%-6s\t%-4s\t%-6s";
     private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Points", "Wins", "Losses");
     private static String TEAM_SEP = "";
@@ -151,110 +160,29 @@ public class Menu {
             }
         }
     }
-
     public static void menuteamplayerlist() {
-
-
-        /*String teamname;
-        System.out.println("Which team's roster would you like to see");
-        teamname = scanner.nextLine();
-        if (!Data.teams.isEmpty()) {
-            if (Data.DoesTeamNameExist(teamname)) {
-                if (Data.DoesTeamHavePlayers(teamname)) {
-                    int x = 4 + teamname.length();
-                    String Player_format = String.format("%%-%ds\t%%-5s\t%%-3s\t%%-3s\t%%-4s", x);
-                    String Player_HEADER = String.format(Player_format, "Player","Age", "Points", "Three-Pointers", "Free-throw", "Ball-posession (%)");
-                    String Player_sep = "";
-                    for (int i = 0; i < Player_format.length(); i++){
-                        Player_sep += "-";
-                    }
-                    System.out.println("Here is the list of all the players in their teams:\n");
-
-
-//                    ArrayList<String> List = Data.teamplayers.get(teamname);
-//                    System.out.println("The names of the players on this team are:");
-//                    for (String s : List) {
-//                        System.out.println("--" + s);
-
-                }
-            } else {
-                System.out.println("This team has no players added to it, please go back to the menu and add them");
-            }
-        }
-        else {
-            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
-        }
-        else{
-            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
-        }*/
-
-
-
-
-        /*else if (!Data.teams.containsKey(teamname)){
-            System.out.println("This team does not exist, please make this team first then add players");
-        } else {
-
-            PrintTeamPlayers(teamname);
-        }
-
         String teamname;
+        HashMap<String, int[]> playerlist = new HashMap<>();
         System.out.println("Which team's roster would you like to see");
         teamname = scanner.nextLine();
-
-
-        if (Data.teams.isEmpty()){
-            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
-        }
         if (Data.DoesTeamNameExist(teamname)) {
-            if (Data.DoesTeamHavePlayers(teamname)) {
-                ArrayList<String> List = Data.teamplayers.get(teamname);
-                System.out.println("The names of the players on this team are:");
-                for (String s : List) {
-                    System.out.println("--" + s);
-                }
-            }
-            else {
-                System.out.println("This team has no players added to it, please go back to the menu and add them");
-            }
-        }
-        else {
-            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
-        }*/
-
-
-        /*System.out.println("Would like you to see our list of teams? (Type yes or no)");
-        String teamlist = scanner.nextLine();
-        if ((teamlist.equals("yes") || teamlist.equals("Yes")) && !(Data.teams.isEmpty())) {
-            menuviewteamlist();
-            System.out.println("Which team would you like to see the player roster for?");
-            String teamname1 = scanner.nextLine();
-            PrintTeamPlayers(teamname1);
-        } else if (Data.teams.isEmpty()) {
-            menuviewteamlist();
-        } else if ((teamlist.equals("no") || teamlist.equals("No")) && !(Data.teams.isEmpty())){
-            System.out.println("Which team would you like to see the player roster for?");
-            String teamname = scanner.nextLine();
-            PrintTeamPlayers(teamname);
-        }*/
-
-    }
-
-    /*public static void PrintTeamPlayers(String teamname) {
-        if (Data.DoesTeamNameExist(teamname)) {
-            if (Data.DoesTeamHavePlayers(teamname)) {
-                ArrayList<String> List = Data.teamplayers.get(teamname);
-                System.out.println("The names of the players on this team are:");
-                for (String s : List) {
-                    System.out.println("--" + s);
+            if (Data.teamplayers.get(teamname) != null) {
+                System.out.printf("\nHere is the list of the players in the team: %s\n", teamname);
+                System.out.println(PLAYER_HEADER);
+                System.out.println(PLAYER_SEP);
+                playerlist = Data.teamplayers.get(teamname);
+                for (String playername : playerlist.keySet()) {
+                    int[] stats = playerlist.get(playername);
+                    System.out.printf(PLAYER_FORMAT, playername, stats[0], stats[1], stats[2], stats[3], stats[4]);
+                    System.out.println("\n");
                 }
             } else {
-                System.out.println("This team has no players added to it, please go back to the menu and add them");
+                System.out.println("The team has no players to list, please add players first.\n");
             }
         } else {
-            System.out.println("**There is no team of such name in the system, please go back to the menu and add it**");
+            System.out.println("This team does not exist, please make team first, add players then look at the list.\n");
         }
-    }*/
+    }
     public static void menuviewplayerstats(){
     }
 
@@ -272,22 +200,7 @@ public class Menu {
 }
 
 
-
-
-
-
-
-
-
-
     /*
-overall layout idea
---would oyu like to add a team to the roster
-sub options:
-        --name player, and some extra details
---would you like to add a player to a team
-sub optoins:
-        --team they would like to be added to
 --would you like to remove a player from a team
 sub options:
         --team from which they are leaving and being added to (might add some extra options
@@ -299,66 +212,4 @@ sub options:
         would you like to update individual player stats and team stats?
                 **add all the shi from the participation 3**
 (individual player stats should only be updated after a game is played)
-
---would you like to check the stats of a player or a team
-sub options:
-        would you like to check the stats of a player
-                *add options for points, 3s, freethrows etc*
-or
-        would you like to check the stats of a team
-                **add options for team*
-etc etc etc, we can keep going for each of these
-
  */
-
-
-
-//    public static void AddAGame(){
-//        Scanner scanner = new Scanner(System.in);
-//    }
-//    public static ArrayList<String>
-//    HashMap<String, ArrayList<String>> teams = new HashMap<>();
-//    HashMap<String, String[]> teamstats = new HashMap<>();
-//
-//}
-
-
-
-//team
-/*
-    player in team
-        add player
-                would you like to add another one?
-return arralist
-
-HashMAp.add(arraylist)
-
-    who scored the most on the team?
-how many points did they score
-        Who scored the most points?
-        (grab the player with the most points for each team and compare them)
-return player name with the most out of all teams
-*/
-/*
-
-if files are empty
-then ask for two teams
-
-then once teams are in the systsem, then disply menu itmes after that
-
-
-public static void addtohashmap(String team){
-    
-    ask for for team name
-    asl to add players
-    
- 
-    behind the scenes:
-    this is for when they we ask them for player names
-    Hasmap add team:[player player player]
-    however we will also create a second hasmap for storing that team's stats
-    Hashmap = {team stats}
-     
-    
-}
-*/

@@ -1,6 +1,13 @@
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.HashSet;
+
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: February 29th, 2024
+ * Tutorial: 04
+ */
+
 public class Data {
     public static final HashMap<String, HashMap<String, int[]>> teamplayers = new HashMap<>();
     public static final HashMap<String, int[]> teams = new HashMap<>();
@@ -30,20 +37,5 @@ public class Data {
             return true;
         }
     }
-    /*public static boolean DoesTeamHavePlayers(String teamname){
-        return (teamplayers.containsKey(teamname));
-    }*/
-
-
-
-
-    /*public static boolean DoesPlayerNameExist(String playername) {
-        for (ArrayList<String> list : teamplayers.values()) {
-            if (list.contains(playername)) {
-                return true;
-            }
-        }
-        return false;
-    }*/
 }
 
