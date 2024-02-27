@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -24,6 +25,14 @@ public class Menu {
     static {
         for (int i = 0; i<HEADER.length(); i++){
             TEAM_SEP += "-";
+        }
+    }
+    private static final String TEAMSTATS_FORMAT = "%-4s\t%-10s\t%-6s\t%-4s\t%-6s";
+    private static final String HEADERSTATS = String.format(TEAMSTATS_FORMAT, "Ranking", "Team", "Wins", "Losses", "Ratio");
+    private static String TEAM_SEPERATE = "";
+    static {
+        for (int i = 0; i<HEADERSTATS.length(); i++){
+            TEAM_SEPERATE += "-";
         }
     }
 
@@ -61,7 +70,7 @@ public class Menu {
                 case 3 -> menuviewteamlist();
                 case 4 -> menuteamplayerlist();
                 case 5 -> menuviewteamplayerstats();
-                case 6 -> menunumberofteams();
+                case 6 -> menuteamwinlossratios();
                 case 7 -> menuhighestscoringteam();
                 case 8 -> menutop5scoringplayers();
                 case 9 -> menuplayeragecategory();
@@ -183,11 +192,43 @@ public class Menu {
             System.out.println("This team does not exist, please make team first, add players then look at the list.\n");
         }
     }
-    public static void menuviewplayerstats(){
+    public static void menuviewteamplayerstats(){
     }
 
-    public static void menunumberofteams(){
+    public static void menuteamwinlossratios() {
+        HashMap<Double, String> ReverseMap = new HashMap<>();
+        if (!Data.teams.isEmpty()) {
+            for (String teamnames : Data.teams.keySet()) {
+                int[] teamstats = Data.teams.get(teamnames);
+                int win = teamstats[1];
+                int loss = teamstats[2];
+                if (loss != 0) {
+                    double ratio = (double) win / loss;
+                    ReverseMap.put(ratio, teamnames);
+                }
+                else{
+                    double ratio = 100;
+                    ReverseMap.put(ratio, teamnames);
+                }
+            }
+            List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
+            sortedKeys.sort(Double::compareTo);
+            System.out.println("Here is the ranking of all the teams with their stats:\n");
+            System.out.println(HEADERSTATS);
+            System.out.println(TEAM_SEPERATE);
+            int x = sortedKeys.size();
+            for (Double num : sortedKeys){
+                System.out.printf(TEAM_FORMAT, x, ReverseMap.get(num), Data.teams.get(ReverseMap.get(num))[1], Data.teams.get(ReverseMap.get(num))[2], num);
+                System.out.println("\n");
+                x -= 1;
+            }
+        } else {
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }
     }
+
+
+
 
     public static void menuhighestscoringteam(){
     }
