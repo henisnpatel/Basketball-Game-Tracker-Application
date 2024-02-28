@@ -52,7 +52,14 @@ public class Menu {
             AGE_SEPERATE += "-";
         }
     }
-
+    private static final String TEAMPOINTFORMAT = "%-6s\t%-10s\t%-6s";
+    private static final String HEADERTEAMPOINT= String.format(TEAMPOINTFORMAT, "Ranking", "Team", "Points");
+    private static String TEAMPOINT_SEPERATE = "";
+    static {
+        for (int i = 0; i<HEADERTEAMPOINT.length(); i++){
+            TEAMPOINT_SEPERATE += "-";
+        }
+    }
     private static final ArrayList<String> menuoptions = new ArrayList<>();
 
     static {
@@ -63,7 +70,7 @@ public class Menu {
         menuoptions.add("View list of the players in a team");
         menuoptions.add("View specific player stats");
         menuoptions.add("Whats the ranking of the teams based on win percentage");
-        menuoptions.add("View team with most wins");
+        menuoptions.add("View the team with the most scoring players");
         menuoptions.add("Whats the ranking of the most scoring players");
         menuoptions.add("See number of rookie players and number of players nearing retirement");
     }
@@ -258,6 +265,81 @@ public class Menu {
 
 
     public static void menuhighestscoringteam(){
+//        if (!Data.teams.isEmpty()){
+//            if (!Data.teamplayers.isEmpty()){
+//                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
+//                for (String teamname : Data.teamplayers.keySet()){
+//                    int points = 0;
+//                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){
+//                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
+//                        points += (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];
+//                    }
+//                    ArrayList<String> teamList;
+//                    if (ReversePlayerMap.containsKey(points)){
+//                        teamList = ReversePlayerMap.get(points);
+//                    } else {
+//                        teamList = new ArrayList<>();
+//                    }
+//                    teamList.add(teamname);
+//                    ReversePlayerMap.put(points, teamList);
+//                }
+//                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
+//                sortedKeys.sort(Integer::compareTo);
+//                System.out.println("Here is the ranking of all the players according to their points:\n");
+//                System.out.println(HEADERTEAMPOINT);
+//                System.out.println(TEAMPOINT_SEPERATE);
+//                for (int x = (sortedKeys.size()); x > 0; x--){
+//                    Integer Integernum = sortedKeys.get(x - 1);
+//                    for (String team : ReversePlayerMap.get(Integernum)){
+//                        System.out.printf(TEAMPOINTFORMAT, (sortedKeys.size()+1) - x, team, Integernum);
+//                        System.out.println("\n");
+//                    }
+//                }
+//            }else{
+//                System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
+//            }
+//        } else{
+//            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+//        }
+
+
+        HashMap<String, Integer> team_points = new HashMap<>();
+        ArrayList<String> teams_descending = new ArrayList<>();
+        ArrayList<Integer> total_points = new ArrayList<>();
+        ArrayList<Integer> total_points_descending = new ArrayList<>();
+        if (!Data.teamplayers.isEmpty()){
+            for (String teams: Data.teamplayers.keySet()){
+                int points = 0;
+                HashMap<String, int[]> hashplayer = Data.teamplayers.get(teams);
+                for (String players: hashplayer.keySet()){
+                    int [] playerstats = hashplayer.get(players);
+                    points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);
+                    total_points.add(points);
+                }
+                team_points.put(teams, points);
+            }
+            total_points.sort(Integer::compareTo);
+            for (int i = (total_points.size() - 1); i >= 0; i--) {
+                total_points_descending.add(total_points.get(i));
+            }
+            for (int i = 0; i < team_points.size(); i++) {
+                for (String teams: team_points.keySet()) {
+                    if (team_points.get(teams) == total_points_descending.get(i) && !teams_descending.contains(teams)) {
+                        teams_descending.add(teams);
+                    }
+                }
+            }
+            System.out.println("Here is the ranking of all the teams with their points:\n");
+            System.out.println(HEADERTEAMPOINT);
+            System.out.println(TEAMPOINT_SEPERATE);
+            for(int x = 0; x < teams_descending.size(); x++){
+                System.out.printf(TEAMPOINTFORMAT, x+1, teams_descending.get(x), total_points_descending.get(x));
+                System.out.println("\n");
+            }
+        }
+        else{
+            System.out.println("**There are currently no teams with players in the system, please go back to the menu and add them**");
+        }
     }
 
     public static void menumostscoringplayers(){ // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
@@ -351,7 +433,5 @@ sub options:
 (individual player stats should only be updated after a game is played)
  */
 
-// team with the most overall points and their individual mvp
-// highest scoring teams per game
-// ranking team points/game
+
 
