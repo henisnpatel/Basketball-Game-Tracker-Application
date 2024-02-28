@@ -4,22 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="made teamplayers into one hashmaps">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__10_23_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__10_23_p_m___Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__1_02_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-21__1_02_p_m___Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_by_henis_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-22__3_49_p_m___Changes_by_henis_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__2_31_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__2_31_p_m___Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__5_40_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__5_40_p_m___Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__10_28_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__10_28_p_m___Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_1.xml" afterDir="false" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Made the view playerlist function working">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
-    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members">
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
-    </list>
+    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -52,17 +41,6 @@
     &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
   }
 }</component>
-  <component name="LineStatusTrackerManager">
-    <file path="$PROJECT_DIR$/src/Menu.java">
-      <ranges>
-        <range start1="0" end1="0" start2="0" end2="1" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="11" end1="11" start2="12" end2="20" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="53" end1="55" start2="62" end2="64" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-        <range start1="155" end1="156" start2="164" end2="185" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="260" end1="261" start2="289" end2="301" changelist="64db79db-28a3-42c0-b272-17b983571207" />
-      </ranges>
-    </file>
-  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -113,7 +91,8 @@
       <workItem from="1708926019638" duration="4239000" />
       <workItem from="1708981221888" duration="59000" />
       <workItem from="1709013616048" duration="4000" />
-      <workItem from="1709052392908" duration="2359000" />
+      <workItem from="1709052392908" duration="4757000" />
+      <workItem from="1709147658729" duration="969000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -235,7 +214,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708930210102</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Made the view playerlist function working">
+      <option name="closed" value="true" />
+      <created>1709055558489</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1709055558489</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -267,6 +254,7 @@
     <MESSAGE value="The view team list is working now" />
     <MESSAGE value="fixed the view player list" />
     <MESSAGE value="made teamplayers into one hashmaps" />
-    <option name="LAST_COMMIT_MESSAGE" value="made teamplayers into one hashmaps" />
+    <MESSAGE value="Made the view playerlist function working" />
+    <option name="LAST_COMMIT_MESSAGE" value="Made the view playerlist function working" />
   </component>
 </project>

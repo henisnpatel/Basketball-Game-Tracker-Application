@@ -60,8 +60,8 @@ public class Menu {
                 case 2 -> menuaddteamplayer();
                 case 3 -> menuviewteamlist();
                 case 4 -> menuteamplayerlist();
-                case 5 -> menuviewteamplayerstats();
-                case 6 -> menunumberofteams();
+                case 5 -> menuviewplayerstats();
+                case 6 -> menuTeamWinLossRanking();
                 case 7 -> menuhighestscoringteam();
                 case 8 -> menutop5scoringplayers();
                 case 9 -> menuplayeragecategory();
@@ -186,7 +186,20 @@ public class Menu {
     public static void menuviewplayerstats(){
     }
 
-    public static void menunumberofteams(){
+    public static void menuTeamWinLossRanking(){
+
+
+        /*if (!Data.teams.isEmpty()){
+            System.out.println("Here is the list of all the teams:\n");
+            System.out.println(HEADER);
+            System.out.println(TEAM_SEP);
+            for (String name: Data.teams.keySet()){
+                System.out.println(name);
+            }
+        }
+        else{
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }*/
     }
 
     public static void menuhighestscoringteam(){
@@ -196,8 +209,9 @@ public class Menu {
     }
     public static void menuplayeragecategory(){
     }
-
 }
+
+
 
 
     /*
