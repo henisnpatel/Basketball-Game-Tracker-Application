@@ -44,6 +44,14 @@ public class Menu {
             POINT_SEPERATE += "-";
         }
     }
+    private static final String AGEFORMAT = "%-6s\t%-10s\t%-6s";
+    private static final String HEADERAGE = String.format(AGEFORMAT, "Ranking", "Player", "Age");
+    private static String AGE_SEPERATE = "";
+    static {
+        for (int i = 0; i<HEADERAGE.length(); i++){
+            AGE_SEPERATE += "-";
+        }
+    }
 
     private static final ArrayList<String> menuoptions = new ArrayList<>();
 
@@ -259,7 +267,7 @@ public class Menu {
                 for (String teamname : Data.teamplayers.keySet()){
                     for (String playername : (Data.teamplayers.get(teamname)).keySet()){
                         int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
-                        int points = (2 * statlist[1]) + (3 * statlist[2]) + statlist[2];
+                        int points = (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];
                         ArrayList<String> playerList;
                         if (ReversePlayerMap.containsKey(points)){
                             playerList = ReversePlayerMap.get(points);
@@ -269,7 +277,6 @@ public class Menu {
                         playerList.add(playername);
                         ReversePlayerMap.put(points, playerList);
                     }
-
                 }
                 List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
                 sortedKeys.sort(Integer::compareTo);
@@ -293,9 +300,42 @@ public class Menu {
 
     }
     public static void menuplayeragecategory(){
-
+        if (!Data.teams.isEmpty()){
+            if (!Data.teamplayers.isEmpty()){
+                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
+                for (String teamname : Data.teamplayers.keySet()){
+                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){
+                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
+                        int age = statlist[0];
+                        ArrayList<String> playerList;
+                        if (ReversePlayerMap.containsKey(age)){
+                            playerList = ReversePlayerMap.get(age);
+                        } else {
+                            playerList = new ArrayList<>();
+                        }
+                        playerList.add(playername);
+                        ReversePlayerMap.put(age, playerList);
+                    }
+                }
+                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
+                sortedKeys.sort(Integer::compareTo);
+                System.out.println("Here is the ranking of all the players according to their ages\n");
+                System.out.println(HEADERAGE);
+                System.out.println(AGE_SEPERATE);
+                for (int x = (sortedKeys.size()); x > 0; x--){
+                    Integer Integernum = sortedKeys.get(x - 1);
+                    for (String player : ReversePlayerMap.get(Integernum)){
+                        System.out.printf(AGEFORMAT, (sortedKeys.size()+1) - x, player, Integernum);
+                        System.out.println("\n");
+                    }
+                }
+            }else{
+                System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
+            }
+        } else{
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }
     }
-
 } // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
 
 
