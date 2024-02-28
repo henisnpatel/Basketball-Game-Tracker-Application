@@ -4,11 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Made the view playerlist function working">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Finished all three functions (with rehan)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
+    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members">
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
-    <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -38,7 +39,7 @@
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;first&quot;: &quot;https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git&quot;,
-    &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
+    &quot;second&quot;: &quot;b2b2636a-84b6-4486-9864-d81a5e7cb401&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
@@ -69,7 +70,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
+        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-322ed176" />
       </set>
     </attachedChunks>
   </component>
@@ -91,8 +92,13 @@
       <workItem from="1708926019638" duration="4239000" />
       <workItem from="1708981221888" duration="59000" />
       <workItem from="1709013616048" duration="4000" />
-      <workItem from="1709052392908" duration="4757000" />
-      <workItem from="1709147658729" duration="969000" />
+      <workItem from="1709052392908" duration="2359000" />
+      <workItem from="1709067493988" duration="1705000" />
+      <workItem from="1709069284616" duration="168000" />
+      <workItem from="1709069457323" duration="3201000" />
+      <workItem from="1709072760762" duration="5058000" />
+      <workItem from="1709081168015" duration="443000" />
+      <workItem from="1709081617817" duration="3156000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -214,15 +220,55 @@
       <option name="project" value="LOCAL" />
       <updated>1708930210102</updated>
     </task>
-    <task id="LOCAL-00016" summary="Made the view playerlist function working">
+    <task id="LOCAL-00016" summary="win/loss ratios done">
       <option name="closed" value="true" />
-      <created>1709055558489</created>
+      <created>1709067838816</created>
       <option name="number" value="00016" />
       <option name="presentableId" value="LOCAL-00016" />
       <option name="project" value="LOCAL" />
-      <updated>1709055558489</updated>
+      <updated>1709067838817</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Changed a few functions regarding questions">
+      <option name="closed" value="true" />
+      <created>1709071113830</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1709071113830</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Fixed all broken functions">
+      <option name="closed" value="true" />
+      <created>1709074240927</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1709074240927</updated>
+    </task>
+    <task id="LOCAL-00019" summary="Finished menumostscoringplayers">
+      <option name="closed" value="true" />
+      <created>1709078375778</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1709078375778</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Finished menumostscoringplayers">
+      <option name="closed" value="true" />
+      <created>1709082397533</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1709082397534</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Finished all three functions (with rehan)">
+      <option name="closed" value="true" />
+      <created>1709082854715</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1709082854715</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -254,7 +300,11 @@
     <MESSAGE value="The view team list is working now" />
     <MESSAGE value="fixed the view player list" />
     <MESSAGE value="made teamplayers into one hashmaps" />
-    <MESSAGE value="Made the view playerlist function working" />
-    <option name="LAST_COMMIT_MESSAGE" value="Made the view playerlist function working" />
+    <MESSAGE value="win/loss ratios done" />
+    <MESSAGE value="Changed a few functions regarding questions" />
+    <MESSAGE value="Fixed all broken functions" />
+    <MESSAGE value="Finished menumostscoringplayers" />
+    <MESSAGE value="Finished all three functions (with rehan)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finished all three functions (with rehan)" />
   </component>
 </project>
