@@ -296,8 +296,6 @@ public class Menu {
         } else{
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
-
-
     }
     public static void menuplayeragecategory(){
         if (!Data.teams.isEmpty()){
@@ -324,8 +322,8 @@ public class Menu {
                 System.out.println(AGE_SEPERATE);
                 for (int x = (sortedKeys.size()); x > 0; x--){
                     Integer Integernum = sortedKeys.get(x - 1);
-                    for (String player : ReversePlayerMap.get(Integernum)){
-                        System.out.printf(AGEFORMAT, (sortedKeys.size()+1) - x, player, Integernum);
+                    for (String ager : ReversePlayerMap.get(Integernum)){
+                        System.out.printf(AGEFORMAT, (sortedKeys.size()+1) - x, ager, Integernum);
                         System.out.println("\n");
                     }
                 }
