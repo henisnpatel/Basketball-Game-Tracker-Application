@@ -9,6 +9,11 @@ import java.util.HashSet;
  */
 
 public class Data {
+
+    public static void reset(){
+        teams.clear();
+        teamplayers.clear();
+    }
     public static final HashMap<String, HashMap<String, int[]>> teamplayers = new HashMap<>();
     public static final HashMap<String, int[]> teams = new HashMap<>();
 

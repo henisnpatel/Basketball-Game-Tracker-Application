@@ -46,8 +46,10 @@ public class Menu {
         menuoptions.add("Remove a player from a team");
         menuoptions.add("View list of the teams");
         menuoptions.add("View list of the players in a team");
-        menuoptions.add("Whats the ranking of the teams based on win percentage");
+        menuoptions.add("Whats the ranking of the teams based on wins");
         menuoptions.add("View the team with the most scoring players");
+        menuoptions.add("Which player would be positioned as shooting guard in a team");
+        menuoptions.add("How many players playing in the league");
         menuoptions.add("Top 5 most scoring players");
         menuoptions.add("See number of rookie players and number of players nearing retirement");
     }
@@ -71,10 +73,12 @@ public class Menu {
                 case 3 -> menuremoveplayer();
                 case 4 -> menuviewteamlist();
                 case 5 -> menuteamplayerlist();
-                case 6 -> menuteamwinpercent();
+                case 6 -> menuteamwinranking();
                 case 7 -> menuhighestscoringteam();
-                case 8 -> menutop5scoringplayers();
-                case 9 -> menuplayeragecategory();
+                case 8 -> menuplayerposition();
+                case 9 -> menunumofplayers();
+                case 10 -> menutop5scoringplayers();
+                case 11 -> menuplayeragecategory();
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
             System.out.println("Press enter to see menu again...");
@@ -156,6 +160,28 @@ public class Menu {
             System.out.println("Team does not exist. Please make team first then try again.");
         }
     }
+
+    public static void menuremoveplayer(){
+        String teamname;
+        String playername;
+        boolean success;
+        System.out.println("What team would you like the player to be removed from:");
+        teamname = scanner.nextLine();
+        if (Data.DoesTeamNameExist(teamname)) {
+            System.out.println("What player would you like to remove");
+            playername = scanner.nextLine();
+            success = Data.removeplayer(teamname, playername);
+            if (success){
+                System.out.println("Player has been removed successfully\n");
+            } else{
+                System.out.println("Player does not exist in the team.\n");
+            }
+        } else {
+            System.out.println("This team does not exist. Try again.\n");
+        }
+
+    }
+
     public static void menuviewteamlist() {
         if (Data.teams.isEmpty()){
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
@@ -193,29 +219,13 @@ public class Menu {
             System.out.println("This team does not exist, please make team first, add players then look at the list.\n");
         }
     }
-    public static void menuremoveplayer(){
-        String teamname;
-        String playername;
-        boolean success;
-        System.out.println("What team would you like the player to be removed from:");
-        teamname = scanner.nextLine();
-        if (Data.DoesTeamNameExist(teamname)) {
-            System.out.println("What player would you like to remove");
-            playername = scanner.nextLine();
-            success = Data.removeplayer(teamname, playername);
-            if (success){
-                System.out.println("Player has been removed successfully\n");
-            } else{
-                System.out.println("Player does not exist in the team.\n");
-            }
-        } else {
-            System.out.println("This team does not exist. Try again.\n");
-        }
-
-    }
 
 
-    public static void menuteamwinpercent() {
+    public static void menuteamwinranking() {
+
+
+
+
         /*HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
         double ratio = 0;
         if (!Data.teams.isEmpty()) {
@@ -290,6 +300,10 @@ public class Menu {
 
     }
 
+    public static void menuplayerposition() {
+    }
+    public static void menunumofplayers() {
+    }
     public static void menutop5scoringplayers(){
     }
     public static void menuplayeragecategory(){
