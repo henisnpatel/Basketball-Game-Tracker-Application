@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Finished menumostscoringplayers" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Finished all three functions (with rehan)">
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+    </list>
     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,7 +96,7 @@
       <workItem from="1709069457323" duration="3201000" />
       <workItem from="1709072760762" duration="5058000" />
       <workItem from="1709081168015" duration="443000" />
-      <workItem from="1709081617817" duration="834000" />
+      <workItem from="1709081617817" duration="3156000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -256,7 +258,15 @@
       <option name="project" value="LOCAL" />
       <updated>1709082397534</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="Finished all three functions (with rehan)">
+      <option name="closed" value="true" />
+      <created>1709082854715</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1709082854715</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -292,6 +302,7 @@
     <MESSAGE value="Changed a few functions regarding questions" />
     <MESSAGE value="Fixed all broken functions" />
     <MESSAGE value="Finished menumostscoringplayers" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finished menumostscoringplayers" />
+    <MESSAGE value="Finished all three functions (with rehan)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finished all three functions (with rehan)" />
   </component>
 </project>

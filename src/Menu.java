@@ -350,3 +350,8 @@ sub options:
                 **add all the shi from the participation 3**
 (individual player stats should only be updated after a game is played)
  */
+
+// team with the most overall points and their individual mvp
+// highest scoring teams per game
+// ranking team points/game
+
