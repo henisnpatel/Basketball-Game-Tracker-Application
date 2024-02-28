@@ -12,9 +12,9 @@ public class Data {
     public static final HashMap<String, HashMap<String, int[]>> teamplayers = new HashMap<>();
     public static final HashMap<String, int[]> teams = new HashMap<>();
 
-    public static boolean storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses) {
+    public static boolean storeteamdata(String teamname, int teamties, int teamwins, int teamlosses) {
         if (!teams.containsKey(teamname)) {
-            int[] teamstat = {teampoints, teamwins, teamlosses};
+            int[] teamstat = {teamties, teamwins, teamlosses};
             teams.put(teamname, teamstat);
             return true;
         }
@@ -35,6 +35,18 @@ public class Data {
             players.put(playername, playerstat);
             teamplayers.put(teamname, players);
             return true;
+        }
+    }
+
+    public static boolean removeplayer(String teamname, String playername){
+        HashMap<String, int[]> newroster = new HashMap<>();
+        newroster = teamplayers.get(teamname);
+        if (newroster.containsKey(playername)){
+            newroster.remove(playername);
+            teamplayers.put(teamname, newroster);
+            return true;
+        }else {
+            return false;
         }
     }
 }
