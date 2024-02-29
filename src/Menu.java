@@ -84,7 +84,7 @@ public class Menu {
         menuoptions.add("Whats the ranking of the teams based on win percentage");
         menuoptions.add("View the team with the most scoring players");
         menuoptions.add("Whats the ranking of the most scoring players");
-        menuoptions.add("See number of rookie players and number of players nearing retirement");
+        menuoptions.add("See the ranking of all players according to their age");
         menuoptions.add("View the sum of all the stats of the league");
     }
 
@@ -353,7 +353,7 @@ public class Menu {
                 //sorts the keys in ascending order
                 List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
                 sortedKeys.sort(Integer::compareTo);
-                System.out.println("Here is the ranking of all the players according to their points:\n");
+                System.out.println("Here is the ranking of all the teams according to their points:\n");
                 //adds formatting to make display more clear
                 System.out.println(HEADERTEAMPOINT);
                 System.out.println(TEAMPOINT_SEPERATE);
@@ -486,7 +486,7 @@ public class Menu {
                 points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);//two points added for each 2pointer, 3 for 3s, and 1s for freethrows
             }
         }
-        System.out.println("Here is the culmanation of all the League's Stats");//this is all the formatting
+        System.out.println("Here is the culmination of all the League's Stats");//this is all the formatting
         System.out.println(LEAGUEPOINT);
         System.out.println(LEAGUE_SEPERATE);
         System.out.printf(LEAGUEFORMAT, numofteams, numofplayers, numofwins, numofloss, numofties, points);

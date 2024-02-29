@@ -46,7 +46,7 @@ public class Data {
             int[] playerstat = {playerage, player2pointers, player3pointers, playerfreethrows, playerballpossesion};//this initializes the int[] inside of the hashmap
             players.put(playername, playerstat);//this puts it inside the innerhashmap
             teamplayers.put(teamname, players);//this puts the inner hashmap inside the overall hashmap with teamname being the key
-            return true;//retu
+            return true;//return true
         }
     }
 

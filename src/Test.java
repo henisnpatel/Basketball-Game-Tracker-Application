@@ -3,9 +3,12 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: February 29th, 2024
+ * Tutorial: 04
+ */
 class DataTest {
     @BeforeEach
     void Beforeeach(){
@@ -44,6 +47,20 @@ class DataTest {
 
 
 
+    @org.junit.jupiter.api.Test
+    void reset() {
+        Data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);
+        assertEquals(1, Data.teams.size());
+        Data.reset();
+        assertEquals(0, Data.teams.size());
+    }
+    @org.junit.jupiter.api.Test
+    void reset1() {
+        Data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);
+        assertEquals(1, Data.teams.size());
+        Data.reset();
+        assertFalse(Data.teams.size() == 1);
+    }
 
     @org.junit.jupiter.api.Test
     void storeteamdata() {
@@ -183,10 +200,17 @@ class DataTest {
         assertEquals(1,Data.teamplayers.size());
         assertEquals(1,Data.teamplayers.get(teamname1).size());
         assertTrue(success);
-        boolean failed = Data.removeplayer(teamname1, player2_name);
+        boolean success1 = Data.storeplayerinteam(teamname1, player2_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
+        assertTrue(success1);
+        boolean worked = Data.removeplayer(teamname1, player1_name);
         assertEquals(1,Data.teamplayers.size());
         assertEquals(1,Data.teamplayers.get(teamname1).size());
-        assertFalse(failed);
+        assertTrue(worked);
+        boolean removed = Data.removeplayer(teamname1, player2_name);
+        assertEquals(1,Data.teamplayers.size());
+        assertEquals(0,Data.teamplayers.get(teamname1).size());
+        assertTrue(removed);
+
     }
 
     @org.junit.jupiter.api.Test
