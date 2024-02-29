@@ -1,8 +1,6 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.util.HashMap;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class DataTest {
@@ -21,6 +19,11 @@ class DataTest {
     static final int teamties2 = 3;
     static final int teamwins2 = 3;
     static final int teamlosses2 = 3;
+
+    static final String teamname3 = null;
+    static final int teamties3 = 0;
+    static final int teamwins3 = 0;
+    static final int teamlosses3 = 0;
 
     static final String player1_name = "John";
     static final int player1_age = 30;
@@ -94,6 +97,12 @@ class DataTest {
         assertFalse(Data.DoesTeamNameExist(teamname2));
     }
     @org.junit.jupiter.api.Test
+    void doesTeamNameExist1() {
+        assertFalse(Data.DoesTeamNameExist(teamname1));
+        Data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
+        assertTrue(Data.DoesTeamNameExist(teamname1));
+    }
+    @org.junit.jupiter.api.Test
     void does2TeamNameExist() {
         Data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         Data.storeteamdata(teamname2, teamties2,teamwins2,teamlosses2);
@@ -111,7 +120,7 @@ class DataTest {
         assertEquals(teamname1, players);
     }
     @org.junit.jupiter.api.Test
-    void storeplayerinteam1() {
+    void StoreNewPlayerInTeam1() {
         assertEquals(0, Data.teamplayers.size());
         boolean success = Data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
         assertTrue(success);
@@ -119,19 +128,74 @@ class DataTest {
         HashMap<String, int[]> players = Data.teamplayers.get(teamname1);
         int [] stats = players.get(player1_name);
         assertEquals(teamname1, players);
+        assertEquals(player1_age, stats[0]);
+        assertEquals(player1_2pointers, stats[1]);
+        assertEquals(player1_3pointers, stats[2]);
+        assertEquals(player1_freethrow, stats[3]);
+        assertEquals(player1_ballposession, stats[4]);
     }
 
     @org.junit.jupiter.api.Test
-    void StoreNewPlayerNonExistingTeam() {
+    void StoreAlreadyExistingPlayerInTeam1() {
         assertEquals(0,Data.teamplayers.size());
-        boolean sucess = Data.storeplayerinteam("Non existent team", player1_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
+        boolean success = Data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
+        assertEquals(1,Data.teamplayers.size());
+        assertEquals(1,Data.teamplayers.get(teamname1).size());
+        assertTrue(success);
+        boolean failed = Data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
+        assertEquals(1,Data.teamplayers.size());
+        assertEquals(1,Data.teamplayers.get(teamname1).size());
+        assertFalse(failed);
     }
 
     @org.junit.jupiter.api.Test
-    void removeplayer() {
+    void RemovePlayerFromTeam1() {
+        assertEquals(0,Data.teamplayers.size());
+        boolean success = Data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
+        assertEquals(1,Data.teamplayers.size());
+        assertEquals(1,Data.teamplayers.get(teamname1).size());
+        assertTrue(success);
+        boolean success2 = Data.removeplayer(teamname1, player1_name);
+        assertEquals(1,Data.teamplayers.size());
+        assertEquals(0,Data.teamplayers.get(teamname1).size());
+        assertTrue(success2);
+    }
+
+    @org.junit.jupiter.api.Test
+    void RemoveNonExistentPlayerFromTeam1() {
+        assertEquals(0,Data.teamplayers.size());
+        boolean success = Data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
+        assertEquals(1,Data.teamplayers.size());
+        assertEquals(1,Data.teamplayers.get(teamname1).size());
+        assertTrue(success);
+        boolean failed = Data.removeplayer(teamname1, player2_name);
+        assertEquals(1,Data.teamplayers.size());
+        assertEquals(1,Data.teamplayers.get(teamname1).size());
+        assertFalse(failed);
+    }
+
+    @org.junit.jupiter.api.Test
+    void DoesPlayerExist () {
+        assertEquals(0,Data.teamplayers.size());
+        boolean success = Data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers,player1_freethrow, player1_ballposession);
+        assertEquals(1,Data.teamplayers.size());
+        boolean success2 = Data.DoesPlayerExist(player1_name);
+        boolean failed = Data.DoesPlayerExist(player2_name);
+        assertTrue(success2);
+        assertFalse(failed);
+    }
+
+    @org.junit.jupiter.api.Test
+    void Getteamlist () {
+        assertEquals(0, Data.teams.size());
+        boolean success = Data.storeteamdata(teamname3, teamties3, teamwins3, teamlosses3);
+        assertFalse(Data.getteamlist());
+    }
+    @org.junit.jupiter.api.Test
+    void Getteamlis1 () {
+        assertEquals(0, Data.teams.size());
+        boolean success = Data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);
+        assertTrue(Data.getteamlist());
     }
 }
 
-class MenuTest{
-
-}

@@ -1,7 +1,8 @@
 import java.util.HashMap;
-import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.List;
+
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
@@ -12,14 +13,14 @@ import java.util.ArrayList;
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
     private static final String PLAYER_FORMAT = "%-14s\t%-3s\t%-6s\t%-9s\t%-10s\t%-8s";
-    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername", "Age", "2Pointers", "3Pointers", "Freethrows", "Ballposs");
+    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername", "Age", "Points", "3Pointers", "Freethrows", "Ballposs");
     private static String PLAYER_SEP = "";
     static {
         for (int i = 0; i<PLAYER_HEADER.length(); i++){
             PLAYER_SEP += "-";
         }
     }
-    private static final String TEAM_FORMAT = "%-10s\t%-6s\t%-4s\t%-6s";
+    private static final String TEAM_FORMAT = "%-10s\t%-4s\t%-4s\t%-6s";
     private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Ties", "Wins", "Losses");
     private static String TEAM_SEP = "";
     static {
@@ -27,6 +28,7 @@ public class Menu {
             TEAM_SEP += "-";
         }
     }
+
     private static final String TEAMSTATS_FORMAT = "%-4s\t%-10s\t%-6s\t%-4s\t%-6s";
     private static final String HEADERSTATS = String.format(TEAMSTATS_FORMAT, "Ranking", "Team", "Wins", "Games", "Ratio");
     private static String TEAM_SEPERATE = "";
@@ -68,6 +70,8 @@ public class Menu {
             LEAGUE_SEPERATE += "-";
         }
     }
+
+
     private static final ArrayList<String> menuoptions = new ArrayList<>();
 
     static {
@@ -77,11 +81,11 @@ public class Menu {
         menuoptions.add("Remove a player from a team");
         menuoptions.add("View list of the teams");
         menuoptions.add("View list of the players in a team");
-        menuoptions.add("Summation of all the League's Stats");
         menuoptions.add("Whats the ranking of the teams based on win percentage");
         menuoptions.add("View the team with the most scoring players");
         menuoptions.add("Whats the ranking of the most scoring players");
         menuoptions.add("See number of rookie players and number of players nearing retirement");
+        menuoptions.add("View the sum of all the stats of the league");
     }
 
     public static void displaymenu() {
@@ -100,14 +104,14 @@ public class Menu {
             switch (choice) {
                 case 1 -> menuAddTeam();
                 case 2 -> menuaddteamplayer();
-                case 3 -> menuviewteamlist();
-                case 4 -> menuteamplayerlist();
-                case 5 -> menuremoveplayer();
-                case 6 -> menusumofallstatsoftheleague();
-                case 7 -> menuteamwinpercent();
-                case 8 -> menuhighestscoringteam();
-                case 9 -> menumostscoringplayers();
-                case 10 -> menuplayeragecategory();
+                case 3 -> menuremoveplayer();
+                case 4 -> menuviewteamlist();
+                case 5 -> menuteamplayerlist();
+                case 6 -> menuteamwinpercent();
+                case 7 -> menuhighestscoringteam();
+                case 8 -> menumostscoringplayers();
+                case 9 -> menuplayeragecategory();
+                case 10 -> menusumofallstatsoftheleague();
                 default -> System.out.printf("Option %d not recognized!\n", choice);
             }
             System.out.println("Press enter to see menu again...");
@@ -122,18 +126,20 @@ public class Menu {
         System.out.println("Thanks for using this menu program.");
     }
 
-
+    /**
+     * A menu option that allows the user to add a team to the league
+     */
     public static void menuAddTeam() {
         boolean success;
         String teamname;
-        int teampoints;
+        int teamties;
         int teamwins;
         int teamlosses;
         do {
             System.out.println("What is the name of the team:");
             teamname = scanner.nextLine().trim();
             System.out.println("How games has this team tied:");
-            teampoints = scanner.nextInt();
+            teamties = scanner.nextInt();
             scanner.nextLine();
             System.out.println("How many wins of that team:");
             teamwins = scanner.nextInt();
@@ -141,14 +147,16 @@ public class Menu {
             System.out.println("How many games has this team lost:");
             teamlosses = scanner.nextInt();
             scanner.nextLine();
-            success = Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);
+            success = Data.storeteamdata(teamname, teamties, teamwins, teamlosses);
             if (!success) {
                 System.out.println("Team already exists. Try Again.\n");
             }
         } while (!success);
         System.out.println("Stored a new team.\n");
     }
-
+    /**
+     * A menu option that allows the user to add a player to an existing team
+     */
     public static void menuaddteamplayer() {
         boolean success;
         String playername;
@@ -164,6 +172,7 @@ public class Menu {
             do {
                 System.out.println("Full name of the player:");
                 playername = scanner.nextLine().trim();
+
                 System.out.println("What is the age of the player:");
                 playerage = scanner.nextInt();
                 scanner.nextLine();
@@ -181,7 +190,7 @@ public class Menu {
                 scanner.nextLine();
                 success = Data.storeplayerinteam(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows, playerballpossesion);
                 if (!success) {
-                    System.out.println("Player already exists in the system. Try Again.\n");
+                    System.out.println("Player already exists. Try Again.\n");
                 }
             } while (!success);
             System.out.println("Stored player in specified team\n");
@@ -189,33 +198,11 @@ public class Menu {
             System.out.println("Team does not exist. Please make team first then try again.");
         }
     }
-    public static void menusumofallstatsoftheleague(){
-        int points = 0;
-        int numofteams = 0;
-        int numofplayers = 0;
-        int numofwins = 0;
-        int numofties = 0;
-        int numofloss = 0;
-        for (String teamnames : Data.teams.keySet()){
-            numofteams += 1;
-            numofwins += Data.teams.get(teamnames)[1];
-            numofties += Data.teams.get(teamnames)[0];
-            numofloss += Data.teams.get(teamnames)[2];
-        }
-        for (String teamnamer : Data.teamplayers.keySet()){
-            for(String playername: Data.teamplayers.get(teamnamer).keySet()){
-                numofplayers += 1;
-                int [] playerstats = Data.teamplayers.get(teamnamer).get(playername);
-                points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);
-            }
-        }
-        System.out.println("Here is the culmanation of all the League's Stats");
-        System.out.println(LEAGUEPOINT);
-        System.out.println(LEAGUE_SEPERATE);
-        System.out.printf(LEAGUEFORMAT, numofteams, numofplayers, numofwins, numofloss, numofties, points);
-        System.out.println("\n");
-    }
 
+
+    /**
+     * A menu option that allows the user to remove an existing player of a team
+     */
     public static void menuremoveplayer(){
         String teamname;
         String playername;
@@ -223,21 +210,28 @@ public class Menu {
         System.out.println("What team would you like the player to be removed from:");
         teamname = scanner.nextLine();
         if (Data.DoesTeamNameExist(teamname)) {
-            System.out.println("What player would you like to remove");
-            playername = scanner.nextLine();
-            success = Data.removeplayer(teamname, playername);
-            if (success){
-                System.out.println("Player has been removed successfully\n");
+            if (Data.teamplayers.get(teamname) != null) {
+                System.out.println("What player would you like to remove");
+                playername = scanner.nextLine();
+                success = Data.removeplayer(teamname, playername);
+                if (success) {
+                    System.out.println("Player has been removed successfully\n");
+                } else {
+                    System.out.println("Player does not exist in the team.\n");
+                }
             } else{
-                System.out.println("Player does not exist in the team.\n");
+                System.out.println("There are no players in the team.\n");
             }
         } else {
             System.out.println("This team does not exist. Try again.\n");
         }
 
     }
+    /**
+     * A menu option that allows the user to view the list of teams in the league with the team stats
+     */
     public static void menuviewteamlist() {
-        if (Data.teams.isEmpty()){
+        if(Data.getteamlist()){
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         } else{
             System.out.println("Here is the list of all the teams with their stats:\n");
@@ -250,6 +244,9 @@ public class Menu {
             }
         }
     }
+    /**
+     * A menu option that allows the user to view the list of players and their stats of an existing team
+     */
     public static void menuteamplayerlist() {
         String teamname;
         HashMap<String, int[]> playerlist = new HashMap<>();
@@ -274,9 +271,12 @@ public class Menu {
         }
     }
 
+    /**
+     * A menu option that allows the user to view the ranking of all the teams from best win percentage at the top
+     * to the lowest win percentage at the bottom based on the number of games played
+     */
     public static void menuteamwinpercent() {
         HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
-        //HashMap<String, int[]>
         double ratio;
         if (!Data.teams.isEmpty()) {
             for (String teamnames : Data.teams.keySet()) {
@@ -318,47 +318,11 @@ public class Menu {
         }
     }
 
-
-
+    /**
+     * A menu option that allows the user to view the ranking of the highest scoring team based on the player points
+     * of the team from highest to lowest
+     */
     public static void menuhighestscoringteam(){
-//        if (!Data.teams.isEmpty()){
-//            if (!Data.teamplayers.isEmpty()){
-//                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
-//                for (String teamname : Data.teamplayers.keySet()){
-//                    int points = 0;
-//                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){
-//                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
-//                        points += (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];
-//                    }
-//                    ArrayList<String> teamList;
-//                    if (ReversePlayerMap.containsKey(points)){
-//                        teamList = ReversePlayerMap.get(points);
-//                    } else {
-//                        teamList = new ArrayList<>();
-//                    }
-//                    teamList.add(teamname);
-//                    ReversePlayerMap.put(points, teamList);
-//                }
-//                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
-//                sortedKeys.sort(Integer::compareTo);
-//                System.out.println("Here is the ranking of all the players according to their points:\n");
-//                System.out.println(HEADERTEAMPOINT);
-//                System.out.println(TEAMPOINT_SEPERATE);
-//                for (int x = (sortedKeys.size()); x > 0; x--){
-//                    Integer Integernum = sortedKeys.get(x - 1);
-//                    for (String team : ReversePlayerMap.get(Integernum)){
-//                        System.out.printf(TEAMPOINTFORMAT, (sortedKeys.size()+1) - x, team, Integernum);
-//                        System.out.println("\n");
-//                    }
-//                }
-//            }else{
-//                System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
-//            }
-//        } else{
-//            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
-//        }
-
-
         HashMap<String, Integer> team_points = new HashMap<>();
         ArrayList<String> teams_descending = new ArrayList<>();
         ArrayList<Integer> total_points = new ArrayList<>();
@@ -396,22 +360,15 @@ public class Menu {
         else{
             System.out.println("**There are currently no teams with players in the system, please go back to the menu and add them**");
         }
-    }
 
+    }
+    /**
+     * A menu option that allows the user to add a team to the league
+     */
     public static void menumostscoringplayers(){ // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
         if (!Data.teams.isEmpty()){
             if (!Data.teamplayers.isEmpty()){
                 HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
-                /*
-                in a hashmap, everything is unordered
-                Teams : Value -> Value: Teams
-                Value : ArrayList<playernames>
-                80: [player1]
-                80: [player1,player2]
-                40: [player3]
-                60: [player4]
-                40-60-80
-                 */
                 for (String teamname : Data.teamplayers.keySet()){
                     for (String playername : (Data.teamplayers.get(teamname)).keySet()){
                         int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
@@ -445,6 +402,9 @@ public class Menu {
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
     }
+    /**
+     * A menu option that allows the user to add a team to the league
+     */
     public static void menuplayeragecategory(){
         if (!Data.teams.isEmpty()){
             if (!Data.teamplayers.isEmpty()){
@@ -482,7 +442,33 @@ public class Menu {
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
     }
-} // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
-
-
-
+    /**
+     * A menu option that allows the user to view
+     */
+    public static void menusumofallstatsoftheleague(){
+        int points = 0;
+        int numofteams = 0;
+        int numofplayers = 0;
+        int numofwins = 0;
+        int numofties = 0;
+        int numofloss = 0;
+        for (String teamnames : Data.teams.keySet()){
+            numofteams += 1;
+            numofwins += Data.teams.get(teamnames)[1];
+            numofties += Data.teams.get(teamnames)[0];
+            numofloss += Data.teams.get(teamnames)[2];
+        }
+        for (String teamnamer : Data.teamplayers.keySet()){
+            for(String playername: Data.teamplayers.get(teamnamer).keySet()){
+                numofplayers += 1;
+                int [] playerstats = Data.teamplayers.get(teamnamer).get(playername);
+                points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);
+            }
+        }
+        System.out.println("Here is the culmanation of all the League's Stats");
+        System.out.println(LEAGUEPOINT);
+        System.out.println(LEAGUE_SEPERATE);
+        System.out.printf(LEAGUEFORMAT, numofteams, numofplayers, numofwins, numofloss, numofties, points);
+        System.out.println("\n");
+    }
+}
