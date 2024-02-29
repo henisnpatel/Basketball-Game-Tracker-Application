@@ -4,16 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="made new file with test cases">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="cleaned functions and added test cases in test file with jashan and henis">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Test.java" afterDir="false" />
     </list>
     <list id="a0c3237d-3d11-4f3a-9813-088b6b6c3945" name="Changes by gurwinder" comment="">
       <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Test.java" afterDir="false" />
     </list>
-    <list id="7d289589-d2b9-4574-879b-31bd3d6aaabb" name="Changes by henis" comment="">
+    <list id="440815e0-7028-465e-b2db-c93943b1d0c6" name="Changes by henis" comment="">
       <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Test.java" afterDir="false" />
     </list>
@@ -52,68 +54,112 @@
   <component name="LineStatusTrackerManager">
     <file path="$PROJECT_DIR$/src/Data.java">
       <ranges>
-        <range start1="3" end1="3" start2="3" end2="4" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="12" end1="13" start2="13" end2="14" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="16" end1="16" start2="17" end2="18" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="27" end1="28" start2="29" end2="31" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="30" end1="30" start2="33" end2="34" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="35" end1="36" start2="39" end2="40" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="48" end1="49" start2="52" end2="53" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="51" end1="52" start2="55" end2="56" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="55" end1="56" start2="59" end2="60" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="59" end1="63" start2="63" end2="68" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
-        <range start1="69" end1="69" start2="74" end2="101" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
+        <range start1="18" end1="20" start2="18" end2="20" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="21" end1="26" start2="21" end2="26" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="27" end1="28" start2="27" end2="28" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="31" end1="32" start2="31" end2="32" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="35" end1="37" start2="35" end2="37" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="39" end1="40" start2="39" end2="40" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="45" end1="49" start2="45" end2="49" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="53" end1="59" start2="53" end2="59" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="60" end1="61" start2="60" end2="61" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="65" end1="68" start2="65" end2="68" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="72" end1="73" start2="72" end2="73" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="77" end1="78" start2="77" end2="78" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="79" end1="80" start2="79" end2="80" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="81" end1="82" start2="81" end2="82" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="101" end1="101" start2="101" end2="169" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
       </ranges>
     </file>
     <file path="$PROJECT_DIR$/src/Test.java">
       <ranges>
-        <range start1="2" end1="3" start2="2" end2="2" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="4" end1="5" start2="3" end2="3" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="23" end1="23" start2="21" end2="26" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="95" end1="95" start2="98" end2="104" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="113" end1="114" start2="122" end2="123" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="121" end1="121" start2="130" end2="135" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="124" end1="125" start2="138" end2="139" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="126" end1="127" start2="140" end2="148" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="130" end1="131" start2="151" end2="161" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="132" end1="132" start2="162" end2="199" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="134" end1="135" start2="201" end2="201" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="136" end1="137" start2="202" end2="202" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="2" end1="2" start2="2" end2="3" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="3" end1="3" start2="4" end2="6" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="119" end1="120" start2="122" end2="123" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="129" end1="130" start2="132" end2="133" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="175" end1="175" start2="178" end2="190" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="190" end1="192" start2="205" end2="206" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="197" end1="198" start2="211" end2="212" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="199" end1="199" start2="213" end2="285" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
       </ranges>
     </file>
     <file path="$PROJECT_DIR$/src/Menu.java">
       <ranges>
-        <range start1="1" end1="2" start2="1" end2="1" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="4" end1="4" start2="3" end2="5" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="14" end1="15" start2="15" end2="16" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="21" end1="22" start2="22" end2="23" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="29" end1="29" start2="30" end2="31" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="70" end1="70" start2="72" end2="74" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="79" end1="80" start2="83" end2="83" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="84" end1="84" start2="87" end2="88" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="102" end1="110" start2="106" end2="114" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="124" end1="125" start2="128" end2="131" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="128" end1="129" start2="134" end2="135" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="135" end1="136" start2="141" end2="142" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="143" end1="144" start2="149" end2="150" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="150" end1="151" start2="156" end2="159" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="166" end1="166" start2="174" end2="175" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="183" end1="184" start2="192" end2="193" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="191" end1="217" start2="200" end2="200" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="218" end1="218" start2="201" end2="205" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="225" end1="232" start2="212" end2="223" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="238" end1="238" start2="229" end2="232" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="239" end1="240" start2="233" end2="234" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="252" end1="252" start2="246" end2="249" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="276" end1="276" start2="273" end2="277" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="278" end1="279" start2="279" end2="279" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="320" end1="322" start2="320" end2="324" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="323" end1="361" start2="325" end2="325" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="398" end1="399" start2="362" end2="362" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="400" end1="400" start2="363" end2="367" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="404" end1="414" start2="371" end2="371" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="447" end1="447" start2="404" end2="407" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
-        <range start1="484" end1="489" start2="444" end2="474" changelist="7d289589-d2b9-4574-879b-31bd3d6aaabb" />
+        <range start1="132" end1="133" start2="132" end2="133" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="134" end1="134" start2="134" end2="135" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="137" end1="138" start2="138" end2="139" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="149" end1="149" start2="150" end2="151" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="150" end1="151" start2="152" end2="153" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="153" end1="155" start2="155" end2="157" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="160" end1="161" start2="162" end2="163" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="163" end1="163" start2="165" end2="166" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="169" end1="172" start2="172" end2="175" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="174" end1="175" start2="177" end2="177" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="190" end1="190" start2="192" end2="193" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="191" end1="192" start2="194" end2="195" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="194" end1="197" start2="197" end2="200" changelist="440815e0-7028-465e-b2db-c93943b1d0c6" />
+        <range start1="200" end1="202" start2="203" end2="203" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="208" end1="209" start2="209" end2="210" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="210" end1="213" start2="211" end2="214" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="214" end1="217" start2="215" end2="218" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="218" end1="219" start2="219" end2="220" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="221" end1="222" start2="222" end2="223" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="224" end1="225" start2="225" end2="226" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="227" end1="228" start2="228" end2="228" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="233" end1="234" start2="233" end2="234" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="235" end1="236" start2="235" end2="236" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="237" end1="237" start2="237" end2="238" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="239" end1="240" start2="240" end2="241" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="251" end1="252" start2="252" end2="253" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="253" end1="256" start2="254" end2="257" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="257" end1="257" start2="258" end2="259" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="260" end1="261" start2="262" end2="263" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="265" end1="266" start2="267" end2="268" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="268" end1="269" start2="270" end2="271" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="278" end1="278" start2="280" end2="281" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="279" end1="283" start2="282" end2="287" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="286" end1="288" start2="290" end2="292" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="289" end1="290" start2="293" end2="294" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="292" end1="295" start2="296" end2="299" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="296" end1="297" start2="300" end2="301" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="298" end1="300" start2="302" end2="304" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="301" end1="301" start2="305" end2="306" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="303" end1="303" start2="308" end2="309" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="306" end1="306" start2="312" end2="313" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="307" end1="311" start2="314" end2="318" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="312" end1="312" start2="319" end2="320" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="315" end1="316" start2="323" end2="324" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="325" end1="363" start2="333" end2="374" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="365" end1="366" start2="376" end2="377" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="367" end1="370" start2="378" end2="381" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="371" end1="378" start2="382" end2="390" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="379" end1="380" start2="391" end2="392" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="381" end1="383" start2="393" end2="395" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="385" end1="385" start2="397" end2="398" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="388" end1="388" start2="401" end2="402" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="390" end1="390" start2="404" end2="405" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="391" end1="393" start2="406" end2="408" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="394" end1="394" start2="409" end2="410" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="397" end1="398" start2="413" end2="414" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="400" end1="401" start2="416" end2="417" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="405" end1="406" start2="421" end2="422" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="408" end1="410" start2="424" end2="426" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="411" end1="414" start2="427" end2="431" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="415" end1="418" start2="432" end2="435" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="419" end1="420" start2="436" end2="437" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="421" end1="423" start2="438" end2="440" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="425" end1="425" start2="442" end2="443" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="428" end1="428" start2="446" end2="447" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="430" end1="430" start2="449" end2="450" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="431" end1="432" start2="451" end2="452" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="434" end1="434" start2="454" end2="455" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="437" end1="438" start2="458" end2="459" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="440" end1="441" start2="461" end2="462" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="445" end1="446" start2="466" end2="467" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="448" end1="449" start2="469" end2="470" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="454" end1="459" start2="475" end2="480" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="460" end1="465" start2="481" end2="486" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
+        <range start1="467" end1="468" start2="488" end2="489" changelist="a0c3237d-3d11-4f3a-9813-088b6b6c3945" />
       </ranges>
     </file>
   </component>
@@ -131,6 +177,9 @@
     "Application.Main.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
     "JUnit.DataTest.DoesPlayerExist.executor": "Run",
+    "JUnit.DataTest.MostsScoringPlayer.executor": "Run",
+    "JUnit.DataTest.MostsScoringTeams.executor": "Run",
+    "JUnit.DataTest.PlayersNearRetirement.executor": "Run",
     "JUnit.DataTest.RemoveNonExistentPlayerFromTeam1.executor": "Run",
     "JUnit.DataTest.RemovePlayer.executor": "Run",
     "JUnit.DataTest.RemovePlayerFromTeam1.executor": "Run",
@@ -142,6 +191,7 @@
     "JUnit.DataTest.StoreSameNamePlayerButDifferentTeam.executor": "Run",
     "JUnit.DataTest.does2TeamNameExist.executor": "Run",
     "JUnit.DataTest.doesTeamNameExist.executor": "Run",
+    "JUnit.DataTest.executor": "Run",
     "JUnit.DataTest.store2teamdata.executor": "Run",
     "JUnit.DataTest.store2teamdatsameteam.executor": "Run",
     "JUnit.DataTest.storeplayerinteam.executor": "Run",
@@ -162,39 +212,32 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.Main">
-    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="Main" />
-      <module name="CPSC233GroupProject" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="DataTest.DoesPlayerExist" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="JUnit.DataTest.winratio">
+    <configuration name="DataTest.MostsScoringPlayer" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="DoesPlayerExist" />
+      <option name="METHOD_NAME" value="MostsScoringPlayer" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.RemoveNonExistentPlayerFromTeam1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.MostsScoringTeams" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="RemoveNonExistentPlayerFromTeam1" />
+      <option name="METHOD_NAME" value="MostsScoringTeams" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.StoreAlreadyExistingPlayerInTeam1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.PlayersNearRetirement" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="StoreAlreadyExistingPlayerInTeam1" />
+      <option name="METHOD_NAME" value="PlayersNearRetirement" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -210,13 +253,23 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="DataTest.winratio" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CPSC233GroupProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="DataTest" />
+      <option name="METHOD_NAME" value="winratio" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Main" />
-        <item itemvalue="JUnit.DataTest.DoesPlayerExist" />
-        <item itemvalue="JUnit.DataTest.StoreAlreadyExistingPlayerInTeam1" />
+        <item itemvalue="JUnit.DataTest.winratio" />
+        <item itemvalue="JUnit.DataTest.PlayersNearRetirement" />
+        <item itemvalue="JUnit.DataTest.MostsScoringTeams" />
+        <item itemvalue="JUnit.DataTest.MostsScoringPlayer" />
         <item itemvalue="JUnit.DataTest.StoreNewPlayerInTeam1" />
-        <item itemvalue="JUnit.DataTest.RemoveNonExistentPlayerFromTeam1" />
       </list>
     </recent_temporary>
   </component>
@@ -470,6 +523,7 @@
     <MESSAGE value="Changes by group members" />
     <MESSAGE value="finished menuhighestscoringteam (with jashan)" />
     <MESSAGE value="made new file with test cases" />
-    <option name="LAST_COMMIT_MESSAGE" value="made new file with test cases" />
+    <MESSAGE value="cleaned functions and added test cases in test file with jashan and henis" />
+    <option name="LAST_COMMIT_MESSAGE" value="cleaned functions and added test cases in test file with jashan and henis" />
   </component>
 </project>

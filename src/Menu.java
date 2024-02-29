@@ -130,12 +130,13 @@ public class Menu {
      * A menu option that allows the user to add a team to the league
      */
     public static void menuAddTeam() {
-        boolean success;
+        boolean success;// variable used to check if the team is stored successfully
         String teamname;
+        // team stats that will be stored using these variables
         int teamties;
         int teamwins;
         int teamlosses;
-        do {
+        do {// collects data from the user about the team like the name, ties, wins, and losses
             System.out.println("What is the name of the team:");
             teamname = scanner.nextLine().trim();
             System.out.println("How games has this team tied:");
@@ -147,32 +148,33 @@ public class Menu {
             System.out.println("How many games has this team lost:");
             teamlosses = scanner.nextInt();
             scanner.nextLine();
+            // stores the outcome of storingteam function whether it is successful or not
             success = Data.storeteamdata(teamname, teamties, teamwins, teamlosses);
-            if (!success) {
+            if (!success) {//if not successful means that the team already exists so tells the user to try again
                 System.out.println("Team already exists. Try Again.\n");
             }
-        } while (!success);
-        System.out.println("Stored a new team.\n");
+        } while (!success);//runs the entire process again if the team already exists to make the user add a new team
+        System.out.println("Stored a new team.\n");//states that team was stored successfully
     }
     /**
      * A menu option that allows the user to add a player to an existing team
      */
     public static void menuaddteamplayer() {
-        boolean success;
+        boolean success; // variable used to check if the player is stored successfully
         String playername;
         String teamname;
+        // player stats that will be stored using these variables
         int player2pointers;
         int player3pointers;
         int playerfreethrows;
         int playerage;
         int playerballpossesion;
         System.out.println("What is the name of the team with the player you want to add:");
-        teamname = scanner.nextLine().trim();
-        if (Data.DoesTeamNameExist(teamname)) {
-            do {
+        teamname = scanner.nextLine().trim();//stores the chosen team from the user
+        if (Data.DoesTeamNameExist(teamname)) {//checks if the team name exists before adding a player to that team
+            do {// collects data from the user about the player like the name, age, points, freethrows and ball possession
                 System.out.println("Full name of the player:");
                 playername = scanner.nextLine().trim();
-
                 System.out.println("What is the age of the player:");
                 playerage = scanner.nextInt();
                 scanner.nextLine();
@@ -188,56 +190,55 @@ public class Menu {
                 System.out.println("What is the ball possesion percentage of the player:");
                 playerballpossesion = scanner.nextInt();
                 scanner.nextLine();
+                // stores the outcome of storingplayer function whether it is successful or not
                 success = Data.storeplayerinteam(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows, playerballpossesion);
-                if (!success) {
+                if (!success) {//if not successful means that the player already exists so tells the user to try again
                     System.out.println("Player already exists. Try Again.\n");
                 }
-            } while (!success);
-            System.out.println("Stored player in specified team\n");
-        } else {
+            } while (!success);//runs the entire process again if the player already exists to make the user add a new player
+            System.out.println("Stored player in specified team\n");//states that player was stored successfully
+        } else {//states that team does not exist and tells the user to make team first
             System.out.println("Team does not exist. Please make team first then try again.");
         }
     }
-
-
     /**
      * A menu option that allows the user to remove an existing player of a team
      */
     public static void menuremoveplayer(){
         String teamname;
         String playername;
-        boolean success;
+        boolean success;//used to check if the player was removed successfully
         System.out.println("What team would you like the player to be removed from:");
-        teamname = scanner.nextLine();
-        if (Data.DoesTeamNameExist(teamname)) {
-            if (Data.teamplayers.get(teamname) != null) {
+        teamname = scanner.nextLine();//stores the chosen team from the team for the player to be removed
+        if (Data.DoesTeamNameExist(teamname)) {//checks if the team name exists before removing a player to that team
+            if (Data.teamplayers.get(teamname) != null) {//checks if there are no players in the team
                 System.out.println("What player would you like to remove");
-                playername = scanner.nextLine();
-                success = Data.removeplayer(teamname, playername);
-                if (success) {
+                playername = scanner.nextLine();//stores the player name to be removed
+                success = Data.removeplayer(teamname, playername);//stores the outcome of whether player was removed or not
+                if (success) {//states that player was removed
                     System.out.println("Player has been removed successfully\n");
-                } else {
+                } else {//states player does not exist for it to be removed
                     System.out.println("Player does not exist in the team.\n");
                 }
-            } else{
+            } else{//states that there are no players in the team
                 System.out.println("There are no players in the team.\n");
             }
-        } else {
+        } else {//states that the team does not exist for this function to work
             System.out.println("This team does not exist. Try again.\n");
         }
-
     }
     /**
      * A menu option that allows the user to view the list of teams in the league with the team stats
      */
     public static void menuviewteamlist() {
-        if(Data.getteamlist()){
+        if (Data.teams.isEmpty()){//checks if there are any teams in the league if not then states that there are no teams in the system
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
-        } else{
+        } else{//if there are teams to list then lists them out with their specific stats
             System.out.println("Here is the list of all the teams with their stats:\n");
+            //formatting make the list more clear and easy to visualize
             System.out.println(HEADER);
             System.out.println(TEAM_SEP);
-            for(String name: Data.teams.keySet()){
+            for(String name: Data.teams.keySet()){//loops through the teams hashmap and prints out all the teams in the system with their stats in a table design
                 int [] values = Data.teams.get(name);
                 System.out.printf(TEAM_FORMAT, name, values[0], values[1], values[2]);
                 System.out.println("\n");
@@ -249,24 +250,25 @@ public class Menu {
      */
     public static void menuteamplayerlist() {
         String teamname;
-        HashMap<String, int[]> playerlist = new HashMap<>();
+        HashMap<String, int[]> playerlist = new HashMap<>();//created hashmap to store the inner hashmap for the players of a team
         System.out.println("Which team's roster would you like to see");
-        teamname = scanner.nextLine();
-        if (Data.DoesTeamNameExist(teamname)) {
-            if (Data.teamplayers.get(teamname) != null) {
+        teamname = scanner.nextLine();//stores the team name from the user to be used to get the team players
+        if (Data.DoesTeamNameExist(teamname)) {//checks if the team exists or not in the system
+            if (Data.teamplayers.get(teamname) != null) {//if the team has players then only the code will run
                 System.out.printf("\nHere is the list of the players in the team: %s\n", teamname);
+                //formatting make the list more clear and easy to visualize
                 System.out.println(PLAYER_HEADER);
                 System.out.println(PLAYER_SEP);
                 playerlist = Data.teamplayers.get(teamname);
-                for (String playername : playerlist.keySet()) {
+                for (String playername : playerlist.keySet()) {//loops through the teams hashmap and prints out all the players in the system with their stats in a table design
                     int[] stats = playerlist.get(playername);
                     System.out.printf(PLAYER_FORMAT, playername, stats[0], stats[1], stats[2], stats[3], stats[4]);
                     System.out.println("\n");
                 }
-            } else {
+            } else {//states that the team has no players to list and the team is empty
                 System.out.println("The team has no players to list, please add players first.\n");
             }
-        } else {
+        } else {//states that the team does not exist for this function to work
             System.out.println("This team does not exist, please make team first, add players then look at the list.\n");
         }
     }
@@ -276,44 +278,50 @@ public class Menu {
      * to the lowest win percentage at the bottom based on the number of games played
      */
     public static void menuteamwinpercent() {
+        //reverses the map to make the value the key and the key the value so data is more accessible
         HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
-        double ratio;
-        if (!Data.teams.isEmpty()) {
-            for (String teamnames : Data.teams.keySet()) {
-                int[] teamstats = Data.teams.get(teamnames);
+        double ratio;//initializes a double variable
+        if (!Data.teams.isEmpty()) {//checks if the team is empty, if not then runs the function
+            for (String teamnames : Data.teams.keySet()) {//gets out all the teamnames from all the teams
+                int[] teamstats = Data.teams.get(teamnames);//gets out all the stats for each of those teams
+                //stores each team stat into a seperate variable to be used in calculations
                 int tie = teamstats[0];
                 int win = teamstats[1];
                 int loss = teamstats[2];
-                if ((tie + win + loss) != 0){
-                    ratio = (double) win / (tie + win + loss);
+                if ((tie + win + loss) != 0){//adds up all the ties, wins, and losses to get total number of games played for teams
+                    ratio = (double) win / (tie + win + loss);//calculates the win percentage
                 }
-                else{
+                else{//otherwise set the ratio to 0
                     ratio = 0;
                 }
-                ArrayList<String> teamsList;
-                if (ReverseMap.containsKey(ratio)){
-                    teamsList = ReverseMap.get(ratio);
+                ArrayList<String> teamsList;//initializes an arraylist to be used
+                if (ReverseMap.containsKey(ratio)){//checks if the ratio exists in the reversemap as a key
+                    teamsList = ReverseMap.get(ratio);//if it does then stores the value of the key in the arraylist
                 } else {
-                    teamsList = new ArrayList<>();
+                    teamsList = new ArrayList<>();//otherwise makes a new arraylist
                 }
-                teamsList.add(teamnames);
-                ReverseMap.put(ratio, teamsList);
+                teamsList.add(teamnames);//adds every teamname in the system to the list
+                ReverseMap.put(ratio, teamsList);//inserts a key value into the hashmap with the ratio being the key and the list as the value
             }
+            //sorts the keys in ascending order
             List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
             sortedKeys.sort(Double::compareTo);
+            //some formatting to make it more clear and separates the values
             System.out.println("Here is the ranking of all the teams with their win ratios:\n");
             System.out.println(HEADERSTATS);
             System.out.println(TEAM_SEPERATE);
+            //since the list is in ascending order we start from the end to get the highest win percentage as the first list item printed
             for (int x = (sortedKeys.size()); x > 0; x--){
-                Double doublenum = sortedKeys.get(x - 1);
-                for (String team : ReverseMap.get(doublenum)){
-                    int[] finalstatslist = Data.teams.get(team);
-                    int gamesplayed = finalstatslist[1] + finalstatslist[0] + finalstatslist[2];
+                Double doublenum = sortedKeys.get(x - 1);//gets the ratio out of the list
+                for (String team : ReverseMap.get(doublenum)){//loops through the arraylist of teams in values of the hashmap
+                    int[] finalstatslist = Data.teams.get(team);//gets the stats from each of the teams
+                    int gamesplayed = finalstatslist[1] + finalstatslist[0] + finalstatslist[2];//adds all the stats to get total value to be displayed
                     System.out.printf(TEAMSTATS_FORMAT, (sortedKeys.size()+1) - x, team, finalstatslist[1], gamesplayed, doublenum);
+                    //prints out the information of the team and its win percentage and does it so that it's ranked from highest to lowest
                     System.out.println("\n");
                 }
             }
-        } else {
+        } else {//states that function cant be run because no teams in the system
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
     }
@@ -323,149 +331,162 @@ public class Menu {
      * of the team from highest to lowest
      */
     public static void menuhighestscoringteam(){
-        HashMap<String, Integer> team_points = new HashMap<>();
-        ArrayList<String> teams_descending = new ArrayList<>();
-        ArrayList<Integer> total_points = new ArrayList<>();
-        ArrayList<Integer> total_points_descending = new ArrayList<>();
-        if (!Data.teamplayers.isEmpty()){
-            for (String teams: Data.teamplayers.keySet()){
-                int points = 0;
-                HashMap<String, int[]> hashplayer = Data.teamplayers.get(teams);
-                for (String players: hashplayer.keySet()){
-                    int [] playerstats = hashplayer.get(players);
-                    points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);
-                    total_points.add(points);
-                }
-                team_points.put(teams, points);
-            }
-            total_points.sort(Integer::compareTo);
-            for (int i = (total_points.size() - 1); i >= 0; i--) {
-                total_points_descending.add(total_points.get(i));
-            }
-            for (int i = 0; i < team_points.size(); i++) {
-                for (String teams: team_points.keySet()) {
-                    if (team_points.get(teams) == total_points_descending.get(i) && !teams_descending.contains(teams)) {
-                        teams_descending.add(teams);
-                    }
-                }
-            }
-            System.out.println("Here is the ranking of all the teams with their points:\n");
-            System.out.println(HEADERTEAMPOINT);
-            System.out.println(TEAMPOINT_SEPERATE);
-            for(int x = 0; x < teams_descending.size(); x++){
-                System.out.printf(TEAMPOINTFORMAT, x+1, teams_descending.get(x), total_points_descending.get(x));
-                System.out.println("\n");
-            }
-        }
-        else{
-            System.out.println("**There are currently no teams with players in the system, please go back to the menu and add them**");
-        }
-
-    }
-    /**
-     * A menu option that allows the user to add a team to the league
-     */
-    public static void menumostscoringplayers(){ // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
-        if (!Data.teams.isEmpty()){
-            if (!Data.teamplayers.isEmpty()){
+        if (!Data.teams.isEmpty()) {//checks if the team is empty, if not then runs the function
+            if (!Data.teamplayers.isEmpty()) {//checks if the teamplauers is empty and if not then runs the function
                 HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
-                for (String teamname : Data.teamplayers.keySet()){
-                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){
-                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
-                        int points = (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];
-                        ArrayList<String> playerList;
-                        if (ReversePlayerMap.containsKey(points)){
-                            playerList = ReversePlayerMap.get(points);
-                        } else {
-                            playerList = new ArrayList<>();
-                        }
-                        playerList.add(playername);
-                        ReversePlayerMap.put(points, playerList);
+                //reverses the map to make the value the key and the key the value so data is more accessible
+                for (String teamname : Data.teamplayers.keySet()) {//gets out all the team names from the hashmap
+                    int points = 0;
+                    for (String playername : (Data.teamplayers.get(teamname)).keySet()) {//gets the playernames from the hashmap inside the hashmap
+                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);//stores the stats of every player in the array
+                        points += (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];//adds up all the points of the players in that team by adding the 2pointers, 3pointers, and freethrows
                     }
+                    ArrayList<String> teamList;//initializes an arraylist to be used
+                    if (ReversePlayerMap.containsKey(points)) {//checks if the points exists in the reversemap as a key
+                        teamList = ReversePlayerMap.get(points);//if it does then stores the value of the key in the arraylist which are the teams
+                    } else {
+                        teamList = new ArrayList<>();//otherwise makes a new arraylist
+                    }
+                    teamList.add(teamname);//adds every teamname in the system to the list
+                    ReversePlayerMap.put(points, teamList);//inserts a key value into the hashmap with the total points being the key and the list as the value
                 }
+                //sorts the keys in ascending order
                 List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
                 sortedKeys.sort(Integer::compareTo);
                 System.out.println("Here is the ranking of all the players according to their points:\n");
-                System.out.println(HEADERPOINT);
-                System.out.println(POINT_SEPERATE);
-                for (int x = (sortedKeys.size()); x > 0; x--){
-                    Integer Integernum = sortedKeys.get(x - 1);
-                    for (String player : ReversePlayerMap.get(Integernum)){
-                        System.out.printf(PLAYERPOINTFORMAT, (sortedKeys.size()+1) - x, player, Integernum);
+                //adds formatting to make display more clear
+                System.out.println(HEADERTEAMPOINT);
+                System.out.println(TEAMPOINT_SEPERATE);
+                //since the list is in ascending order we start from the end to get the highest scoring team as the first list item printed
+                for (int x = (sortedKeys.size()); x > 0; x--) {
+                    Integer Integernum = sortedKeys.get(x - 1);//gets the points out of the list
+                    for (String team : ReversePlayerMap.get(Integernum)) {//loops through reversemap to the get all the data out
+                        System.out.printf(TEAMPOINTFORMAT, (sortedKeys.size() + 1) - x, team, Integernum);
+                        //prints out the highest scoring team and does it so that it's ranked from highest to lowest
                         System.out.println("\n");
                     }
                 }
-            }else{
+            } else {//states that function cant be run because no players in the team to add up the points
                 System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
             }
-        } else{
+        } else {//states that function cant be run because no teams in the system
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
     }
     /**
-     * A menu option that allows the user to add a team to the league
+     * A menu option that allows the user to view the ranking of the highest scoring players from highest to lowest
      */
-    public static void menuplayeragecategory(){
-        if (!Data.teams.isEmpty()){
-            if (!Data.teamplayers.isEmpty()){
+    public static void menumostscoringplayers(){
+        if (!Data.teams.isEmpty()){//checks if the team is empty, if not then runs the function
+            if (!Data.teamplayers.isEmpty()){//checks if the teamplauers is empty and if not then runs the function
                 HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
-                for (String teamname : Data.teamplayers.keySet()){
-                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){
-                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
-                        int age = statlist[0];
-                        ArrayList<String> playerList;
-                        if (ReversePlayerMap.containsKey(age)){
-                            playerList = ReversePlayerMap.get(age);
+                //reverses the map to make the value the key and the key the value so data is more accessible
+                for (String teamname : Data.teamplayers.keySet()){//gets out all the team names from the hashmap
+                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){//gets the playernames from the hashmap inside the hashmap
+                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);//stores the stats of every player in the array
+                        int points = (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];//adds up all the points of the players in that team by adding the 2pointers, 3pointers, and freethrows
+                        ArrayList<String> playerList;//initializes an arraylist to be used
+                        if (ReversePlayerMap.containsKey(points)){//checks if the points exists in the reversemap as a key
+                            playerList = ReversePlayerMap.get(points);//if it does then stores the value of the key in the arraylist which are the players
                         } else {
-                            playerList = new ArrayList<>();
+                            playerList = new ArrayList<>();//otherwise makes a new arraylist
                         }
-                        playerList.add(playername);
-                        ReversePlayerMap.put(age, playerList);
+                        playerList.add(playername);//adds every playername in the system to the list
+                        ReversePlayerMap.put(points, playerList);//inserts a key value into the hashmap with the points being the key and the player list as the value
                     }
                 }
+                //sorts the keys in ascending order
+                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
+                sortedKeys.sort(Integer::compareTo);
+                System.out.println("Here is the ranking of all the players according to their points:\n");
+                //adds formatting to make display more clear
+                System.out.println(HEADERPOINT);
+                System.out.println(POINT_SEPERATE);
+                //since the list is in ascending order we start from the end to get the highest scoring player as the first list item printed
+                for (int x = (sortedKeys.size()); x > 0; x--){
+                    Integer Integernum = sortedKeys.get(x - 1);//gets the points out of the list
+                    for (String player : ReversePlayerMap.get(Integernum)){//loops through reversemap to the get all the data out
+                        System.out.printf(PLAYERPOINTFORMAT, (sortedKeys.size()+1) - x, player, Integernum);
+                        //prints out the highest scoring players and does it so that it's ranked from highest to lowest
+                        System.out.println("\n");
+                    }
+                }
+            }else{//states that function cant be run because no players in the team to add up the points
+                System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
+            }
+        } else{//states that function cant be run because no teams in the system
+            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
+        }
+    }
+    /**
+     * A menu option that allows the user to see the oldest players in the team to the youngest in a rank
+     */
+    public static void menuplayeragecategory(){
+        if (!Data.teams.isEmpty()){//checks if the team is empty, if not then runs the function
+            if (!Data.teamplayers.isEmpty()){//checks if the teamplauers is empty and if not then runs the function
+                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
+                //reverses the map to make the value the key and the key the value so data is more accessible
+                for (String teamname : Data.teamplayers.keySet()){//gets out all the team names from the hashmap
+                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){//gets the playernames from the hashmap inside the hashmap
+                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);//stores the stats of every player in the array
+                        int age = statlist[0];
+                        ArrayList<String> playerList;//initializes an arraylist to be used
+                        if (ReversePlayerMap.containsKey(age)){//checks if the age exists in the reversemap as a key
+                            playerList = ReversePlayerMap.get(age);//if it does then stores the value of the key in the arraylist which are the players
+                        } else {
+                            playerList = new ArrayList<>();//otherwise makes a new arraylist
+                        }
+                        playerList.add(playername);//adds every playername in the system to the list
+                        ReversePlayerMap.put(age, playerList);//inserts a key value into the hashmap with the age being the key and the player list as the value
+                    }
+                }
+                //sorts the keys in ascending order
                 List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
                 sortedKeys.sort(Integer::compareTo);
                 System.out.println("Here is the ranking of all the players according to their ages\n");
+                //adds formatting to make display more clear
                 System.out.println(HEADERAGE);
                 System.out.println(AGE_SEPERATE);
+                //since the list is in ascending order we start from the end to get the oldest player as the first list item printed
                 for (int x = (sortedKeys.size()); x > 0; x--){
-                    Integer Integernum = sortedKeys.get(x - 1);
+                    Integer Integernum = sortedKeys.get(x - 1);//gets the age out of the list
                     for (String ager : ReversePlayerMap.get(Integernum)){
                         System.out.printf(AGEFORMAT, (sortedKeys.size()+1) - x, ager, Integernum);
+                        //prints out the oldest players and does it so that it's ranked from highest to lowest
                         System.out.println("\n");
                     }
                 }
-            }else{
+            }else{//states that function cant be run because no players in the team to add up the points
                 System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
             }
-        } else{
+        } else{//states that function cant be run because no teams in the system
             System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
         }
     }
     /**
-     * A menu option that allows the user to view
+     * A menu option that allows the user to view the summation of all data stored previously like total teams, total players etc...
      */
     public static void menusumofallstatsoftheleague(){
-        int points = 0;
+        int points = 0; //the reason all of these are zeros are in case no teams or players are added to the system
         int numofteams = 0;
         int numofplayers = 0;
         int numofwins = 0;
         int numofties = 0;
         int numofloss = 0;
-        for (String teamnames : Data.teams.keySet()){
-            numofteams += 1;
-            numofwins += Data.teams.get(teamnames)[1];
-            numofties += Data.teams.get(teamnames)[0];
-            numofloss += Data.teams.get(teamnames)[2];
+        for (String teamnames : Data.teams.keySet()){//for each team in the hashmap data.teams
+            numofteams += 1;//number of teams counter plus one
+            numofwins += Data.teams.get(teamnames)[1];//number of wins counter plus what the current team has
+            numofties += Data.teams.get(teamnames)[0];//number of ties counter plus what the current team has
+            numofloss += Data.teams.get(teamnames)[2];//number of losses counter plus what the current team has
         }
-        for (String teamnamer : Data.teamplayers.keySet()){
-            for(String playername: Data.teamplayers.get(teamnamer).keySet()){
-                numofplayers += 1;
-                int [] playerstats = Data.teamplayers.get(teamnamer).get(playername);
-                points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);
+        for (String teamnamer : Data.teamplayers.keySet()){//for each team in the hashmap data.teamplayer
+            for(String playername: Data.teamplayers.get(teamnamer).keySet()){//for each player in each team
+                numofplayers += 1;//number of players counter plus one
+                int [] playerstats = Data.teamplayers.get(teamnamer).get(playername);//makes the stats of each player into a easily readable variable
+                points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);//two points added for each 2pointer, 3 for 3s, and 1s for freethrows
             }
         }
-        System.out.println("Here is the culmanation of all the League's Stats");
+        System.out.println("Here is the culmanation of all the League's Stats");//this is all the formatting
         System.out.println(LEAGUEPOINT);
         System.out.println(LEAGUE_SEPERATE);
         System.out.printf(LEAGUEFORMAT, numofteams, numofplayers, numofwins, numofloss, numofties, points);
