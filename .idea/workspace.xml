@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Updated test file">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Test.java" afterDir="false" />
-    </list>
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="updated functions and testing" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -323,7 +317,31 @@
       <option name="project" value="LOCAL" />
       <updated>1709159315308</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="added comments with group">
+      <option name="closed" value="true" />
+      <created>1709197552314</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1709197552314</updated>
+    </task>
+    <task id="LOCAL-00025" summary="added functions to the data class with group">
+      <option name="closed" value="true" />
+      <created>1709197586449</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1709197586449</updated>
+    </task>
+    <task id="LOCAL-00026" summary="updated functions and testing">
+      <option name="closed" value="true" />
+      <created>1709197617496</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1709197617496</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -363,6 +381,9 @@
     <MESSAGE value="Made the view playerlist function working" />
     <MESSAGE value="added testing class" />
     <MESSAGE value="Updated test file" />
-    <option name="LAST_COMMIT_MESSAGE" value="Updated test file" />
+    <MESSAGE value="added comments with group" />
+    <MESSAGE value="added functions to the data class with group" />
+    <MESSAGE value="updated functions and testing" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated functions and testing" />
   </component>
 </project>
