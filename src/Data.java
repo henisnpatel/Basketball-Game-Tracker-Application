@@ -9,6 +9,11 @@ import java.util.HashSet;
  */
 
 public class Data {
+
+    public static void reset(){
+        teams.clear();
+        teamplayers.clear();
+    }
     public static final HashMap<String, HashMap<String, int[]>> teamplayers = new HashMap<>();
     public static final HashMap<String, int[]> teams = new HashMap<>();
 
@@ -23,19 +28,44 @@ public class Data {
     public static boolean DoesTeamNameExist(String teamname){
         return (teams.containsKey(teamname));
     }
-    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int playerpoints, int player3pointers, int playerfreethrows, int playerballpossesion) {
+    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows, int playerballpossesion) {
         HashMap<String, int[]> players = teamplayers.get(teamname);
         if (players == null) {
             players = new HashMap<>();
         }
+        if(DoesPlayerExist(playername)){
+            return false;
+        }
         if (players.containsKey(playername)) {
             return false;
         } else {
-            int[] playerstat = {playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion};
+            int[] playerstat = {playerage, player2pointers, player3pointers, playerfreethrows, playerballpossesion};
             players.put(playername, playerstat);
             teamplayers.put(teamname, players);
             return true;
         }
+    }
+
+    public static boolean removeplayer(String teamname, String playername){
+        HashMap<String, int[]> newroster = new HashMap<>();
+        newroster = teamplayers.get(teamname);
+        if (newroster.containsKey(playername)){
+            newroster.remove(playername);
+            teamplayers.put(teamname, newroster);
+            return true;
+        }else {
+            return false;
+        }
+    }
+    public static boolean DoesPlayerExist(String playername){
+        for (String team: teamplayers.keySet()){
+            for (String player: teamplayers.get(team).keySet()){
+                if (player == playername){
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
 
