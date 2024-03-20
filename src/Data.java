@@ -10,6 +10,11 @@ import java.util.List;
 
 public class Data {
 
+    public void reset(){
+        teamplayers.clear();
+        teams.clear();
+    }
+
     public final HashMap<String, HashMap<String, Player>> teamplayers ;
     public final HashMap<String, Team> teams ;
 
@@ -20,11 +25,11 @@ public class Data {
 
 
     public HashMap<String, Team> getallteams(){
-        return this.teams;
+        return teams;
     }
 
     public HashMap<String, HashMap<String, Player>> getteamplayers(){
-        return this.teamplayers;
+        return teamplayers;
     }
 
     public int getallplayers(){
@@ -53,9 +58,6 @@ public class Data {
     }
 
     public  boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows) {
-        if(!teamplayers.containsKey(teamname)) {
-            return false;
-        }
         HashMap<String, Player> players = teamplayers.get(teamname);
         if (players == null) {
             players = new HashMap<>();

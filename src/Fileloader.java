@@ -1,9 +1,8 @@
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.io.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Scanner;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
@@ -14,15 +13,65 @@ import java.util.List;
 public class Fileloader {
 
     public static Data load(File file) {
+        Data data = new Data();
+
+        try (Scanner sc = new Scanner(file)) {
+            String line = sc.nextLine();
+            if (!line.equals("Teams")) {
+                return null;
+            }
+            boolean found_players = false;
+            while (sc.hasNextLine()) {
+                line = sc.nextLine();
+                if (line.equals("Players")) {
+                    found_players = true;
+                    break;
+                }
+                String[] parts = line.split(",");
+                if (parts.length != 4){
+                    return null;
+                }
+                String name = parts[0];
+                int teamties = Integer.parseInt(parts[1]);
+                int teamwins = Integer.parseInt(parts[2]);
+                int teamlosses = Integer.parseInt(parts[3]);
+                data.storeteamdata(name, teamties, teamwins, teamlosses);
+            }
+            if(!found_players){
+                return null;
+            }
+            while (sc.hasNextLine()) {
+                line = sc.nextLine();
+                String[] parts = line.split(",");
+                if (parts.length == 6) {
+                    String playername = parts[0];
+                    String teamname = parts[1];
+                    int age = Integer.parseInt(parts[2]);
+                    int two_pointers = Integer.parseInt(parts[3]);
+                    int three_pointers = Integer.parseInt(parts[4]);
+                    int freethrows = Integer.parseInt(parts[5]);
+                    data.storeplayerinteam(playername, teamname, age, two_pointers, three_pointers, freethrows);
+                }else {
+                    return null;
+                }
+            }
+        } catch (IOException ioe) {
+            return null;
+        }
+        return data;
+    }
+
+
+    /*public static Data L(File file) {
         ArrayList<String> TeamNames = new ArrayList<>();
         ArrayList<String[]> PlayerNames = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new java.io.FileReader(file));) {
             String line;
-            while((line = br.readLine()) != null){
+            while ((line = br.readLine()) != null) {
                 if (line.trim().isEmpty()) {
                     continue;
                 }
-                try{
+                try {
                     String[] FullLine = line.split(" ");
                     List<String> filteredWords = new ArrayList<>();
                     for (String word : FullLine) {
@@ -32,30 +81,30 @@ public class Fileloader {
                         }
                     }
                     String[] FileData = filteredWords.toArray(new String[0]);
-                    if (FileData.length != 4 || FileData.length != 7){
+                    if (FileData.length != 4 || FileData.length != 7) {
                         throw new IllegalArgumentException("Invalid length of data: Must be the length of 4 or 7");
                     }
-                    if (FileData.length == 4){//teams
+                    if (FileData.length == 4) {//teams
                         String teamname = FileData[0];
-                        if (!(teamname.matches("^[a-zA-Z]+$"))){//this line is a special type of syntax that sees if the letters are a-z and A-Z another version of this would be like "^[1-9][0-9]$" which checks 1-99
+                        if (!(teamname.matches("^[a-zA-Z]+$"))) {//this line is a special type of syntax that sees if the letters are a-z and A-Z another version of this would be like "^[1-9][0-9]$" which checks 1-99
                             throw new IllegalArgumentException("Invalid TeamName: contains non-alphabetical letters or does not contain first and last name");
                         }
-                        if(TeamNames.contains(teamname)){
+                        if (TeamNames.contains(teamname)) {
                             throw new IllegalArgumentException("core.objects.Team name already exists: No duplicate teams allowed");
                         }
                         TeamNames.add(teamname);
                         int wins = Integer.parseInt(FileData[1]);
                         int losses = Integer.parseInt(FileData[2]);
                         int ties = Integer.parseInt(FileData[3]);
-                        if (wins < 0 || losses < 0 || ties < 0){
+                        if (wins < 0 || losses < 0 || ties < 0) {
                             throw new IllegalArgumentException("core.objects.Team Stats cannot have values less than zero");
                         }
                         //this is where you add the team object to the core.Data list
                     }
-                    if (FileData.length == 7){//players
+                    if (FileData.length == 7) {//players
                         String playerfirstname = FileData[0];
                         String playerlastname = FileData[1];
-                        if (!(playerfirstname.matches("^[a-zA-Z]+$") && playerlastname.matches("^[a-zA-Z]+$"))){//this line is a special type of syntax that sees if the letters are a-z and A-Z another version of this would be like "^[1-9][0-9]$" which checks 1-99
+                        if (!(playerfirstname.matches("^[a-zA-Z]+$") && playerlastname.matches("^[a-zA-Z]+$"))) {//this line is a special type of syntax that sees if the letters are a-z and A-Z another version of this would be like "^[1-9][0-9]$" which checks 1-99
                             throw new IllegalArgumentException("Invalid PlayerName: contains non-alphabetical letters or does not contain first and last name");
                         }
                         for (String[] fullname : PlayerNames) {
@@ -66,36 +115,52 @@ public class Fileloader {
                         PlayerNames.add(new String[]{playerfirstname, playerlastname});
                         String FullPlayerName = playerfirstname + " " + playerlastname;
                         String playerteam = FileData[2];
-                        if(!(TeamNames.contains(playerteam))){
+                        if (!(TeamNames.contains(playerteam))) {
                             throw new IllegalArgumentException("core.objects.Player is in a non-existant team");
                         }
                         int Age = Integer.parseInt(FileData[3]);
-                        if (Age > 100){
+                        if (Age > 100) {
                             throw new IllegalArgumentException("core.objects.Player age cannot be over the age of 100 (they are probably retired)");
                         }
                         int TwoPoints = Integer.parseInt(FileData[4]);
                         int ThreePoints = Integer.parseInt(FileData[5]);
                         int FreeThrows = Integer.parseInt(FileData[6]);
-                        if (Age < 0 || TwoPoints < 0 || ThreePoints < 0 || FreeThrows < 0){
+                        if (Age < 0 || TwoPoints < 0 || ThreePoints < 0 || FreeThrows < 0) {
                             throw new IllegalArgumentException("core.objects.Player Stats cannot have values less than zero");
                         }
 
                         //this is where you add the player object to core.Data
 
                     }
-                }catch (NumberFormatException e) {
+                } catch (NumberFormatException e) {
                     throw new NumberFormatException("Invalid DataFormat: core.objects.Player Stats and core.objects.Team Stats cannot contain a non-integer value");
                 }
             }
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new UncheckedIOException(new IOException("File not found: " + file));
         }
         return null;
-    }
-    //return core.Data over here
+    }*/
+
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /*

@@ -73,7 +73,6 @@ public class Menu {
     private static Data data = new Data();
 
     private static final ArrayList<String> menuoptions = new ArrayList<>();
-
     static {
         menuoptions.add("Exit");
         menuoptions.add("Add a basketball team");
@@ -138,10 +137,14 @@ public class Menu {
             do{
                 System.out.println("Enter a filename:");
                 filename = scanner.nextLine().trim();
-            }while (!filename.isEmpty());
+            }while (filename.isEmpty());
             file = new File(filename);
         }while (file.exists() && !file.canWrite());
-        Filesaver.save(file, data);
+        if(Filesaver.save(file, data)){
+            System.out.printf("Saved to file %s%n", filename);
+        }else {
+            System.err.printf("Failed to Save to file %s%n", filename);
+        }
     }
 
     private static void load() {
@@ -151,10 +154,15 @@ public class Menu {
             do{
                 System.out.println("Enter a filename:");
                 filename = scanner.nextLine().trim();
-            }while (!filename.isEmpty());
+            }while (filename.isEmpty());
             file = new File(filename);
         }while (!file.exists() || !file.canRead());
-        data = Fileloader.load(file);
+        Data data = Fileloader.load(file);
+        if(data == null){
+            System.err.printf("Failed to load data from file %s%n", filename);
+        }else{
+            Menu.data = data;
+        }
     }
 
     /**
