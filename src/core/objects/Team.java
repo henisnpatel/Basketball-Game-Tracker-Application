@@ -1,0 +1,47 @@
+package core.objects;
+import java.util.ArrayList;
+
+public class Team {
+    protected String team_name;
+    protected int team_ties;
+    protected int team_wins;
+    protected int team_losses;
+    private final ArrayList<Player> playerlist;
+
+    public Team(String team_name, int team_ties, int team_wins, int team_losses) {
+        this.team_name = team_name;
+        this.team_ties = team_ties;
+        this.team_wins = team_wins;
+        this.team_losses = team_losses;
+        this.playerlist = new ArrayList<>();
+    }
+    public String getTeamName() {
+        return team_name;
+    }
+    public int getTeamTies() {
+        return team_ties;
+    }
+    public int getTeamWins() {
+        return team_wins;
+    }
+    public int getTeamLosses() {
+        return team_losses;
+    }
+
+    public double calculateWinPercentage() {
+        int totalGames = team_ties + team_wins + team_losses;
+        if (totalGames == 0) {
+            return 0.0;
+        }
+        return (double) team_wins / totalGames;
+    }
+
+    public int calculateTotalPoints() {
+        int totalPoints = 0;
+        for (Player player : playerlist) {
+            totalPoints += player.calculatePlayerPoints();
+        }
+        return totalPoints;
+    }
+
+}
