@@ -1,13 +1,16 @@
-import java.util.HashMap;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
+/*
+import java.core.util.HashMap;
+import java.core.util.ArrayList;
+import java.core.util.HashSet;
+import java.core.util.List;
 
+*/
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
  * Date: February 29th, 2024
  * Tutorial: 04
- */
+ *//*
+
 
 public class Data_copy {
     public static void reset() {
@@ -31,7 +34,7 @@ public class Data_copy {
         return (teams.containsKey(teamname));//this checks if the hashmap has the key of that name
     }
 
-    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows, int playerballpossesion) {
+    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows) {
         HashMap<String, int[]> players = teamplayers.get(teamname);//this is the inner hashmap of teamplayers
         if (players == null) {//if players weren't previously added it makes a new hashmap
             players = new HashMap<>();
@@ -42,7 +45,7 @@ public class Data_copy {
         if (players.containsKey(playername)) {
             return false;
         } else {
-            int[] playerstat = {playerage, player2pointers, player3pointers, playerfreethrows, playerballpossesion};//this initializes the int[] inside of the hashmap
+            int[] playerstat = {playerage, player2pointers, player3pointers, playerfreethrows};//this initializes the int[] inside of the hashmap
             players.put(playername, playerstat);//this puts it inside the innerhashmap
             teamplayers.put(teamname, players);//this puts the inner hashmap inside the overall hashmap with teamname being the key
             return true;//return true
@@ -73,12 +76,13 @@ public class Data_copy {
     }
 
     public static boolean getteamlist() {
-        if (Data.teams.isEmpty()) {
+        if (core.Data.teams.isEmpty()) {
             return true;
         }
         return false;
     }
-    /*public static List<Integer> mostscoringplayer(HashMap<String, HashMap<String, int[]>> teamplayers){//all the commmenting for this is the same on menu.java
+    */
+/*public static List<Integer> mostscoringplayer(HashMap<String, HashMap<String, int[]>> teamplayers){//all the commmenting for this is the same on menu.java
         HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
         for (String teamname : teamplayers.keySet()){
             for (String playername : (teamplayers.get(teamname)).keySet()){
@@ -165,5 +169,7 @@ public class Data_copy {
         List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
         sortedKeys.sort(Double::compareTo);
         return sortedKeys;
-    }*/
+    }*//*
+
 }
+*/
