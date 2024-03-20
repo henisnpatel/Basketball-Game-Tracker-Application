@@ -11,8 +11,8 @@ import java.util.ArrayList;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
-    private static final String PLAYER_FORMAT = "%-14s\t%-3s\t%-6s\t%-9s\t%-10s";
-    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername", "Age", "Points", "3Pointers", "Freethrows");
+    private static final String PLAYER_FORMAT = "%-14s\t%-10s\t%-3s\t%-6s\t%-9s\t%-10s";
+    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername","Team", "Age", "Points", "3Pointers", "Freethrows");
     private static String PLAYER_SEP = "";
     static {
         for (int i = 0; i<PLAYER_HEADER.length(); i++){
@@ -20,7 +20,7 @@ public class Menu {
         }
     }
     private static final String TEAM_FORMAT = "%-10s\t%-4s\t%-4s\t%-6s";
-    private static final String HEADER = String.format(TEAM_FORMAT, "core.objects.Team", "Ties", "Wins", "Losses");
+    private static final String HEADER = String.format(TEAM_FORMAT, "Team", "Ties", "Wins", "Losses");
     private static String TEAM_SEP = "";
     static {
         for (int i = 0; i<HEADER.length(); i++){
@@ -29,7 +29,7 @@ public class Menu {
     }
 
     private static final String TEAMSTATS_FORMAT = "%-4s\t%-10s\t%-6s\t%-4s\t%-6s";
-    private static final String HEADERSTATS = String.format(TEAMSTATS_FORMAT, "Ranking", "core.objects.Team", "Wins", "Games", "Ratio");
+    private static final String HEADERSTATS = String.format(TEAMSTATS_FORMAT, "Ranking", "Team", "Wins", "Games", "Ratio");
     private static String TEAM_SEPERATE = "";
     static {
         for (int i = 0; i<HEADERSTATS.length(); i++){
@@ -38,7 +38,7 @@ public class Menu {
     }
 
     private static final String PLAYERPOINTFORMAT = "%-6s\t%-10s\t%-6s";
-    private static final String HEADERPOINT = String.format(PLAYERPOINTFORMAT, "Ranking", "core.objects.Player", "Points");
+    private static final String HEADERPOINT = String.format(PLAYERPOINTFORMAT, "Ranking", "Player", "Points");
     private static String POINT_SEPERATE = "";
     static {
         for (int i = 0; i<HEADERPOINT.length(); i++){
@@ -46,7 +46,7 @@ public class Menu {
         }
     }
     private static final String AGEFORMAT = "%-6s\t%-10s\t%-6s";
-    private static final String HEADERAGE = String.format(AGEFORMAT, "Ranking", "core.objects.Player", "Age");
+    private static final String HEADERAGE = String.format(AGEFORMAT, "Ranking", "Player", "Age");
     private static String AGE_SEPERATE = "";
     static {
         for (int i = 0; i<HEADERAGE.length(); i++){
@@ -54,7 +54,7 @@ public class Menu {
         }
     }
     private static final String TEAMPOINTFORMAT = "%-6s\t%-10s\t%-6s";
-    private static final String HEADERTEAMPOINT= String.format(TEAMPOINTFORMAT, "Ranking", "core.objects.Team", "Points");
+    private static final String HEADERTEAMPOINT= String.format(TEAMPOINTFORMAT, "Ranking", "Team", "Points");
     private static String TEAMPOINT_SEPERATE = "";
     static {
         for (int i = 0; i<HEADERTEAMPOINT.length(); i++){

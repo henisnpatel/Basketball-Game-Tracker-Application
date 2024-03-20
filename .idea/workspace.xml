@@ -4,13 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="removed all packages due to configuration issues">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="saving to file">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Fileloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Fileloader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Filesaver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Filesaver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -222,7 +219,7 @@
       <workItem from="1710910044028" duration="439000" />
       <workItem from="1710910534739" duration="50000" />
       <workItem from="1710910696754" duration="2470000" />
-      <workItem from="1710954131225" duration="7816000" />
+      <workItem from="1710954131225" duration="8626000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -536,7 +533,23 @@
       <option name="project" value="LOCAL" />
       <updated>1710955359242</updated>
     </task>
-    <option name="localTasksCounter" value="40" />
+    <task id="LOCAL-00040" summary="everything is working as supposed now left to handle errors">
+      <option name="closed" value="true" />
+      <created>1710962243285</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1710962243285</updated>
+    </task>
+    <task id="LOCAL-00041" summary="saving to file">
+      <option name="closed" value="true" />
+      <created>1710962263018</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1710962263018</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -554,8 +567,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="The view team list is working now" />
-    <MESSAGE value="fixed the view player list" />
     <MESSAGE value="made teamplayers into one hashmaps" />
     <MESSAGE value="win/loss ratios done" />
     <MESSAGE value="Changed a few functions regarding questions" />
@@ -579,6 +590,8 @@
     <MESSAGE value="working on changing the test" />
     <MESSAGE value="minor updates" />
     <MESSAGE value="removed all packages due to configuration issues" />
-    <option name="LAST_COMMIT_MESSAGE" value="removed all packages due to configuration issues" />
+    <MESSAGE value="everything is working as supposed now left to handle errors" />
+    <MESSAGE value="saving to file" />
+    <option name="LAST_COMMIT_MESSAGE" value="saving to file" />
   </component>
 </project>

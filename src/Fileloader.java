@@ -18,6 +18,7 @@ public class Fileloader {
         try (Scanner sc = new Scanner(file)) {
             String line = sc.nextLine();
             if (!line.equals("Teams")) {
+                System.err.println("Could not find Teams header!");
                 return null;
             }
             boolean found_players = false;
@@ -29,15 +30,17 @@ public class Fileloader {
                 }
                 String[] parts = line.split(",");
                 if (parts.length != 4){
+                    System.err.println("Teams entry was not the right length!");
                     return null;
                 }
-                String name = parts[0];
+                String teamname = parts[0];
                 int teamties = Integer.parseInt(parts[1]);
                 int teamwins = Integer.parseInt(parts[2]);
                 int teamlosses = Integer.parseInt(parts[3]);
-                data.storeteamdata(name, teamties, teamwins, teamlosses);
+                data.storeteamdata(teamname, teamties, teamwins, teamlosses);
             }
             if(!found_players){
+                System.err.println("Could not find Players header!");
                 return null;
             }
             while (sc.hasNextLine()) {
@@ -52,10 +55,12 @@ public class Fileloader {
                     int freethrows = Integer.parseInt(parts[5]);
                     data.storeplayerinteam(playername, teamname, age, two_pointers, three_pointers, freethrows);
                 }else {
+                    System.err.println("Players entry was not the right length!");
                     return null;
                 }
             }
         } catch (IOException ioe) {
+            System.err.println("Exception occurred while reading file!");
             return null;
         }
         return data;

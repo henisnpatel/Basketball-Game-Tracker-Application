@@ -45,7 +45,7 @@ public class Data {
     }
 
     public  boolean storeteamdata(String teamname, int teamties, int teamwins, int teamlosses) {
-        if (!teams.containsKey(teamname)) {
+        if (!DoesTeamNameExist(teamname)) {
             Team team = new Team(teamname, teamties, teamwins, teamlosses);
             teams.put(teamname, team);
             return true;
