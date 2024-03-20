@@ -1,4 +1,9 @@
-package core.objects;
+
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: March 21st, 2024
+ * Tutorial: 04
+ */
 
 public class Player {
 

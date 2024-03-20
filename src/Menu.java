@@ -1,6 +1,3 @@
-package core;
-import core.util.Fileloader;
-import core.util.Filesaver;
 import java.io.File;
 import java.util.Scanner;
 import java.util.ArrayList;
@@ -8,7 +5,7 @@ import java.util.ArrayList;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: February 29th, 2024
+ * Date: March 21st, 2024
  * Tutorial: 04
  */
 

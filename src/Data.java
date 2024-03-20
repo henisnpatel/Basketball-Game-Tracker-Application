@@ -1,13 +1,10 @@
-package core;
-import core.objects.Player;
-import core.objects.Team;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: February 29th, 2024
+ * Date: March 21st, 2024
  * Tutorial: 04
  */
 
@@ -22,15 +19,12 @@ public class Data {
     }
 
 
-    public int getallteams(){
-        return teams.size();
+    public HashMap<String, Team> getallteams(){
+        return this.teams;
     }
 
-    public int getallplayersinteam(String teamname){
-        int totalplayers;
-        HashMap<String, Player> players = teamplayers.get(teamname);
-        totalplayers = players.size();
-        return totalplayers;
+    public HashMap<String, HashMap<String, Player>> getteamplayers(){
+        return this.teamplayers;
     }
 
     public int getallplayers(){

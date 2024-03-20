@@ -1,5 +1,10 @@
-package core.objects;
 import java.util.ArrayList;
+
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: March 21st, 2024
+ * Tutorial: 04
+ */
 
 public class Team {
     protected String team_name;

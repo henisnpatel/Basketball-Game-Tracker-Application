@@ -4,29 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="added classes">
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/core/Data.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/core/objects/Player.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/core/objects/Team.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/core/util/Fileloader.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/core/util/Filesaver.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/Test.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23,_5_42 p_m__[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-23__5_42p_m___Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24,_11_14_p_m__[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_1.xml" beforeDir="false" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="minor updates">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CPSC233GroupProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/CPSC233GroupProject.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Demo 1/Data_copy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demo 1/Data_copy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Demo 1/Main_copy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demo 1/Main_copy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Demo 1/Menu_copy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demo 1/Menu_copy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Players.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Teams.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Test.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/Menu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/objects/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/objects/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/objects/Team.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/objects/Team.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/util/Fileloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/util/Fileloader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/util/Filesaver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/util/Filesaver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/Test.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -184,6 +171,8 @@
       <workItem from="1710909300537" duration="673000" />
       <workItem from="1710910044028" duration="439000" />
       <workItem from="1710910534739" duration="50000" />
+      <workItem from="1710910696754" duration="2470000" />
+      <workItem from="1710954131225" duration="781000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -441,7 +430,55 @@
       <option name="project" value="LOCAL" />
       <updated>1710658272799</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="changed all the functions using object oriented design">
+      <option name="closed" value="true" />
+      <created>1710913062222</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1710913062222</updated>
+    </task>
+    <task id="LOCAL-00034" summary="made file loader and saver files with group">
+      <option name="closed" value="true" />
+      <created>1710913088080</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1710913088080</updated>
+    </task>
+    <task id="LOCAL-00035" summary="changed using object oriented principles">
+      <option name="closed" value="true" />
+      <created>1710913110457</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1710913110457</updated>
+    </task>
+    <task id="LOCAL-00036" summary="made the object files">
+      <option name="closed" value="true" />
+      <created>1710913123667</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1710913123667</updated>
+    </task>
+    <task id="LOCAL-00037" summary="working on changing the test">
+      <option name="closed" value="true" />
+      <created>1710913152993</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1710913152993</updated>
+    </task>
+    <task id="LOCAL-00038" summary="minor updates">
+      <option name="closed" value="true" />
+      <created>1710913164054</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1710913164054</updated>
+    </task>
+    <option name="localTasksCounter" value="39" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -459,12 +496,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added function in data file to store team data" />
-    <MESSAGE value="Changes by group members" />
-    <MESSAGE value="I can store the team now" />
-    <MESSAGE value="I can check if team is already stored." />
-    <MESSAGE value="Made the pausing feature working properly" />
-    <MESSAGE value="started on the add team player function" />
     <MESSAGE value="Cleaned up the add player mess" />
     <MESSAGE value="The view team list is working now" />
     <MESSAGE value="fixed the view player list" />
@@ -484,6 +515,12 @@
     <MESSAGE value="added more tests and tweaked the menu options" />
     <MESSAGE value="finished everything" />
     <MESSAGE value="added classes" />
-    <option name="LAST_COMMIT_MESSAGE" value="added classes" />
+    <MESSAGE value="changed all the functions using object oriented design" />
+    <MESSAGE value="made file loader and saver files with group" />
+    <MESSAGE value="changed using object oriented principles" />
+    <MESSAGE value="made the object files" />
+    <MESSAGE value="working on changing the test" />
+    <MESSAGE value="minor updates" />
+    <option name="LAST_COMMIT_MESSAGE" value="minor updates" />
   </component>
 </project>

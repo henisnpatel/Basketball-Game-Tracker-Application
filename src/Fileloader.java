@@ -1,11 +1,15 @@
-package core.util;
-import core.Data;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
+
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: March 21st, 2024
+ * Tutorial: 04
+ */
 
 public class Fileloader {
 
