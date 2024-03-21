@@ -16,44 +16,44 @@ public class Data {
         teams.clear();
     }
 
-    public final HashMap<String, HashMap<String, Player>> teamplayers;
-    public final HashMap<String, Team> teams;
+    public final HashMap<String, HashMap<String, Player>> teamplayers;//was made public because it is accessed in other .class files
+    public final HashMap<String, Team> teams;//same with this one
 
     public Data(){
-        teamplayers = new HashMap<>();
-        teams = new HashMap<>();
+        teamplayers = new HashMap<>();//this is the basis of the data class
+        teams = new HashMap<>();//initializing
     }
 
 
     public HashMap<String, Team> getallteams(){
-        return teams;
+        return teams;//returns the team hashmap
     }
 
     public HashMap<String, HashMap<String, Player>> getteamplayers(){
-        return teamplayers;
+        return teamplayers;//returns the player hashmap
     }
 
     public boolean isteamsempty() {
-        return teams.isEmpty();
+        return teams.isEmpty();//checks if its empty
     }
 
     public boolean storeteamdata(String teamname, int teamties, int teamwins, int teamlosses) {
-        if (!DoesTeamNameExist(teamname)) {
-            Team team = new Team(teamname, teamties, teamwins, teamlosses);
-            teams.put(teamname, team);
-            return true;
+        if (!DoesTeamNameExist(teamname)) {//if the team does not already exist
+            Team team = new Team(teamname, teamties, teamwins, teamlosses);//it creates a new team object
+            teams.put(teamname, team);//and stores it in team
+            return true;//if its successful it returns true
         }
-        return false;
+        return false;//if its unsuccessful return false
     }
 
     public  boolean DoesTeamNameExist(String teamname) {
-        return (teams.containsKey(teamname));
+        return (teams.containsKey(teamname));//checks in the hashmap if the teamname exists
     }
 
     public  boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows) {
-        HashMap<String, Player> players = teamplayers.get(teamname);
-        if(!DoesTeamNameExist(teamname)){
-            return false;
+        HashMap<String, Player> players = teamplayers.get(teamname);//initialize
+        if(!DoesTeamNameExist(teamname)){//checks if the team hasn't already been added
+            return false;//if
         }
         if (players == null) {
             players = new HashMap<>();

@@ -1,0 +1,418 @@
+Index: test/DataTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import org.junit.jupiter.api.BeforeEach;\n\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.HashMap;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\n\n\nclass DataTest {\n    static final String teamname1 = \"Tigerclaws\";\n    static final int teamties1 = 3;\n    static final int teamwins1 = 3;\n    static final int teamlosses1 = 3;\n\n    static final String teamname2 = \"Wolves\";\n    static final int teamties2 = 3;\n    static final int teamwins2 = 3;\n    static final int teamlosses2 = 3;\n\n    static final String teamname3 = null;\n    static final int teamties3 = 0;\n    static final int teamwins3 = 0;\n    static final int teamlosses3 = 0;\n\n    static final String player1_name = \"John\";\n    static final int player1_age = 30;\n    static final int player1_2pointers = 12;\n    static final int player1_3pointers = 5;\n    static final int player1_freethrow = 6;\n    static final int player1_ballposession = 30;\n\n    static final String player2_name = \"Bob\";\n    static final int player2_age = 26;\n    static final int player2_2pointers = 10;\n    static final int player2_3pointers = 7;\n    static final int player2_freethrows = 5;\n    static final int player2_ballposession = 23;\n\n    private static Data data;\n\n    @BeforeEach\n    void BeforeEach() {\n        data = new Data();\n    }\n\n\n    @org.junit.jupiter.api.Test\n    void reset() {\n        data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertEquals(1, data.getallteams().size());\n        data.reset();\n        assertEquals(0, data.getallteams().size());\n    }\n\n    @org.junit.jupiter.api.Test\n    void reset1() {\n        data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertEquals(1, data.getallteams().size());\n        data.reset();\n        assertNotEquals(1, data.getallteams().size());\n    }\n\n    @org.junit.jupiter.api.Test\n    void storeteamdata() {\n        assertEquals(0, data.getallteams().size());\n        boolean success = data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertTrue(success);\n        assertEquals(1, data.getallteams().size());\n        Team stats = data.teams.get(teamname1);\n        assertEquals(teamties1, stats.getTeamTies());\n        assertEquals(teamwins1, stats.getTeamWins());\n        assertEquals(teamlosses1, stats.getTeamLosses());\n    }\n\n    @org.junit.jupiter.api.Test\n    void store2teamdata() {\n        assertEquals(0, data.getallteams().size());\n        boolean success = data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertTrue(success);\n        assertEquals(1, data.getallteams().size());\n        Team stats = data.teams.get(teamname1);\n        assertEquals(teamties1, stats.getTeamTies());\n        assertEquals(teamwins1, stats.getTeamWins());\n        assertEquals(teamlosses1, stats.getTeamLosses());\n        success = data.storeteamdata(teamname2, teamties2, teamwins2, teamlosses2);\n        assertTrue(success);\n        assertEquals(2, data.getallteams().size());\n        Team stats2 = data.teams.get(teamname2);\n        assertEquals(teamties2, stats2.getTeamTies());\n        assertEquals(teamwins2, stats2.getTeamWins());\n        assertEquals(teamlosses2, stats2.getTeamLosses());\n    }\n\n    @org.junit.jupiter.api.Test\n    void store2teamdatsameteam() {\n        assertEquals(0, data.getallteams().size());\n        boolean success = data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertTrue(success);\n        assertEquals(1, data.getallteams().size());\n        Team stats = data.teams.get(teamname1);\n        assertEquals(teamties1, stats.getTeamTies());\n        assertEquals(teamwins1, stats.getTeamWins());\n        assertEquals(teamlosses1, stats.getTeamLosses());\n        success = data.storeteamdata(teamname1, teamties2, teamwins2, teamlosses2);\n        assertFalse(success);\n        assertEquals(1, data.getallteams().size());\n        Team stats2 = data.teams.get(teamname1);\n        assertEquals(teamties2, stats2.getTeamTies());\n        assertEquals(teamwins2, stats2.getTeamWins());\n        assertEquals(teamlosses2, stats2.getTeamLosses());\n    }\n\n    @org.junit.jupiter.api.Test\n    void doesTeamNameExist() {\n        data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertTrue(data.DoesTeamNameExist(teamname1));\n        assertFalse(data.DoesTeamNameExist(teamname2));\n    }\n\n    @org.junit.jupiter.api.Test\n    void doesTeamNameExist1() {\n        assertFalse(data.DoesTeamNameExist(teamname1));\n        data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertTrue(data.DoesTeamNameExist(teamname1));\n    }\n\n    @org.junit.jupiter.api.Test\n    void does2TeamNameExist() {\n        data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        data.storeteamdata(teamname2, teamties2, teamwins2, teamlosses2);\n        assertTrue(data.DoesTeamNameExist(teamname1));\n        assertTrue(data.DoesTeamNameExist(teamname2));\n    }\n\n    @org.junit.jupiter.api.Test\n    void storeplayerinteam() {\n        assertEquals(0, data.teamplayers.size());\n        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);\n        boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertTrue(success);\n        assertEquals(1, data.teamplayers.size());\n        HashMap<String, Player> players = data.teamplayers.get(teamname1);\n        assertEquals(data.teamplayers.get(teamname1), players);\n    }\n\n    @org.junit.jupiter.api.Test\n    void StoreNewPlayerInTeam1() {\n        assertEquals(0, data.teamplayers.size());\n        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);\n        boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertTrue(success);\n        assertEquals(1, data.teamplayers.size());\n        HashMap<String, Player> players = data.teamplayers.get(teamname1);\n        Player stats = players.get(player1_name);\n        assertEquals(data.teamplayers.get(teamname1), players);\n        assertEquals(player1_age, stats.getPlayerAge());\n        assertEquals(player1_2pointers, stats.getPlayerTwoPointers());\n        assertEquals(player1_3pointers, stats.getPlayerThreePointers());\n        assertEquals(player1_freethrow, stats.getPlayerFreeThrows());\n    }\n\n    @org.junit.jupiter.api.Test\n    void StoreAlreadyExistingPlayerInTeam1() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(1, data.teamplayers.get(teamname1).size());\n        assertTrue(success);\n        boolean failed = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(1, data.teamplayers.get(teamname1).size());\n        assertFalse(failed);\n    }\n\n    @org.junit.jupiter.api.Test\n    void RemovePlayerFromTeam1() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(1, data.teamplayers.get(teamname1).size());\n        assertTrue(success);\n        boolean success2 = data.removeplayer(teamname1, player1_name);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(0, data.teamplayers.get(teamname1).size());\n        assertTrue(success2);\n    }\n\n    @org.junit.jupiter.api.Test\n    void RemoveNonExistentPlayerFromTeam1() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(1, data.teamplayers.get(teamname1).size());\n        assertTrue(success);\n        boolean failed = data.removeplayer(teamname1, player2_name);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(1, data.teamplayers.get(teamname1).size());\n        assertFalse(failed);\n    }\n\n    @org.junit.jupiter.api.Test\n    void Removeplayer2() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(1, data.teamplayers.get(teamname1).size());\n        assertTrue(success);\n        boolean success1 = data.storeplayerinteam(teamname1, player2_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertTrue(success1);\n        boolean worked = data.removeplayer(teamname1, player1_name);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(1, data.teamplayers.get(teamname1).size());\n        assertTrue(worked);\n        boolean removed = data.removeplayer(teamname1, player2_name);\n        assertEquals(1, data.teamplayers.size());\n        assertEquals(0, data.teamplayers.get(teamname1).size());\n        assertTrue(removed);\n\n    }\n\n    @org.junit.jupiter.api.Test\n    void DoesPlayerExist() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertEquals(1, data.teamplayers.size());\n        boolean success2 = data.DoesPlayerExist(player1_name);\n        boolean failed = data.DoesPlayerExist(player2_name);\n        assertTrue(success2);\n        assertFalse(failed);\n    }\n\n    @org.junit.jupiter.api.Test\n    void Doesteamnameexist() {\n        assertEquals(0, data.getallteams().size());\n        data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertTrue(data.DoesTeamNameExist(teamname1));\n    }\n\n    @org.junit.jupiter.api.Test\n    void Doesteamnameexist1() {\n        assertEquals(0, data.getallteams().size());\n        data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);\n        assertFalse(data.DoesTeamNameExist(teamname2));\n    }\n\n    @org.junit.jupiter.api.Test\n    void MostsScoringPlayer() {\n        assertEquals(0,data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Birinders\", \"Ajminder\", 25, 2, 3, 4);\n        assertTrue(success);\n        assertEquals(1, data.teamplayers.size());\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5);\n        assertTrue(success2);\n        assertEquals(2, data.teamplayers.size());\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertTrue(success3);\n        assertEquals(3, data.teamplayers.size());\n        ArrayList<ArrayList<Object>> actual_ans = data.getmostscoringplayers();\n        ArrayList<ArrayList<Object>> expected_ans = new ArrayList<>(Arrays.asList(\n                new ArrayList<>(Arrays.asList(1, \"John\", 45)),\n                new ArrayList<>(Arrays.asList(2, \"Rehan\", 22)),\n                new ArrayList<>(Arrays.asList(3, \"Ajminder\", 17))\n        ));\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    /*@org.junit.jupiter.api.Test\n    void MostsScoringPlayer2() {\n        assertEquals(0, core.data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Birinders\", \"Ajminder\", 25, 2, 3, 4, 20);\n        assertTrue(success);\n        assertEquals(1, data.teamplayers.size());\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);\n        assertTrue(success2);\n        assertEquals(2, data.teamplayers.size());\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertTrue(success3);\n        assertEquals(3, data.teamplayers.size());\n        List<Integer> actual_ans = data.mostscoringplayer(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(17);\n        expected_ans.add(45);\n        expected_ans.add(22);\n        assertNotEquals(expected_ans, actual_ans);\n    }\n\n    @org.junit.jupiter.api.Test\n    void MostsScoringPlayer1() {\n        assertEquals(0, core.data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Birinders\", \"Ajminder\", 25, 4, 3, 5, 20);\n        assertTrue(success);\n        assertEquals(1, data.teamplayers.size());\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);\n        assertTrue(success2);\n        assertEquals(2, data.teamplayers.size());\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);\n        assertTrue(success3);\n        assertEquals(3, data.teamplayers.size());\n        List<Integer> actual_ans = data.mostscoringplayer(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(22);\n        expected_ans.add(45);\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    //List<Integer> mostscoringteams(HashMap<String, HashMap<String, int[]>> teamplayers)\n    @org.junit.jupiter.api.Test\n    void MostsScoringTeams() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Suns\", \"Ajminder\", 25, 2, 3, 4, 20);//17\n        assertTrue(success);\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);//22\n        assertTrue(success2);\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45\n        assertTrue(success3);\n        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46\n        assertTrue(success4);\n        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(39);\n        expected_ans.add(91);\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    @org.junit.jupiter.api.Test\n    void MostsScoringTeams1() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Suns\", \"Ajminder\", 25, 2, 6, 4, 20);//17\n        assertTrue(success);\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);//22\n        assertTrue(success2);\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45\n        assertTrue(success3);\n        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46\n        assertTrue(success4);\n        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(48);\n        expected_ans.add(91);\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    @org.junit.jupiter.api.Test\n    void MostsScoringTeams2() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Suns\", \"Ajminder\", 25, 2, 6, 4, 20);//17\n        assertTrue(success);\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);//22\n        assertTrue(success2);\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45\n        assertTrue(success3);\n        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46\n        assertTrue(success4);\n        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(91);\n        expected_ans.add(48);\n        assertNotEquals(expected_ans, actual_ans);\n    }\n\n    //List<Integer> playernearretirement(HashMap<String, HashMap<String, int[]>> teamplayers)\n    @org.junit.jupiter.api.Test\n    void PlayersNearRetirement() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Suns\", \"Ajminder\", 25, 2, 3, 4, 20);//17\n        assertTrue(success);\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);//22\n        assertTrue(success2);\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45\n        assertTrue(success3);\n        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46\n        assertTrue(success4);\n        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(21);\n        expected_ans.add(25);\n        expected_ans.add(26);\n        expected_ans.add(30);\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    @org.junit.jupiter.api.Test\n    void PlayersNearRetirement1() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Suns\", \"Ajminder\", 35, 2, 3, 4, 20);//17\n        assertTrue(success);\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);//22\n        assertTrue(success2);\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45\n        assertTrue(success3);\n        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46\n        assertTrue(success4);\n        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(21);\n        expected_ans.add(26);\n        expected_ans.add(30);\n        expected_ans.add(35);\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    @org.junit.jupiter.api.Test\n    void PlayersNearRetirement2() {\n        assertEquals(0, data.teamplayers.size());\n        boolean success = data.storeplayerinteam(\"The Suns\", \"Ajminder\", 35, 2, 3, 4, 20);//17\n        assertTrue(success);\n        boolean success2 = data.storeplayerinteam(\"The Suns\", \"Rehan\", 21, 4, 3, 5, 20);//22\n        assertTrue(success2);\n        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45\n        assertTrue(success3);\n        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46\n        assertTrue(success4);\n        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);\n        List<Integer> expected_ans = new ArrayList<>();\n        expected_ans.add(21);\n        expected_ans.add(35);\n        expected_ans.add(30);\n        expected_ans.add(26);\n        assertNotEquals(expected_ans, actual_ans);\n    }\n\n    //List<Double> winratio(HashMap<String, int[]> team)\n    //core.data.storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses)\n    @org.junit.jupiter.api.Test\n    void winratio() {\n        assertEquals(0, data.getallteams().size());\n        boolean success = data.storeteamdata(teamname1, 2, 2, 2);\n        assertEquals(1, data.getallteams().size());\n        assertTrue(success);\n        boolean success2 = data.storeteamdata(teamname2, 4, 2, 6);\n        assertEquals(2, core.data.getallteams().size());\n        assertTrue(success2);\n        List<Double> actual_ans = data.winratio(core.data.teams);\n        List<Double> expected_ans = new ArrayList<>();\n        Double ratio1 = 2.0 / 12;\n        Double ratio2 = 2.0 / 6;\n        expected_ans.add(ratio1);\n        expected_ans.add(ratio2);\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    @org.junit.jupiter.api.Test\n    void winratio2() {\n        assertEquals(0, data.getallteams().size());\n        boolean success = data.storeteamdata(teamname1, 2, 4, 2);\n        assertEquals(1, data.getallteams().size());\n        assertTrue(success);\n        boolean success2 = data.storeteamdata(teamname2, 4, 2, 6);\n        assertEquals(2, core.data.getallteams().size());\n        assertTrue(success2);\n        List<Double> actual_ans = data.winratio(core.data.teams);\n        List<Double> expected_ans = new ArrayList<>();\n        Double ratio1 = 2.0 / 12;\n        Double ratio2 = 4.0 / 8;\n        expected_ans.add(ratio1);\n        expected_ans.add(ratio2);\n        assertEquals(expected_ans, actual_ans);\n    }\n\n    @org.junit.jupiter.api.Test\n    void winratio1() {\n        assertEquals(0, data.getallteams().size());\n        boolean success = data.storeteamdata(teamname1, 2, 8, 2);\n        assertEquals(1, data.getallteams().size());\n        assertTrue(success);\n        boolean success2 = data.storeteamdata(teamname2, 4, 2, 10);\n        assertEquals(2, core.data.getallteams().size());\n        assertTrue(success2);\n        List<Double> actual_ans = data.winratio(core.data.teams);\n        List<Double> expected_ans = new ArrayList<>();\n        Double ratio1 = 2.0 / 14;\n        Double ratio2 = 2.0 / 12;\n        expected_ans.add(ratio2);\n        expected_ans.add(ratio1);\n        assertNotEquals(expected_ans, actual_ans);\n    }*/\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/test/DataTest.java b/test/DataTest.java
+--- a/test/DataTest.java	
++++ b/test/DataTest.java	
+@@ -247,6 +247,9 @@
+ 
+     @org.junit.jupiter.api.Test
+     void MostsScoringPlayer() {
++//        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
++//        data.
++
+         assertEquals(0,data.teamplayers.size());
+         boolean success = data.storeplayerinteam("The Birinders", "Ajminder", 25, 2, 3, 4);
+         assertTrue(success);
+@@ -266,214 +269,197 @@
+         assertEquals(expected_ans, actual_ans);
+     }
+ 
+-    /*@org.junit.jupiter.api.Test
++    @org.junit.jupiter.api.Test
+     void MostsScoringPlayer2() {
+-        assertEquals(0, core.data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Birinders", "Ajminder", 25, 2, 3, 4, 20);
++        assertEquals(0, data.teamplayers.size());
++        data.storeteamdata(teamname2, teamties1,teamwins1,teamlosses1);
++        boolean success = data.storeplayerinteam(teamname2, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows);
+         assertTrue(success);
+         assertEquals(1, data.teamplayers.size());
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);
+-        assertTrue(success2);
+-        assertEquals(2, data.teamplayers.size());
+-        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
+-        assertTrue(success3);
+-        assertEquals(3, data.teamplayers.size());
+-        List<Integer> actual_ans = data.mostscoringplayer(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(17);
+-        expected_ans.add(45);
+-        expected_ans.add(22);
+-        assertNotEquals(expected_ans, actual_ans);
+-    }
+-
+-    @org.junit.jupiter.api.Test
+-    void MostsScoringPlayer1() {
+-        assertEquals(0, core.data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Birinders", "Ajminder", 25, 4, 3, 5, 20);
+-        assertTrue(success);
++        boolean success2 = data.storeplayerinteam(teamname2, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows);
++        assertFalse(success2);
+         assertEquals(1, data.teamplayers.size());
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);
+-        assertTrue(success2);
+-        assertEquals(2, data.teamplayers.size());
+         boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
+         assertTrue(success3);
+-        assertEquals(3, data.teamplayers.size());
+-        List<Integer> actual_ans = data.mostscoringplayer(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(22);
+-        expected_ans.add(45);
+-        assertEquals(expected_ans, actual_ans);
+-    }
+-
+-    //List<Integer> mostscoringteams(HashMap<String, HashMap<String, int[]>> teamplayers)
+-    @org.junit.jupiter.api.Test
+-    void MostsScoringTeams() {
+-        assertEquals(0, data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 3, 4, 20);//17
+-        assertTrue(success);
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
+-        assertTrue(success2);
+-        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
+-        assertTrue(success3);
+-        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
+-        assertTrue(success4);
+-        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(39);
+-        expected_ans.add(91);
+-        assertEquals(expected_ans, actual_ans);
+-    }
+-
+-    @org.junit.jupiter.api.Test
+-    void MostsScoringTeams1() {
+-        assertEquals(0, data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 6, 4, 20);//17
+-        assertTrue(success);
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
+-        assertTrue(success2);
+-        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
+-        assertTrue(success3);
+-        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
+-        assertTrue(success4);
+-        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(48);
+-        expected_ans.add(91);
+-        assertEquals(expected_ans, actual_ans);
+-    }
+-
+-    @org.junit.jupiter.api.Test
+-    void MostsScoringTeams2() {
+-        assertEquals(0, data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 6, 4, 20);//17
+-        assertTrue(success);
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
+-        assertTrue(success2);
+-        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
+-        assertTrue(success3);
+-        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
+-        assertTrue(success4);
+-        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(91);
+-        expected_ans.add(48);
+-        assertNotEquals(expected_ans, actual_ans);
+-    }
+-
+-    //List<Integer> playernearretirement(HashMap<String, HashMap<String, int[]>> teamplayers)
+-    @org.junit.jupiter.api.Test
+-    void PlayersNearRetirement() {
+-        assertEquals(0, data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 3, 4, 20);//17
+-        assertTrue(success);
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
+-        assertTrue(success2);
+-        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
+-        assertTrue(success3);
+-        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
+-        assertTrue(success4);
+-        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(21);
+-        expected_ans.add(25);
+-        expected_ans.add(26);
+-        expected_ans.add(30);
+-        assertEquals(expected_ans, actual_ans);
+-    }
+-
+-    @org.junit.jupiter.api.Test
+-    void PlayersNearRetirement1() {
+-        assertEquals(0, data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 35, 2, 3, 4, 20);//17
+-        assertTrue(success);
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
+-        assertTrue(success2);
+-        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
+-        assertTrue(success3);
+-        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
+-        assertTrue(success4);
+-        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(21);
+-        expected_ans.add(26);
+-        expected_ans.add(30);
+-        expected_ans.add(35);
+-        assertEquals(expected_ans, actual_ans);
+-    }
+-
+-    @org.junit.jupiter.api.Test
+-    void PlayersNearRetirement2() {
+-        assertEquals(0, data.teamplayers.size());
+-        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 35, 2, 3, 4, 20);//17
+-        assertTrue(success);
+-        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
+-        assertTrue(success2);
+-        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
+-        assertTrue(success3);
+-        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
+-        assertTrue(success4);
+-        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);
+-        List<Integer> expected_ans = new ArrayList<>();
+-        expected_ans.add(21);
+-        expected_ans.add(35);
+-        expected_ans.add(30);
+-        expected_ans.add(26);
+-        assertNotEquals(expected_ans, actual_ans);
+-    }
+-
+-    //List<Double> winratio(HashMap<String, int[]> team)
+-    //core.data.storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses)
+-    @org.junit.jupiter.api.Test
+-    void winratio() {
+-        assertEquals(0, data.getallteams().size());
+-        boolean success = data.storeteamdata(teamname1, 2, 2, 2);
+-        assertEquals(1, data.getallteams().size());
+-        assertTrue(success);
+-        boolean success2 = data.storeteamdata(teamname2, 4, 2, 6);
+-        assertEquals(2, core.data.getallteams().size());
+-        assertTrue(success2);
+-        List<Double> actual_ans = data.winratio(core.data.teams);
+-        List<Double> expected_ans = new ArrayList<>();
+-        Double ratio1 = 2.0 / 12;
+-        Double ratio2 = 2.0 / 6;
+-        expected_ans.add(ratio1);
+-        expected_ans.add(ratio2);
++        assertEquals(2, data.teamplayers.size());
++        ArrayList<ArrayList<Object>> actual_ans = data.getmostscoringplayers();
++        ArrayList<ArrayList<Object>> expected_ans = new ArrayList<>(Arrays.asList(
++                new ArrayList<>(Arrays.asList(1, player2_name, 46)),
++                new ArrayList<>(Arrays.asList(2, player1_name, 45))
++        ));
+         assertEquals(expected_ans, actual_ans);
+     }
+ 
+-    @org.junit.jupiter.api.Test
+-    void winratio2() {
+-        assertEquals(0, data.getallteams().size());
+-        boolean success = data.storeteamdata(teamname1, 2, 4, 2);
+-        assertEquals(1, data.getallteams().size());
+-        assertTrue(success);
+-        boolean success2 = data.storeteamdata(teamname2, 4, 2, 6);
+-        assertEquals(2, core.data.getallteams().size());
+-        assertTrue(success2);
+-        List<Double> actual_ans = data.winratio(core.data.teams);
+-        List<Double> expected_ans = new ArrayList<>();
+-        Double ratio1 = 2.0 / 12;
+-        Double ratio2 = 4.0 / 8;
+-        expected_ans.add(ratio1);
+-        expected_ans.add(ratio2);
+-        assertEquals(expected_ans, actual_ans);
+-    }
+ 
+-    @org.junit.jupiter.api.Test
+-    void winratio1() {
+-        assertEquals(0, data.getallteams().size());
+-        boolean success = data.storeteamdata(teamname1, 2, 8, 2);
+-        assertEquals(1, data.getallteams().size());
+-        assertTrue(success);
+-        boolean success2 = data.storeteamdata(teamname2, 4, 2, 10);
+-        assertEquals(2, core.data.getallteams().size());
+-        assertTrue(success2);
+-        List<Double> actual_ans = data.winratio(core.data.teams);
+-        List<Double> expected_ans = new ArrayList<>();
+-        Double ratio1 = 2.0 / 14;
+-        Double ratio2 = 2.0 / 12;
+-        expected_ans.add(ratio2);
+-        expected_ans.add(ratio1);
+-        assertNotEquals(expected_ans, actual_ans);
+-    }*/
++//    //List<Integer> mostscoringteams(HashMap<String, HashMap<String, int[]>> teamplayers)
++//    @org.junit.jupiter.api.Test
++//    void MostsScoringTeams() {
++//        assertEquals(0, data.teamplayers.size());
++//        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 3, 4, 20);//17
++//        assertTrue(success);
++//        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
++//        assertTrue(success2);
++//        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
++//        assertTrue(success3);
++//        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
++//        assertTrue(success4);
++//        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);
++//        List<Integer> expected_ans = new ArrayList<>();
++//        expected_ans.add(39);
++//        expected_ans.add(91);
++//        assertEquals(expected_ans, actual_ans);
++//    }
++//
++//    @org.junit.jupiter.api.Test
++//    void MostsScoringTeams1() {
++//        assertEquals(0, data.teamplayers.size());
++//        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 6, 4, 20);//17
++//        assertTrue(success);
++//        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
++//        assertTrue(success2);
++//        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
++//        assertTrue(success3);
++//        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
++//        assertTrue(success4);
++//        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);
++//        List<Integer> expected_ans = new ArrayList<>();
++//        expected_ans.add(48);
++//        expected_ans.add(91);
++//        assertEquals(expected_ans, actual_ans);
++//    }
++//
++//    @org.junit.jupiter.api.Test
++//    void MostsScoringTeams2() {
++//        assertEquals(0, data.teamplayers.size());
++//        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 6, 4, 20);//17
++//        assertTrue(success);
++//        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
++//        assertTrue(success2);
++//        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
++//        assertTrue(success3);
++//        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
++//        assertTrue(success4);
++//        List<Integer> actual_ans = data.mostscoringteams(core.data.teamplayers);
++//        List<Integer> expected_ans = new ArrayList<>();
++//        expected_ans.add(91);
++//        expected_ans.add(48);
++//        assertNotEquals(expected_ans, actual_ans);
++//    }
++//
++//    //List<Integer> playernearretirement(HashMap<String, HashMap<String, int[]>> teamplayers)
++//    @org.junit.jupiter.api.Test
++//    void PlayersNearRetirement() {
++//        assertEquals(0, data.teamplayers.size());
++//        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 3, 4, 20);//17
++//        assertTrue(success);
++//        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
++//        assertTrue(success2);
++//        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
++//        assertTrue(success3);
++//        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
++//        assertTrue(success4);
++//        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);
++//        List<Integer> expected_ans = new ArrayList<>();
++//        expected_ans.add(21);
++//        expected_ans.add(25);
++//        expected_ans.add(26);
++//        expected_ans.add(30);
++//        assertEquals(expected_ans, actual_ans);
++//    }
++//
++//    @org.junit.jupiter.api.Test
++//    void PlayersNearRetirement1() {
++//        assertEquals(0, data.teamplayers.size());
++//        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 35, 2, 3, 4, 20);//17
++//        assertTrue(success);
++//        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
++//        assertTrue(success2);
++//        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
++//        assertTrue(success3);
++//        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
++//        assertTrue(success4);
++//        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);
++//        List<Integer> expected_ans = new ArrayList<>();
++//        expected_ans.add(21);
++//        expected_ans.add(26);
++//        expected_ans.add(30);
++//        expected_ans.add(35);
++//        assertEquals(expected_ans, actual_ans);
++//    }
++//
++//    @org.junit.jupiter.api.Test
++//    void PlayersNearRetirement2() {
++//        assertEquals(0, data.teamplayers.size());
++//        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 35, 2, 3, 4, 20);//17
++//        assertTrue(success);
++//        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5, 20);//22
++//        assertTrue(success2);
++//        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
++//        assertTrue(success3);
++//        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows, player2_ballposession);//46
++//        assertTrue(success4);
++//        List<Integer> actual_ans = data.playernearretirement(core.data.teamplayers);
++//        List<Integer> expected_ans = new ArrayList<>();
++//        expected_ans.add(21);
++//        expected_ans.add(35);
++//        expected_ans.add(30);
++//        expected_ans.add(26);
++//        assertNotEquals(expected_ans, actual_ans);
++//    }
++//
++//    //List<Double> winratio(HashMap<String, int[]> team)
++//    //core.data.storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses)
++//    @org.junit.jupiter.api.Test
++//    void winratio() {
++//        assertEquals(0, data.getallteams().size());
++//        boolean success = data.storeteamdata(teamname1, 2, 2, 2);
++//        assertEquals(1, data.getallteams().size());
++//        assertTrue(success);
++//        boolean success2 = data.storeteamdata(teamname2, 4, 2, 6);
++//        assertEquals(2, core.data.getallteams().size());
++//        assertTrue(success2);
++//        List<Double> actual_ans = data.winratio(core.data.teams);
++//        List<Double> expected_ans = new ArrayList<>();
++//        Double ratio1 = 2.0 / 12;
++//        Double ratio2 = 2.0 / 6;
++//        expected_ans.add(ratio1);
++//        expected_ans.add(ratio2);
++//        assertEquals(expected_ans, actual_ans);
++//    }
++//
++//    @org.junit.jupiter.api.Test
++//    void winratio2() {
++//        assertEquals(0, data.getallteams().size());
++//        boolean success = data.storeteamdata(teamname1, 2, 4, 2);
++//        assertEquals(1, data.getallteams().size());
++//        assertTrue(success);
++//        boolean success2 = data.storeteamdata(teamname2, 4, 2, 6);
++//        assertEquals(2, core.data.getallteams().size());
++//        assertTrue(success2);
++//        List<Double> actual_ans = data.winratio(core.data.teams);
++//        List<Double> expected_ans = new ArrayList<>();
++//        Double ratio1 = 2.0 / 12;
++//        Double ratio2 = 4.0 / 8;
++//        expected_ans.add(ratio1);
++//        expected_ans.add(ratio2);
++//        assertEquals(expected_ans, actual_ans);
++//    }
++//
++//    @org.junit.jupiter.api.Test
++//    void winratio1() {
++//        assertEquals(0, data.getallteams().size());
++//        boolean success = data.storeteamdata(teamname1, 2, 8, 2);
++//        assertEquals(1, data.getallteams().size());
++//        assertTrue(success);
++//        boolean success2 = data.storeteamdata(teamname2, 4, 2, 10);
++//        assertEquals(2, core.data.getallteams().size());
++//        assertTrue(success2);
++//        List<Double> actual_ans = data.winratio(core.data.teams);
++//        List<Double> expected_ans = new ArrayList<>();
++//        Double ratio1 = 2.0 / 14;
++//        Double ratio2 = 2.0 / 12;
++//        expected_ans.add(ratio2);
++//        expected_ans.add(ratio1);
++//        assertNotEquals(expected_ans, actual_ans);
++//    }
+ }

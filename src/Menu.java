@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
     private static final String PLAYER_FORMAT = "%-10s\t%-14s\t%-3s\t%-6s\t%-9s\t%-10s";
-    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT,"Team", "Playername", "Age", "Points", "3Pointers", "Freethrows");
+    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT,"Team", "Playername", "Age", "2Pointers", "3Pointers", "Freethrows");
     private static String PLAYER_SEP = "";
     static {
         for (int i = 0; i<PLAYER_HEADER.length(); i++){
@@ -91,7 +91,7 @@ public class Menu {
     }
 
     public static void displaymenu(File file) {
-        if (file != null){
+        if (file != null){//checks if theres a file
             load(file);
         }
         System.out.println("\nBasketball Team Roster management menu:\n");
@@ -402,7 +402,7 @@ public class Menu {
     public static void menuplayeragecategory(){
         if (!data.teams.isEmpty()){//checks if the team is empty, if not then runs the function
             if (!data.teamplayers.isEmpty()){//checks if the teamplauers is empty and if not then runs the function
-                System.out.println("Here is the ranking of all the players according to their ages\n");
+                System.out.println("Here is the ranking of all the players according to their ages from youngest to oldest\n");
                 //adds formatting to make display more clear
                 System.out.println(HEADERAGE);
                 System.out.println(AGE_SEPERATE);

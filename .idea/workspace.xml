@@ -6,8 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="did everything">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/test/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
     </list>
+    <list id="88080727-260c-4ec9-a2ff-48597dfe2278" name="Changes by gurwinder" comment="">
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+    </list>
+    <list id="6ff0af3c-e2dc-477f-99f8-e5a5bebb5c41" name="Changes by henis" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -27,9 +32,6 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="UPDATE_TYPE" value="REBASE" />
   </component>
-  <component name="GitLabDefaultAccount">
-    <option name="defaultAccountId" value="498d1e1b-b70c-4b0e-a33a-662bf02a088b" />
-  </component>
   <component name="GitLabMergeRequestFiltersHistory">{
   &quot;lastFilter&quot;: {
     &quot;state&quot;: &quot;OPENED&quot;,
@@ -46,6 +48,15 @@
     &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
   }
 }</component>
+  <component name="LineStatusTrackerManager">
+    <file path="$PROJECT_DIR$/src/Menu.java">
+      <ranges>
+        <range start1="14" end1="15" start2="14" end2="15" changelist="88080727-260c-4ec9-a2ff-48597dfe2278" />
+        <range start1="93" end1="94" start2="93" end2="94" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+        <range start1="404" end1="405" start2="404" end2="405" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
+      </ranges>
+    </file>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -61,6 +72,13 @@
   "keyToString": {
     "Application.Main.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.DataTest.MostsScoringPlayer.executor": "Run",
+    "JUnit.DataTest.MostsScoringPlayer2.executor": "Run",
+    "JUnit.DataTest.MostsScoringTeams.executor": "Run",
+    "JUnit.DataTest.MostsScoringTeams2.executor": "Run",
+    "JUnit.DataTest.PlayeraAgeCategoryTest1.executor": "Run",
+    "JUnit.DataTest.PlayeraAgeCategoryTest2.executor": "Run",
+    "JUnit.DataTest.PlayeraAgeCategoryTest3.executor": "Run",
     "JUnit.DataTest.executor": "Run",
     "JUnit.DataTest.reset.executor": "Run",
     "JUnit.DataTest.store2teamdata.executor": "Run",
@@ -123,51 +141,51 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.reset" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.MostsScoringTeams" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="reset" />
+      <option name="METHOD_NAME" value="MostsScoringTeams" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.storeplayerinteam" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.MostsScoringTeams2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="storeplayerinteam" />
+      <option name="METHOD_NAME" value="MostsScoringTeams2" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="dataTest.DoesPlayerExist" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.PlayeraAgeCategoryTest1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="dataTest" />
-      <option name="METHOD_NAME" value="DoesPlayerExist" />
+      <option name="MAIN_CLASS_NAME" value="DataTest" />
+      <option name="METHOD_NAME" value="PlayeraAgeCategoryTest1" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="dataTest.RemoveNonExistentPlayerFromTeam1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.PlayeraAgeCategoryTest2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="dataTest" />
-      <option name="METHOD_NAME" value="RemoveNonExistentPlayerFromTeam1" />
+      <option name="MAIN_CLASS_NAME" value="DataTest" />
+      <option name="METHOD_NAME" value="PlayeraAgeCategoryTest2" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="dataTest.Removeplayer2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.PlayeraAgeCategoryTest3" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="dataTest" />
-      <option name="METHOD_NAME" value="Removeplayer2" />
+      <option name="MAIN_CLASS_NAME" value="DataTest" />
+      <option name="METHOD_NAME" value="PlayeraAgeCategoryTest3" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -175,19 +193,19 @@
     </configuration>
     <list>
       <item itemvalue="Application.Main" />
-      <item itemvalue="JUnit.DataTest.storeplayerinteam" />
-      <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
-      <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
-      <item itemvalue="JUnit.dataTest.Removeplayer2" />
-      <item itemvalue="JUnit.DataTest.reset" />
+      <item itemvalue="JUnit.DataTest.MostsScoringTeams" />
+      <item itemvalue="JUnit.DataTest.MostsScoringTeams2" />
+      <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
+      <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
+      <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.DataTest.storeplayerinteam" />
-        <item itemvalue="JUnit.DataTest.reset" />
-        <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
-        <item itemvalue="JUnit.dataTest.Removeplayer2" />
-        <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
+        <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
+        <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
+        <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
+        <item itemvalue="JUnit.DataTest.MostsScoringTeams2" />
+        <item itemvalue="JUnit.DataTest.MostsScoringTeams" />
       </list>
     </recent_temporary>
   </component>
