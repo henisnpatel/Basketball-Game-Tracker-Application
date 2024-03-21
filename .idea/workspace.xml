@@ -4,13 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="did everything">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="made more tests + fixed some functions + made some comments with, with jashan and henis">
       <change beforePath="$PROJECT_DIR$/test/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
     </list>
     <list id="88080727-260c-4ec9-a2ff-48597dfe2278" name="Changes by gurwinder" comment="">
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
     </list>
     <list id="6ff0af3c-e2dc-477f-99f8-e5a5bebb5c41" name="Changes by henis" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -48,15 +46,6 @@
     &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
   }
 }</component>
-  <component name="LineStatusTrackerManager">
-    <file path="$PROJECT_DIR$/src/Menu.java">
-      <ranges>
-        <range start1="14" end1="15" start2="14" end2="15" changelist="88080727-260c-4ec9-a2ff-48597dfe2278" />
-        <range start1="93" end1="94" start2="93" end2="94" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-        <range start1="404" end1="405" start2="404" end2="405" changelist="e51a4563-47b4-4566-8198-db8ce6719ce8" />
-      </ranges>
-    </file>
-  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -79,6 +68,7 @@
     "JUnit.DataTest.PlayeraAgeCategoryTest1.executor": "Run",
     "JUnit.DataTest.PlayeraAgeCategoryTest2.executor": "Run",
     "JUnit.DataTest.PlayeraAgeCategoryTest3.executor": "Run",
+    "JUnit.DataTest.WinRatioTest1.executor": "Run",
     "JUnit.DataTest.executor": "Run",
     "JUnit.DataTest.reset.executor": "Run",
     "JUnit.DataTest.store2teamdata.executor": "Run",
@@ -132,21 +122,11 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.DataTest.WinRatioTest1">
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="CPSC233GroupProject" />
       <option name="PROGRAM_PARAMETERS" value="data.csv" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="DataTest.MostsScoringTeams" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CPSC233GroupProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="MostsScoringTeams" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -191,21 +171,31 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="DataTest.WinRatioTest1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CPSC233GroupProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="DataTest" />
+      <option name="METHOD_NAME" value="WinRatioTest1" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <list>
       <item itemvalue="Application.Main" />
-      <item itemvalue="JUnit.DataTest.MostsScoringTeams" />
       <item itemvalue="JUnit.DataTest.MostsScoringTeams2" />
       <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
       <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
       <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
+      <item itemvalue="JUnit.DataTest.WinRatioTest1" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.DataTest.WinRatioTest1" />
         <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
         <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
         <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
         <item itemvalue="JUnit.DataTest.MostsScoringTeams2" />
-        <item itemvalue="JUnit.DataTest.MostsScoringTeams" />
       </list>
     </recent_temporary>
   </component>
@@ -635,7 +625,15 @@
       <option name="project" value="LOCAL" />
       <updated>1710999701302</updated>
     </task>
-    <option name="localTasksCounter" value="48" />
+    <task id="LOCAL-00048" summary="made more tests + fixed some functions + made some comments with, with jashan and henis">
+      <option name="closed" value="true" />
+      <created>1711005623477</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1711005623477</updated>
+    </task>
+    <option name="localTasksCounter" value="49" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -653,7 +651,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Made the view playerlist function working" />
     <MESSAGE value="added testing class" />
     <MESSAGE value="Updated test file" />
     <MESSAGE value="added comments with group" />
@@ -678,6 +675,7 @@
     <MESSAGE value="added inheritance in the project" />
     <MESSAGE value="fixed the space crashing error" />
     <MESSAGE value="did everything" />
-    <option name="LAST_COMMIT_MESSAGE" value="did everything" />
+    <MESSAGE value="made more tests + fixed some functions + made some comments with, with jashan and henis" />
+    <option name="LAST_COMMIT_MESSAGE" value="made more tests + fixed some functions + made some comments with, with jashan and henis" />
   </component>
 </project>

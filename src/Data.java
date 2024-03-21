@@ -53,53 +53,53 @@ public class Data {
     public  boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows) {
         HashMap<String, Player> players = teamplayers.get(teamname);//initialize
         if(!DoesTeamNameExist(teamname)){//checks if the team hasn't already been added
-            return false;//if
+            return false;//if teamname doesn't exist that means player is in a non-existent team
         }
-        if (players == null) {
-            players = new HashMap<>();
-            teamplayers.put(teamname,players);
+        if (players == null) {//checks if player doesn't exist
+            players = new HashMap<>();//initializing hashmap
+            teamplayers.put(teamname,players);//puts the objects into the hashmap
         }
-        if (DoesPlayerExist(playername)) {
+        if (DoesPlayerExist(playername)) {//if player exists this checks for duplicates
             return false;
         } else {
-            Player player = new Player(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows);
-            players.put(playername, player);
-            teamplayers.put(teamname, players);
-            Team team = teams.get(teamname);
-            team.addPlayer(player);
-            return true;
+            Player player = new Player(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows);//creates new object
+            players.put(playername, player);//puts the player into the player hashmap
+            teamplayers.put(teamname, players);//puts it into the overall teamplayers hashmap
+            Team team = teams.get(teamname);//grabs the team object
+            team.addPlayer(player);//adds the player to the tea,
+            return true;//returns true if successful
         }
     }
 
     public  boolean DoesPlayerExist(String playername) {
-        for (String team : teamplayers.keySet()) {
-            for (String player : teamplayers.get(team).keySet()) {
-                if (player.equals(playername)) {
-                    return true;
+        for (String team : teamplayers.keySet()) {//for all teams
+            for (String player : teamplayers.get(team).keySet()) {//for all players in that team
+                if (player.equals(playername)) {//if player object is tthe same as this name
+                    return true;//returns true if it exists
                 }
             }
         }
-        return false;
+        return false;//returns false if it does not exist
     }
 
     public  boolean removeplayer(String teamname, String playername) {
-        if (teamplayers.containsKey(teamname)) {
-            HashMap<String, Player> newroster = teamplayers.get(teamname);
-            if (newroster.containsKey(playername)) {
-                newroster.remove(playername);
-                teamplayers.put(teamname, newroster);
-                return true;
+        if (teamplayers.containsKey(teamname)) {//if teamplayers has such team
+            HashMap<String, Player> newroster = teamplayers.get(teamname);//initializing the hashmap
+            if (newroster.containsKey(playername)) {//if the team contains the player
+                newroster.remove(playername);//removes the player
+                teamplayers.put(teamname, newroster);//puts the new roster back into teams
+                return true;//returns true if successful
             } else {
-                return false;
+                return false;//returns false if player or team does not exist
             }
         }
         return false;
     }
 
     public  ArrayList<ArrayList<Object>> getteamlist(){
-        ArrayList<ArrayList<Object>> listitem = new ArrayList<>();
-        for(String name: teams.keySet()) {
-            Team team = teams.get(name);
+        ArrayList<ArrayList<Object>> listitem = new ArrayList<>();//initializes it
+        for(String name: teams.keySet()) {//for all teams in the teams hashmap
+            Team team = teams.get(name);//teams
             ArrayList<Object> values = new ArrayList<>();
             values.add(team.getName());
             values.add((team.getTeamTies()));
