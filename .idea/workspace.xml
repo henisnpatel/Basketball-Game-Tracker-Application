@@ -4,13 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="added comparator functionality to some functions and made the command line arguments">
-      <change afterPath="$PROJECT_DIR$/src/Basketball.java" afterDir="false" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="added inheritance in the project">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Team.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Team.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Basketball.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Basketball.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -242,7 +239,7 @@
       <workItem from="1710910534739" duration="50000" />
       <workItem from="1710910696754" duration="2470000" />
       <workItem from="1710954131225" duration="10338000" />
-      <workItem from="1710974605820" duration="15642000" />
+      <workItem from="1710974605820" duration="17167000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -596,7 +593,15 @@
       <option name="project" value="LOCAL" />
       <updated>1710996107285</updated>
     </task>
-    <option name="localTasksCounter" value="45" />
+    <task id="LOCAL-00045" summary="added inheritance in the project">
+      <option name="closed" value="true" />
+      <created>1710997872427</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1710997872427</updated>
+    </task>
+    <option name="localTasksCounter" value="46" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -614,7 +619,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fixed all broken functions" />
     <MESSAGE value="Finished menumostscoringplayers" />
     <MESSAGE value="Finished all three functions (with rehan)" />
     <MESSAGE value="Made the view playerlist function working" />
@@ -639,6 +643,7 @@
     <MESSAGE value="added errors" />
     <MESSAGE value="all the menuoptions are properly working now" />
     <MESSAGE value="added comparator functionality to some functions and made the command line arguments" />
-    <option name="LAST_COMMIT_MESSAGE" value="added comparator functionality to some functions and made the command line arguments" />
+    <MESSAGE value="added inheritance in the project" />
+    <option name="LAST_COMMIT_MESSAGE" value="added inheritance in the project" />
   </component>
 </project>

@@ -1,4 +1,3 @@
-import java.util.Comparator;
 
 public abstract class Basketball implements Comparable<Basketball> {
     protected String name;

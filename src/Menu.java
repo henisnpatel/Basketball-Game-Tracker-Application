@@ -94,11 +94,14 @@ public class Menu {
         if (file != null){
             load(file);
         }
-        System.out.println("\nBasketball core.objects.Team Roster management menu:\n");
+        System.out.println("\nBasketball Team Roster management menu:\n");
         for (int i = 0; i < menuoptions.size(); i++) {
             System.out.println("\t" + (i) + ". " + menuoptions.get(i));
         }
         String option = scanner.nextLine();
+        while(option.isEmpty()){
+            option = scanner.nextLine();
+        }
         int choice = Integer.parseInt(option);
         while (choice != 0) {
             if (choice > 0 && choice < menuoptions.size()) {
@@ -123,11 +126,14 @@ public class Menu {
             }
             System.out.println("Press enter to see menu again...");
             scanner.nextLine();
-            System.out.println("\nBasketball core.objects.Team Roster management menu:\n");
+            System.out.println("\nBasketball Team Roster management menu:\n");
             for (int i = 0; i < menuoptions.size(); i++) {
                 System.out.println("\t" + (i) + ". " + menuoptions.get(i));
             }
             option = scanner.nextLine();
+            while(option.isEmpty()){
+                option = scanner.nextLine();
+            }
             choice = Integer.parseInt(option);
         }
         System.out.println("Thanks for using this menu program.");
@@ -237,7 +243,7 @@ public class Menu {
                 // stores the outcome of storingplayer function whether it is successful or not
                 success = data.storeplayerinteam(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows);
                 if (!success) {//if not successful means that the player already exists so tells the user to try again
-                    System.out.println("core.objects.Player already exists. Try Again.\n");
+                    System.out.println("Player already exists. Try Again.\n");
                 }
             } while (!success);//runs the entire process again if the player already exists to make the user add a new player
             System.out.println("Stored player in specified team\n");//states that player was stored successfully
@@ -260,9 +266,9 @@ public class Menu {
                 playername = scanner.nextLine();//stores the player name to be removed
                 success = data.removeplayer(teamname, playername);//stores the outcome of whether player was removed or not
                 if (success) {//states that player was removed
-                    System.out.println("core.objects.Player has been removed successfully\n");
+                    System.out.println("Player has been removed successfully\n");
                 } else {//states player does not exist for it to be removed
-                    System.out.println("core.objects.Player does not exist in the team.\n");
+                    System.out.println("Player does not exist in the team.\n");
                 }
             } else{//states that there are no players in the team
                 System.out.println("There are no players in the team.\n");
