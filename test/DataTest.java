@@ -423,20 +423,19 @@ class DataTest {
     }
 
     @org.junit.jupiter.api.Test
-    void WinRatioTest1() {
+    void WinPercentTest1() {
         assertEquals(0,data.teams.size());
         data.storeteamdata(teamname1,teamties1,teamwins1,teamlosses1);
         assertEquals(1,data.teams.size());
-        data.storeteamdata(teamname2,teamties2,teamwins2,teamlosses2);
+        data.storeteamdata("Angels", 7, 7, 2);
         assertEquals(2,data.teams.size());
         data.storeteamdata("JetBrains", 3,7,3);
         assertEquals(3,data.teams.size());
-        ArrayList<ArrayList<Object>> actual_ans = data.getwinpercentlist()
+        ArrayList<ArrayList<Object>> actual_ans = data.getwinpercentlist();
         ArrayList<ArrayList<Object>> expected_ans = new ArrayList<>(Arrays.asList(
-                new ArrayList<>(Arrays.asList(1, player1_name, 25)),
-                new ArrayList<>(Arrays.asList(2, "Rehan", 25)),
-                new ArrayList<>(Arrays.asList(3, "Ajminder", 25)),
-                new ArrayList<>(Arrays.asList(4, player2_name, 26))
+                new ArrayList<>(Arrays.asList(1, "JetBrains", 7, 13, 0.5384615384615384)),
+                new ArrayList<>(Arrays.asList(2, "Angels", 7, 16, 0.4375)),
+                new ArrayList<>(Arrays.asList(3, teamname1, 3, 9, 0.3333333333333333))
         ));
         assertEquals(expected_ans, actual_ans);
     }

@@ -99,75 +99,75 @@ public class Data {
     public  ArrayList<ArrayList<Object>> getteamlist(){
         ArrayList<ArrayList<Object>> listitem = new ArrayList<>();//initializes it
         for(String name: teams.keySet()) {//for all teams in the teams hashmap
-            Team team = teams.get(name);//teams
-            ArrayList<Object> values = new ArrayList<>();
-            values.add(team.getName());
-            values.add((team.getTeamTies()));
-            values.add(team.getTeamWins());
-            values.add(team.getTeamLosses());
+            Team team = teams.get(name);//grabs the teams object
+            ArrayList<Object> values = new ArrayList<>();//initializes
+            values.add(team.getName());//these are for the headers that are used later in menu
+            values.add((team.getTeamTies()));//same for this
+            values.add(team.getTeamWins());//same for this as well
+            values.add(team.getTeamLosses());// and same for this
 
-            listitem.add(values);
+            listitem.add(values);//added to the overall array
         }
-        return listitem;
+        return listitem;//return this array
     }
 
     public  ArrayList<ArrayList<Object>> getplayerlist(String teamname){
-        HashMap<String, Player> playerlist = teamplayers.get(teamname);
-        ArrayList<ArrayList<Object>> teamplayerlist = new ArrayList<>();
-        if (DoesTeamNameExist(teamname) && playerlist!=null && !playerlist.isEmpty()) {
-            for (String playername : playerlist.keySet()) {
-                Player player = playerlist.get(playername);
-                ArrayList<Object> listitem = new ArrayList<>();
-                listitem.add(player.getPlayerTeamName());
+        HashMap<String, Player> playerlist = teamplayers.get(teamname);//initializing the player list
+        ArrayList<ArrayList<Object>> teamplayerlist = new ArrayList<>();//intiazling the team player list
+        if (DoesTeamNameExist(teamname) && playerlist!=null && !playerlist.isEmpty()) {//checks if the team exists and if it has players
+            for (String playername : playerlist.keySet()) {//checks for all the players in the team
+                Player player = playerlist.get(playername);//grabs the objects
+                ArrayList<Object> listitem = new ArrayList<>();//creates a dummy array list
+                listitem.add(player.getPlayerTeamName());//adds all of these valyes to it
                 listitem.add(player.getName());
                 listitem.add(player.getPlayerAge());
                 listitem.add(player.getPlayerTwoPointers());
                 listitem.add(player.getPlayerThreePointers());
                 listitem.add(player.getPlayerFreeThrows());
 
-                teamplayerlist.add(listitem);
+                teamplayerlist.add(listitem);//adds it to the overall team player list that was initialized earlier
             }
         }
-        return teamplayerlist;
+        return teamplayerlist;//returns the array list
     }
 
 
     public ArrayList<ArrayList<Object>> getwinpercentlist() {
-        List<Team> sortedTeams = new ArrayList<>(teams.values());
-        sortedTeams.sort(Team::compareTo);
+        List<Team> sortedTeams = new ArrayList<>(teams.values());//initializes it
+        sortedTeams.sort(Team::compareTo);//this sorts the teams ascending order
 
-        ArrayList<ArrayList<Object>> winpercentlist = new ArrayList<>();
-        int rank = 1;
-        for (int i = sortedTeams.size() - 1; i >= 0; i--) {
-            Team team = sortedTeams.get(i);
-            double winPercentage = team.calculateWinPercentage();
-            int totalGames = team.getTeamTies() + team.getTeamWins() + team.getTeamLosses();
+        ArrayList<ArrayList<Object>> winpercentlist = new ArrayList<>();//initializing
+        int rank = 1;//rank alway going to start at one
+        for (int i = sortedTeams.size() - 1; i >= 0; i--) {//since its ascending and we need the highest value we check the end of the list first
+            Team team = sortedTeams.get(i);//grabs the objects from the sorted list
+            double winPercentage = team.calculateWinPercentage();//set as a double
+            int totalGames = team.getTeamTies() + team.getTeamWins() + team.getTeamLosses();//total games is just the number of ties, wins, and losses combined
 
-            ArrayList<Object> listitem = new ArrayList<>();
-            listitem.add(rank++);
+            ArrayList<Object> listitem = new ArrayList<>();//dummy array list
+            listitem.add(rank++);//stores all of these vslus in the dummy list
             listitem.add(team.getName());
             listitem.add(team.getTeamWins());
             listitem.add(totalGames);
             listitem.add(winPercentage);
 
-            winpercentlist.add(listitem);
+            winpercentlist.add(listitem);//adds it to the overall arraylist that was initialized earlier
         }
-        return winpercentlist;
+        return winpercentlist;//returns the array list
     }
 
 
     public  ArrayList<ArrayList<Object>> gethighestscoringteam(){
-        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
-        for (Team team : teams.values()) {
-            int points = team.calculateTotalPoints();
+        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();//initializes the hashmap
+        for (Team team : teams.values()) {//for every team
+            int points = team.calculateTotalPoints();//uses a function from team class to combine all the team's player's points
 
-            ArrayList<String> teamList;
-            if (ReversePlayerMap.containsKey(points)) {
-                teamList = ReversePlayerMap.get(points);
+            ArrayList<String> teamList;//also intializing
+            if (ReversePlayerMap.containsKey(points)) {//if the map contains the points (some team already has the same amount of points)
+                teamList = ReversePlayerMap.get(points);//grab the existing list
             } else {
-                teamList = new ArrayList<>();
+                teamList = new ArrayList<>();//else make a new one
             }
-            teamList.add(team.getName());
+            teamList.add(team.getName());//add the adjusted or new list back to the map
             ReversePlayerMap.put(points, teamList);
         }
 

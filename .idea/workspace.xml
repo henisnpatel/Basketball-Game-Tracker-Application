@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="made more tests + fixed some functions + made some comments with, with jashan and henis">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="more comments + tests with jashan">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/test/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
     </list>
     <list id="88080727-260c-4ec9-a2ff-48597dfe2278" name="Changes by gurwinder" comment="">
@@ -68,6 +69,7 @@
     "JUnit.DataTest.PlayeraAgeCategoryTest1.executor": "Run",
     "JUnit.DataTest.PlayeraAgeCategoryTest2.executor": "Run",
     "JUnit.DataTest.PlayeraAgeCategoryTest3.executor": "Run",
+    "JUnit.DataTest.WinPercentTest1.executor": "Run",
     "JUnit.DataTest.WinRatioTest1.executor": "Run",
     "JUnit.DataTest.executor": "Run",
     "JUnit.DataTest.reset.executor": "Run",
@@ -122,21 +124,11 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.DataTest.WinRatioTest1">
+  <component name="RunManager" selected="JUnit.DataTest.WinPercentTest1">
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="CPSC233GroupProject" />
       <option name="PROGRAM_PARAMETERS" value="data.csv" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="DataTest.MostsScoringTeams2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CPSC233GroupProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="MostsScoringTeams2" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -171,6 +163,16 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="DataTest.WinPercentTest1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CPSC233GroupProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="DataTest" />
+      <option name="METHOD_NAME" value="WinPercentTest1" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="DataTest.WinRatioTest1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
@@ -183,19 +185,19 @@
     </configuration>
     <list>
       <item itemvalue="Application.Main" />
-      <item itemvalue="JUnit.DataTest.MostsScoringTeams2" />
       <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
       <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
       <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
+      <item itemvalue="JUnit.DataTest.WinPercentTest1" />
       <item itemvalue="JUnit.DataTest.WinRatioTest1" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.DataTest.WinPercentTest1" />
         <item itemvalue="JUnit.DataTest.WinRatioTest1" />
         <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
         <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
         <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
-        <item itemvalue="JUnit.DataTest.MostsScoringTeams2" />
       </list>
     </recent_temporary>
   </component>
@@ -633,7 +635,15 @@
       <option name="project" value="LOCAL" />
       <updated>1711005623477</updated>
     </task>
-    <option name="localTasksCounter" value="49" />
+    <task id="LOCAL-00049" summary="more comments + tests with jashan">
+      <option name="closed" value="true" />
+      <created>1711006139376</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1711006139376</updated>
+    </task>
+    <option name="localTasksCounter" value="50" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -651,7 +661,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added testing class" />
     <MESSAGE value="Updated test file" />
     <MESSAGE value="added comments with group" />
     <MESSAGE value="added functions to the data class with group" />
@@ -676,6 +685,7 @@
     <MESSAGE value="fixed the space crashing error" />
     <MESSAGE value="did everything" />
     <MESSAGE value="made more tests + fixed some functions + made some comments with, with jashan and henis" />
-    <option name="LAST_COMMIT_MESSAGE" value="made more tests + fixed some functions + made some comments with, with jashan and henis" />
+    <MESSAGE value="more comments + tests with jashan" />
+    <option name="LAST_COMMIT_MESSAGE" value="more comments + tests with jashan" />
   </component>
 </project>
