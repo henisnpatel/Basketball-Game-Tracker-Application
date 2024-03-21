@@ -69,6 +69,8 @@ public class Data {
             Player player = new Player(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows);
             players.put(playername, player);
             teamplayers.put(teamname, players);
+            Team team = teams.get(teamname);
+            team.addPlayer(player);
             return true;
         }
     }
@@ -175,8 +177,11 @@ public class Data {
     public  ArrayList<ArrayList<Object>> gethighestscoringteam(){
         HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
         for (Team team : teams.values()) {
+            HashMap<String, Player> players = teamplayers.get(team.getTeamName());
+            for(int i =0; i<players.size(); i++){
 
-            int points = team.calculateTotalPoints();
+            }
+            int points = team.calculateTotalPoints(team.getTeamName());
 
             ArrayList<String> teamList;
             if (ReversePlayerMap.containsKey(points)) {

@@ -191,7 +191,7 @@ public class Menu {
             // stores the outcome of storingteam function whether it is successful or not
             success = data.storeteamdata(teamname, teamties, teamwins, teamlosses);
             if (!success) {//if not successful means that the team already exists so tells the user to try again
-                System.out.println("core.objects.Team already exists. Try Again.\n");
+                System.out.println("Team already exists. Try Again.\n");
             }
         } while (!success);//runs the entire process again if the team already exists to make the user add a new team
         System.out.println("Stored a new team.\n");//states that team was stored successfully
@@ -234,7 +234,7 @@ public class Menu {
             } while (!success);//runs the entire process again if the player already exists to make the user add a new player
             System.out.println("Stored player in specified team\n");//states that player was stored successfully
         } else {//states that team does not exist and tells the user to make team first
-            System.out.println("core.objects.Team does not exist. Please make team first then try again.");
+            System.out.println("Team does not exist. Please make team first then try again.");
         }
     }
     /**

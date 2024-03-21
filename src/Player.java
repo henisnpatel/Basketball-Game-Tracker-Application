@@ -50,7 +50,10 @@ public class Player {
         return player_name;
     }
 
-
+    @Override
+    public String toString() {
+        return player_name;
+    }
 }
 
 

@@ -46,6 +46,9 @@ public class Fileloader {
             }
             while (sc.hasNextLine()) {
                 line = sc.nextLine();
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
                 String[] parts = line.split(",");
                 if (parts.length == 6) {
                     String teamname = parts[0];
