@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="more comments + tests with jashan" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="commenting and testing">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+    </list>
     <list id="88080727-260c-4ec9-a2ff-48597dfe2278" name="Changes by gurwinder" comment="" />
     <list id="6ff0af3c-e2dc-477f-99f8-e5a5bebb5c41" name="Changes by henis" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -35,12 +39,12 @@
     }
   }
 }</component>
-  <component name="GitLabMergeRequestsSettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;first&quot;: &quot;https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git&quot;,
-    &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
+  <component name="GitLabMergeRequestsSettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "first": "https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git",
+    "second": "b2b2636a-84b6-4486-9864-d81a5e7cb401"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -118,7 +122,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.DataTest.WinPercentTest1">
+  <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="CPSC233GroupProject" />
@@ -198,7 +202,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
+        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-322ed176" />
       </set>
     </attachedChunks>
   </component>
@@ -244,14 +248,7 @@
       <workItem from="1710910696754" duration="2470000" />
       <workItem from="1710954131225" duration="10338000" />
       <workItem from="1710974605820" duration="18393000" />
-    </task>
-    <task id="LOCAL-00001" summary="Initial commit">
-      <option name="closed" value="true" />
-      <created>1708390553925</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1708390553925</updated>
+      <workItem from="1711007166035" duration="750000" />
     </task>
     <task id="LOCAL-00002" summary="created all the files">
       <option name="closed" value="true" />
@@ -637,7 +634,15 @@
       <option name="project" value="LOCAL" />
       <updated>1711006139376</updated>
     </task>
-    <option name="localTasksCounter" value="50" />
+    <task id="LOCAL-00050" summary="commenting and testing">
+      <option name="closed" value="true" />
+      <created>1711007435916</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1711007435917</updated>
+    </task>
+    <option name="localTasksCounter" value="51" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -655,7 +660,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Updated test file" />
     <MESSAGE value="added comments with group" />
     <MESSAGE value="added functions to the data class with group" />
     <MESSAGE value="updated functions and testing" />
@@ -680,6 +684,7 @@
     <MESSAGE value="did everything" />
     <MESSAGE value="made more tests + fixed some functions + made some comments with, with jashan and henis" />
     <MESSAGE value="more comments + tests with jashan" />
-    <option name="LAST_COMMIT_MESSAGE" value="more comments + tests with jashan" />
+    <MESSAGE value="commenting and testing" />
+    <option name="LAST_COMMIT_MESSAGE" value="commenting and testing" />
   </component>
 </project>

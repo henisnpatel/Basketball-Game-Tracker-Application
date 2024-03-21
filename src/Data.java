@@ -172,15 +172,15 @@ public class Data {
         }
 
         List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());//creates another list of sorted keys
-        Collections.sort(sortedKeys, new TeampointsComparator());
+        Collections.sort(sortedKeys, new TeampointsComparator());//uses collections to sort it and implements the comparator
 
-        ArrayList<ArrayList<Object>> highestscoringteamlist = new ArrayList<>();
+        ArrayList<ArrayList<Object>> highestscoringteamlist = new ArrayList<>();//initalizes a new list
 
-        for (int rank = (sortedKeys.size()); rank > 0; rank--) {
-            Integer totalpoints = sortedKeys.get(rank - 1);
-            for (String teamname : ReversePlayerMap.get(totalpoints)) {
+        for (int rank = (sortedKeys.size()); rank > 0; rank--) {//it checks for ranks in sorted keys (starts at the end and goes down
+            Integer totalpoints = sortedKeys.get(rank - 1);//use rank - 1 because it woul be out of index if not
+            for (String teamname : ReversePlayerMap.get(totalpoints)) {//for all the teamnames in the reverse hashmap
 
-                ArrayList<Object> listitem = new ArrayList<>();
+                ArrayList<Object> listitem = new ArrayList<>();//
                 listitem.add((sortedKeys.size() + 1) - rank);
                 listitem.add(teamname);
                 listitem.add(totalpoints);
