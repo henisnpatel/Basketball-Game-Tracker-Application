@@ -5,7 +5,7 @@
  * Tutorial: 04
  */
 
-public class Player {
+public class Player implements Comparable<Player>{
 
     protected final String player_name;
     protected final String team_name;
@@ -45,15 +45,17 @@ public class Player {
     public int calculatePlayerPoints() {
         return (2 * player_2_pointers) + (3 * player_3_pointers) + player_free_throws;
     }
+
+    @Override
+    public int compareTo(Player otherPlayer) {
+        // Compare players based on their age
+        return Integer.compare(otherPlayer.player_age, this.player_age);
+    }
     @Override
     public String toString() {
         return player_name;
     }
 
-    @Override
-    public String toString() {
-        return player_name;
-    }
 }
 
 

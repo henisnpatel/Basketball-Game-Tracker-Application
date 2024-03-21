@@ -1,3 +1,4 @@
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,14 +31,6 @@ public class Data {
 
     public HashMap<String, HashMap<String, Player>> getteamplayers(){
         return teamplayers;
-    }
-
-    public int getallplayers(){
-        int totalplayers = 0;
-        for(HashMap<String, Player> team : teamplayers.values()){
-            totalplayers += team.size();
-        }
-        return totalplayers;
     }
 
     public boolean isteamsempty() {
@@ -106,9 +99,9 @@ public class Data {
             Team team = teams.get(name);
             ArrayList<Object> values = new ArrayList<>();
             values.add(team.getTeamName());
+            values.add((team.getTeamTies()));
             values.add(team.getTeamWins());
             values.add(team.getTeamLosses());
-            values.add((team.getTeamTies()));
 
             listitem.add(values);
         }
@@ -177,11 +170,7 @@ public class Data {
     public  ArrayList<ArrayList<Object>> gethighestscoringteam(){
         HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
         for (Team team : teams.values()) {
-            HashMap<String, Player> players = teamplayers.get(team.getTeamName());
-            for(int i =0; i<players.size(); i++){
-
-            }
-            int points = team.calculateTotalPoints(team.getTeamName());
+            int points = team.calculateTotalPoints();
 
             ArrayList<String> teamList;
             if (ReversePlayerMap.containsKey(points)) {
@@ -194,7 +183,7 @@ public class Data {
         }
 
         List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
-        sortedKeys.sort(Integer::compareTo);
+        Collections.sort(sortedKeys, new TeampointsComparator());
 
         ArrayList<ArrayList<Object>> highestscoringteamlist = new ArrayList<>();
 
@@ -248,39 +237,38 @@ public class Data {
                 mostscoringplayerlist.add(listitem);
             }
         }
+
         return mostscoringplayerlist;
     }
 
-    public  ArrayList<ArrayList<Object>> getplayeragecategory(){
-        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
+    public ArrayList<ArrayList<Object>> getplayeragecategory() {
+        HashMap<Integer, ArrayList<Player>> playerAgeMap = new HashMap<>();
 
+        // Populate the playerAgeMap
         for (HashMap<String, Player> playerMap : teamplayers.values()) {
             for (Player player : playerMap.values()) {
                 int age = player.getPlayerAge();
-                ArrayList<String> playerList;
-                if (ReversePlayerMap.containsKey(age)){
-                    playerList = ReversePlayerMap.get(age);
-                } else {
-                    playerList = new ArrayList<>();
+                if (!playerAgeMap.containsKey(age)) {
+                    playerAgeMap.put(age, new ArrayList<>());
                 }
-                playerList.add(player.getPlayerName());
-                ReversePlayerMap.put(age, playerList);
+                playerAgeMap.get(age).add(player);
             }
         }
-        List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
-        sortedKeys.sort(Integer::compareTo);
 
+        // Sort the players by age using Comparable (Player class implements Comparable)
+        List<Integer> sortedAges = new ArrayList<>(playerAgeMap.keySet());
+        Collections.sort(sortedAges);
+
+        // Construct the result list
         ArrayList<ArrayList<Object>> playeragecategorylist = new ArrayList<>();
-
-        for (int rank = (sortedKeys.size()); rank > 0; rank--){
-            Integer age = sortedKeys.get(rank - 1);
-            for (String playername : ReversePlayerMap.get(age)){
-
+        int rank = 1;
+        for (int age : sortedAges) {
+            ArrayList<Player> players = playerAgeMap.get(age);
+            for (Player player : players) {
                 ArrayList<Object> listitem = new ArrayList<>();
-                listitem.add((sortedKeys.size()+1) - rank);
-                listitem.add(playername);
-                listitem.add(age);
-
+                listitem.add(rank++);
+                listitem.add(player.getPlayerName());
+                listitem.add(player.getPlayerAge());
                 playeragecategorylist.add(listitem);
             }
         }

@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="added errors">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="all the menuoptions are properly working now">
+      <change afterPath="$PROJECT_DIR$/src/TeampointsComparator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__3_58p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__3_58p_m___Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__3_58p_m___Changes_1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__3_58p_m___Changes_1.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__4_35p_m___Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__4_35p_m___Changes_.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Fileloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Fileloader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Filesaver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Filesaver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Player.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Team.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Team.java" afterDir="false" />
@@ -110,6 +113,9 @@
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\henis\OneDrive\Desktop\cpsc233\CPSC233GroupProject\test" />
     </key>
+    <key name="ExtractSuperBase.RECENT_KEYS">
+      <recent name="" />
+    </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="" />
     </key>
@@ -117,7 +123,15 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.Main">
+    <configuration name="Main" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="Main" />
+      <module name="CPSC233GroupProject" />
+      <option name="PROGRAM_PARAMETERS" value="data.csv" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="DataTest.reset" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
@@ -168,6 +182,14 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <list>
+      <item itemvalue="Application.Main" />
+      <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
+      <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
+      <item itemvalue="JUnit.dataTest.Removeplayer2" />
+      <item itemvalue="JUnit.dataTest.RemovePlayerFromTeam1" />
+      <item itemvalue="JUnit.DataTest.reset" />
+    </list>
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.DataTest.reset" />
@@ -226,7 +248,7 @@
       <workItem from="1710910534739" duration="50000" />
       <workItem from="1710910696754" duration="2470000" />
       <workItem from="1710954131225" duration="10338000" />
-      <workItem from="1710974605820" duration="9273000" />
+      <workItem from="1710974605820" duration="14290000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -564,7 +586,15 @@
       <option name="project" value="LOCAL" />
       <updated>1710974128275</updated>
     </task>
-    <option name="localTasksCounter" value="43" />
+    <task id="LOCAL-00043" summary="all the menuoptions are properly working now">
+      <option name="closed" value="true" />
+      <created>1710988048918</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1710988048918</updated>
+    </task>
+    <option name="localTasksCounter" value="44" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -582,7 +612,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="win/loss ratios done" />
     <MESSAGE value="Changed a few functions regarding questions" />
     <MESSAGE value="Fixed all broken functions" />
     <MESSAGE value="Finished menumostscoringplayers" />
@@ -607,6 +636,7 @@
     <MESSAGE value="everything is working as supposed now left to handle errors" />
     <MESSAGE value="saving to file" />
     <MESSAGE value="added errors" />
-    <option name="LAST_COMMIT_MESSAGE" value="added errors" />
+    <MESSAGE value="all the menuoptions are properly working now" />
+    <option name="LAST_COMMIT_MESSAGE" value="all the menuoptions are properly working now" />
   </component>
 </project>

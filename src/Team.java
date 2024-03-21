@@ -41,7 +41,7 @@ public class Team {
         return (double) team_wins / totalGames;
     }
 
-    public int calculateTotalPoints(String teamname) {
+    public int calculateTotalPoints() {
         int totalPoints = 0;
         for (Player player : playerlist) {
             totalPoints += player.calculatePlayerPoints();

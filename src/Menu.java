@@ -90,7 +90,10 @@ public class Menu {
 
     }
 
-    public static void displaymenu() {
+    public static void displaymenu(File file) {
+        if (file != null){
+            load(file);
+        }
         System.out.println("\nBasketball core.objects.Team Roster management menu:\n");
         for (int i = 0; i < menuoptions.size(); i++) {
             System.out.println("\t" + (i) + ". " + menuoptions.get(i));
@@ -147,6 +150,7 @@ public class Menu {
         }
     }
 
+
     private static void load() {
         String filename;
         File file;
@@ -157,11 +161,15 @@ public class Menu {
             }while (filename.isEmpty());
             file = new File(filename);
         }while (!file.exists() || !file.canRead());
+        load(file);
+    }
+
+    private static void load(File file){
         Data data = Fileloader.load(file);
         if(data == null){
-            System.err.printf("Failed to load data from file %s%n", filename);
+            System.err.printf("Failed to load data from file %s%n", file);
         }else{
-            System.out.printf("Loaded data from file %s%n", filename);
+            System.out.printf("Loaded data from file %s%n", file);
             Menu.data = data;
         }
     }
@@ -341,10 +349,14 @@ public class Menu {
                 System.out.println(TEAMPOINT_SEPERATE);
                 //since the list is in ascending order we start from the end to get the highest scoring team as the first list item printed
                 ArrayList<ArrayList<Object>> values = data.gethighestscoringteam();
-                for(int i =0; i<data.gethighestscoringteam().size(); i++){
-                    System.out.printf(TEAMPOINTFORMAT, values.get(i).get(0), values.get(i).get(1), values.get(i).get(2));
-                    //prints out the information of the team and its win percentage and does it so that it's ranked from highest to lowest
-                    System.out.println("\n");
+                if (values == null){
+                    System.out.println("The list is empty");
+                } else {
+                    for (int i = 0; i < data.gethighestscoringteam().size(); i++) {
+                        System.out.printf(TEAMPOINTFORMAT, values.get(i).get(0), values.get(i).get(1), values.get(i).get(2));
+                        //prints out the information of the team and its win percentage and does it so that it's ranked from highest to lowest
+                        System.out.println("\n");
+                    }
                 }
             } else {//states that function cant be run because no players in the team to add up the points
                 System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
