@@ -1,8 +1,10 @@
 Teams
-Lakers,1,2,7
-Miami,3,4,5
+miami,3,4,5
+how,3,3,3
+lakers,1,2,7
+hey,4,4,4
 Players
-Lakers,Bobby,34,8,5,4
-Lakers,Henis,36,5,2,7
-Miami,Rehan,19,2,5,3
-Miami,Jashan,18,4,5,6
+miami,rehan,19,2,5,3
+miami,jashan,23,6,4,9
+lakers,henis,36,5,2,7
+lakers,bobby,34,8,5,4
