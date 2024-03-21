@@ -3,7 +3,7 @@
  * Date: March 21st, 2024
  * Tutorial: 04
  */
- //thers alsoa team compatorator
+ //thers alsoa team compatorator n
 
 import java.io.File;
 
