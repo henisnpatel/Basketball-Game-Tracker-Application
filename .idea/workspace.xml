@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="added inheritance in the project">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Basketball.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Basketball.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="fixed the space crashing error">
+      <change beforePath="$PROJECT_DIR$/src/Fileloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Fileloader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Filesaver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Filesaver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -114,7 +115,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager" selected="JUnit.DataTest.storeplayerinteam">
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="CPSC233GroupProject" />
@@ -128,6 +129,16 @@
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
       <option name="METHOD_NAME" value="reset" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DataTest.storeplayerinteam" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CPSC233GroupProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="DataTest" />
+      <option name="METHOD_NAME" value="storeplayerinteam" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -153,16 +164,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="dataTest.RemovePlayerFromTeam1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CPSC233GroupProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="dataTest" />
-      <option name="METHOD_NAME" value="RemovePlayerFromTeam1" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="dataTest.Removeplayer2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
@@ -175,19 +176,19 @@
     </configuration>
     <list>
       <item itemvalue="Application.Main" />
+      <item itemvalue="JUnit.DataTest.storeplayerinteam" />
       <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
       <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
       <item itemvalue="JUnit.dataTest.Removeplayer2" />
-      <item itemvalue="JUnit.dataTest.RemovePlayerFromTeam1" />
       <item itemvalue="JUnit.DataTest.reset" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.DataTest.storeplayerinteam" />
         <item itemvalue="JUnit.DataTest.reset" />
         <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
         <item itemvalue="JUnit.dataTest.Removeplayer2" />
         <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
-        <item itemvalue="JUnit.dataTest.RemovePlayerFromTeam1" />
       </list>
     </recent_temporary>
   </component>
@@ -239,7 +240,7 @@
       <workItem from="1710910534739" duration="50000" />
       <workItem from="1710910696754" duration="2470000" />
       <workItem from="1710954131225" duration="10338000" />
-      <workItem from="1710974605820" duration="17167000" />
+      <workItem from="1710974605820" duration="17618000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -601,7 +602,15 @@
       <option name="project" value="LOCAL" />
       <updated>1710997872427</updated>
     </task>
-    <option name="localTasksCounter" value="46" />
+    <task id="LOCAL-00046" summary="fixed the space crashing error">
+      <option name="closed" value="true" />
+      <created>1710998929447</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1710998929447</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -619,7 +628,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Finished menumostscoringplayers" />
     <MESSAGE value="Finished all three functions (with rehan)" />
     <MESSAGE value="Made the view playerlist function working" />
     <MESSAGE value="added testing class" />
@@ -644,6 +652,7 @@
     <MESSAGE value="all the menuoptions are properly working now" />
     <MESSAGE value="added comparator functionality to some functions and made the command line arguments" />
     <MESSAGE value="added inheritance in the project" />
-    <option name="LAST_COMMIT_MESSAGE" value="added inheritance in the project" />
+    <MESSAGE value="fixed the space crashing error" />
+    <option name="LAST_COMMIT_MESSAGE" value="fixed the space crashing error" />
   </component>
 </project>

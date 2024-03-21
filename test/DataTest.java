@@ -1,4 +1,3 @@
-/*
 import org.junit.jupiter.api.BeforeEach;
 
 import java.util.ArrayList;
@@ -138,6 +137,7 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void storeplayerinteam() {
         assertEquals(0, data.teamplayers.size());
+        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
         assertTrue(success);
         assertEquals(1, data.teamplayers.size());
@@ -148,6 +148,7 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void StoreNewPlayerInTeam1() {
         assertEquals(0, data.teamplayers.size());
+        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
         assertTrue(success);
         assertEquals(1, data.teamplayers.size());
@@ -265,7 +266,7 @@ class DataTest {
         assertEquals(expected_ans, actual_ans);
     }
 
-    @org.junit.jupiter.api.Test
+    /*@org.junit.jupiter.api.Test
     void MostsScoringPlayer2() {
         assertEquals(0, core.data.teamplayers.size());
         boolean success = data.storeplayerinteam("The Birinders", "Ajminder", 25, 2, 3, 4, 20);
@@ -474,5 +475,5 @@ class DataTest {
         expected_ans.add(ratio2);
         expected_ans.add(ratio1);
         assertNotEquals(expected_ans, actual_ans);
-    }
-}*/
+    }*/
+}

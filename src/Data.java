@@ -52,6 +52,9 @@ public class Data {
 
     public  boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows) {
         HashMap<String, Player> players = teamplayers.get(teamname);
+        if(!DoesTeamNameExist(teamname)){
+            return false;
+        }
         if (players == null) {
             players = new HashMap<>();
             teamplayers.put(teamname,players);
