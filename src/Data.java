@@ -24,7 +24,7 @@ public class Data {
         teams = new HashMap<>();//initializing
     }
 
-
+//just
     public HashMap<String, Team> getallteams(){
         return teams;//returns the team hashmap
     }
