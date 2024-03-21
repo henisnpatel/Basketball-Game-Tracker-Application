@@ -26,6 +26,6 @@ public class Filesaver{
         } catch (IOException ioe){
             return false;
         }
-        return true;
+        return true;//this is if its true
     }
 }
