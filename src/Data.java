@@ -171,7 +171,7 @@ public class Data {
             ReversePlayerMap.put(points, teamList);
         }
 
-        List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
+        List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());//creates another list of sorted keys
         Collections.sort(sortedKeys, new TeampointsComparator());
 
         ArrayList<ArrayList<Object>> highestscoringteamlist = new ArrayList<>();

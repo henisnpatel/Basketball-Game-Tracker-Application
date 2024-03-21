@@ -1,0 +1,537 @@
+Index: src/Menu.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import java.util.HashMap;\nimport java.util.List;\nimport java.util.Scanner;\nimport java.util.ArrayList;\n\n/**\n * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed\n * Date: February 29th, 2024\n * Tutorial: 04\n */\n\npublic class Menu {\n    private static final Scanner scanner = new Scanner(System.in);\n    private static final String PLAYER_FORMAT = \"%-14s\\t%-3s\\t%-6s\\t%-9s\\t%-10s\\t%-8s\";\n    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, \"Playername\", \"Age\", \"2Pointers\", \"3Pointers\", \"Freethrows\", \"Ballposs\");\n    private static String PLAYER_SEP = \"\";\n    static {\n        for (int i = 0; i<PLAYER_HEADER.length(); i++){\n            PLAYER_SEP += \"-\";\n        }\n    }\n    private static final String TEAM_FORMAT = \"%-10s\\t%-6s\\t%-4s\\t%-6s\";\n    private static final String HEADER = String.format(TEAM_FORMAT, \"Team\", \"Ties\", \"Wins\", \"Losses\");\n    private static String TEAM_SEP = \"\";\n    static {\n        for (int i = 0; i<HEADER.length(); i++){\n            TEAM_SEP += \"-\";\n        }\n    }\n    private static final String TEAMSTATS_FORMAT = \"%-4s\\t%-10s\\t%-6s\\t%-4s\\t%-6s\";\n    private static final String HEADERSTATS = String.format(TEAMSTATS_FORMAT, \"Ranking\", \"Team\", \"Wins\", \"Games\", \"Ratio\");\n    private static String TEAM_SEPERATE = \"\";\n    static {\n        for (int i = 0; i<HEADERSTATS.length(); i++){\n            TEAM_SEPERATE += \"-\";\n        }\n    }\n\n    private static final String PLAYERPOINTFORMAT = \"%-6s\\t%-10s\\t%-6s\";\n    private static final String HEADERPOINT = String.format(PLAYERPOINTFORMAT, \"Ranking\", \"Player\", \"Points\");\n    private static String POINT_SEPERATE = \"\";\n    static {\n        for (int i = 0; i<HEADERPOINT.length(); i++){\n            POINT_SEPERATE += \"-\";\n        }\n    }\n    private static final String AGEFORMAT = \"%-6s\\t%-10s\\t%-6s\";\n    private static final String HEADERAGE = String.format(AGEFORMAT, \"Ranking\", \"Player\", \"Age\");\n    private static String AGE_SEPERATE = \"\";\n    static {\n        for (int i = 0; i<HEADERAGE.length(); i++){\n            AGE_SEPERATE += \"-\";\n        }\n    }\n\n    private static final ArrayList<String> menuoptions = new ArrayList<>();\n\n    static {\n        menuoptions.add(\"Exit\");\n        menuoptions.add(\"Add a basketball team\");\n        menuoptions.add(\"Add a player for the team roster\");\n        menuoptions.add(\"View list of the teams\");\n        menuoptions.add(\"View list of the players in a team\");\n        menuoptions.add(\"View specific player stats\");\n        menuoptions.add(\"Whats the ranking of the teams based on win percentage\");\n        menuoptions.add(\"View team with most wins\");\n        menuoptions.add(\"Whats the ranking of the most scoring players\");\n        menuoptions.add(\"See number of rookie players and number of players nearing retirement\");\n    }\n\n    public static void displaymenu() {\n        System.out.println(\"\\nBasketball Team Roster management menu:\\n\");\n        for (int i = 0; i < menuoptions.size(); i++) {\n            System.out.println(\"\\t\" + (i) + \". \" + menuoptions.get(i));\n        }\n        String option = scanner.nextLine();\n        int choice = Integer.parseInt(option);\n        while (choice != 0) {\n            if (choice > 0 && choice < menuoptions.size()) {\n                System.out.printf(\"Selected option %d. %s%n\", choice, menuoptions.get(choice));\n                System.out.println(\"Press enter to continue...\");\n                scanner.nextLine();\n            }\n            switch (choice) {\n                case 1 -> menuAddTeam();\n                case 2 -> menuaddteamplayer();\n                case 3 -> menuviewteamlist();\n                case 4 -> menuteamplayerlist();\n                case 5 -> menuviewteamplayerstats();\n                case 6 -> menuteamwinpercent();\n                case 7 -> menuhighestscoringteam();\n                case 8 -> menumostscoringplayers();\n                case 9 -> menuplayeragecategory();\n                default -> System.out.printf(\"Option %d not recognized!\\n\", choice);\n            }\n            System.out.println(\"Press enter to see menu again...\");\n            scanner.nextLine();\n            System.out.println(\"\\nBasketball Team Roster management menu:\\n\");\n            for (int i = 0; i < menuoptions.size(); i++) {\n                System.out.println(\"\\t\" + (i) + \". \" + menuoptions.get(i));\n            }\n            option = scanner.nextLine();\n            choice = Integer.parseInt(option);\n        }\n        System.out.println(\"Thanks for using this menu program.\");\n    }\n\n\n    public static void menuAddTeam() {\n        boolean success;\n        String teamname;\n        int teampoints;\n        int teamwins;\n        int teamlosses;\n        do {\n            System.out.println(\"What is the name of the team:\");\n            teamname = scanner.nextLine().trim();\n            System.out.println(\"How games has this team tied:\");\n            teampoints = scanner.nextInt();\n            scanner.nextLine();\n            System.out.println(\"How many wins of that team:\");\n            teamwins = scanner.nextInt();\n            scanner.nextLine();\n            System.out.println(\"How many games has this team lost:\");\n            teamlosses = scanner.nextInt();\n            scanner.nextLine();\n            success = Data.storeteamdata(teamname, teampoints, teamwins, teamlosses);\n            if (!success) {\n                System.out.println(\"Team already exists. Try Again.\\n\");\n            }\n        } while (!success);\n        System.out.println(\"Stored a new team.\\n\");\n    }\n\n    public static void menuaddteamplayer() {\n        boolean success;\n        String playername;\n        String teamname;\n        int playerpoints;\n        int player3pointers;\n        int playerfreethrows;\n        int playerage;\n        int playerballpossesion;\n        System.out.println(\"What is the name of the team with the player you want to add:\");\n        teamname = scanner.nextLine().trim();\n        if (Data.DoesTeamNameExist(teamname)) {\n            do {\n                System.out.println(\"Full name of the player:\");\n                playername = scanner.nextLine().trim();\n                System.out.println(\"What is the age of the player:\");\n                playerage = scanner.nextInt();\n                scanner.nextLine();\n                System.out.println(\"How many 2 pointers has this player made\");\n                playerpoints = scanner.nextInt();\n                scanner.nextLine();\n                System.out.println(\"How many 3 pointers has the player made:\");\n                player3pointers = scanner.nextInt();\n                scanner.nextLine();\n                System.out.println(\"How many freethrows has the player made:\");\n                playerfreethrows = scanner.nextInt();\n                scanner.nextLine();\n                System.out.println(\"What is the ball possesion percentage of the player:\");\n                playerballpossesion = scanner.nextInt();\n                scanner.nextLine();\n                success = Data.storeplayerinteam(teamname, playername, playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion);\n                if (!success) {\n                    System.out.println(\"Player already exists. Try Again.\\n\");\n                }\n            } while (!success);\n            System.out.println(\"Stored player in specified team\\n\");\n        } else {\n            System.out.println(\"Team does not exist. Please make team first then try again.\");\n        }\n    }\n    public static void menuviewteamlist() {\n        if (Data.teams.isEmpty()){\n            System.out.println(\"**There are currently no teams in the system, please go back to the menu to add some**\");\n        } else{\n            System.out.println(\"Here is the list of all the teams with their stats:\\n\");\n            System.out.println(HEADER);\n            System.out.println(TEAM_SEP);\n            for(String name: Data.teams.keySet()){\n                int [] values = Data.teams.get(name);\n                System.out.printf(TEAM_FORMAT, name, values[0], values[1], values[2]);\n                System.out.println(\"\\n\");\n            }\n        }\n    }\n    public static void menuteamplayerlist() {\n        String teamname;\n        HashMap<String, int[]> playerlist = new HashMap<>();\n        System.out.println(\"Which team's roster would you like to see\");\n        teamname = scanner.nextLine();\n        if (Data.DoesTeamNameExist(teamname)) {\n            if (Data.teamplayers.get(teamname) != null) {\n                System.out.printf(\"\\nHere is the list of the players in the team: %s\\n\", teamname);\n                System.out.println(PLAYER_HEADER);\n                System.out.println(PLAYER_SEP);\n                playerlist = Data.teamplayers.get(teamname);\n                for (String playername : playerlist.keySet()) {\n                    int[] stats = playerlist.get(playername);\n                    System.out.printf(PLAYER_FORMAT, playername, stats[0], stats[1], stats[2], stats[3], stats[4]);\n                    System.out.println(\"\\n\");\n                }\n            } else {\n                System.out.println(\"The team has no players to list, please add players first.\\n\");\n            }\n        } else {\n            System.out.println(\"This team does not exist, please make team first, add players then look at the list.\\n\");\n        }\n    }\n    public static void menuviewteamplayerstats(){\n    }\n\n    public static void menuteamwinpercent() {\n        HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();\n        double ratio;\n        if (!Data.teams.isEmpty()) {\n            for (String teamnames : Data.teams.keySet()) {\n                int[] teamstats = Data.teams.get(teamnames);\n                int tie = teamstats[0];\n                int win = teamstats[1];\n                int loss = teamstats[2];\n                if ((tie + win + loss) != 0){\n                    ratio = (double) win / (tie + win + loss);\n                }\n                else{\n                    ratio = 0;\n                }\n                ArrayList<String> teamsList;\n                if (ReverseMap.containsKey(ratio)){\n                    teamsList = ReverseMap.get(ratio);\n                } else {\n                    teamsList = new ArrayList<>();\n                }\n                teamsList.add(teamnames);\n                ReverseMap.put(ratio, teamsList);\n            }\n            List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());\n            sortedKeys.sort(Double::compareTo);\n            System.out.println(\"Here is the ranking of all the teams with their win ratios:\\n\");\n            System.out.println(HEADERSTATS);\n            System.out.println(TEAM_SEPERATE);\n            for (int x = (sortedKeys.size()); x > 0; x--){\n                Double doublenum = sortedKeys.get(x - 1);\n                for (String team : ReverseMap.get(doublenum)){\n                    int[] finalstatslist = Data.teams.get(team);\n                    int gamesplayed = finalstatslist[1] + finalstatslist[0] + finalstatslist[2];\n                    System.out.printf(TEAMSTATS_FORMAT, (sortedKeys.size()+1) - x, team, finalstatslist[1], gamesplayed, doublenum);\n                    System.out.println(\"\\n\");\n                }\n            }\n        } else {\n            System.out.println(\"**There are currently no teams in the system, please go back to the menu to add some**\");\n        }\n    }\n\n\n\n    public static void menuhighestscoringteam(){\n    }\n\n    public static void menumostscoringplayers(){ // ****IMPORTANT**** have not accounted for two teams with players of the same name etc\n        if (!Data.teams.isEmpty()){\n            if (!Data.teamplayers.isEmpty()){\n                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();\n                for (String teamname : Data.teamplayers.keySet()){\n                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){\n                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);\n                        int points = (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];\n                        ArrayList<String> playerList;\n                        if (ReversePlayerMap.containsKey(points)){\n                            playerList = ReversePlayerMap.get(points);\n                        } else {\n                            playerList = new ArrayList<>();\n                        }\n                        playerList.add(playername);\n                        ReversePlayerMap.put(points, playerList);\n                    }\n                }\n                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());\n                sortedKeys.sort(Integer::compareTo);\n                System.out.println(\"Here is the ranking of all the players according to their points:\\n\");\n                System.out.println(HEADERPOINT);\n                System.out.println(POINT_SEPERATE);\n                for (int x = (sortedKeys.size()); x > 0; x--){\n                    Integer Integernum = sortedKeys.get(x - 1);\n                    for (String player : ReversePlayerMap.get(Integernum)){\n                        System.out.printf(PLAYERPOINTFORMAT, (sortedKeys.size()+1) - x, player, Integernum);\n                        System.out.println(\"\\n\");\n                    }\n                }\n            }else{\n                System.out.println(\"**There are currently no players in the system, please go back to the menu to add some**\");\n            }\n        } else{\n            System.out.println(\"**There are currently no teams in the system, please go back to the menu to add some**\");\n        }\n    }\n    public static void menuplayeragecategory(){\n        if (!Data.teams.isEmpty()){\n            if (!Data.teamplayers.isEmpty()){\n                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();\n                for (String teamname : Data.teamplayers.keySet()){\n                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){\n                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);\n                        int age = statlist[0];\n                        ArrayList<String> playerList;\n                        if (ReversePlayerMap.containsKey(age)){\n                            playerList = ReversePlayerMap.get(age);\n                        } else {\n                            playerList = new ArrayList<>();\n                        }\n                        playerList.add(playername);\n                        ReversePlayerMap.put(age, playerList);\n                    }\n                }\n                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());\n                sortedKeys.sort(Integer::compareTo);\n                System.out.println(\"Here is the ranking of all the players according to their ages\\n\");\n                System.out.println(HEADERAGE);\n                System.out.println(AGE_SEPERATE);\n                for (int x = (sortedKeys.size()); x > 0; x--){\n                    Integer Integernum = sortedKeys.get(x - 1);\n                    for (String ager : ReversePlayerMap.get(Integernum)){\n                        System.out.printf(AGEFORMAT, (sortedKeys.size()+1) - x, ager, Integernum);\n                        System.out.println(\"\\n\");\n                    }\n                }\n            }else{\n                System.out.println(\"**There are currently no players in the system, please go back to the menu to add some**\");\n            }\n        } else{\n            System.out.println(\"**There are currently no teams in the system, please go back to the menu to add some**\");\n        }\n    }\n} // ****IMPORTANT**** have not accounted for two teams with players of the same name etc\n\n\n    /*\n--would you like to remove a player from a team\nsub options:\n        --team from which they are leaving and being added to (might add some extra options\n(for this i was thinking that we can add a feature where players can\nswitch teams while still holding their previous stats)\n\n--would you like to add a game played\nsub options:\n        would you like to update individual player stats and team stats?\n                **add all the shi from the participation 3**\n(individual player stats should only be updated after a game is played)\n */\n\n// team with the most overall points and their individual mvp\n// highest scoring teams per game\n// ranking team points/game\n\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/Menu.java b/src/Menu.java
+--- a/src/Menu.java	
++++ b/src/Menu.java	
+@@ -52,18 +52,35 @@
+             AGE_SEPERATE += "-";
+         }
+     }
+-
++    private static final String TEAMPOINTFORMAT = "%-6s\t%-10s\t%-6s";
++    private static final String HEADERTEAMPOINT= String.format(TEAMPOINTFORMAT, "Ranking", "Team", "Points");
++    private static String TEAMPOINT_SEPERATE = "";
++    static {
++        for (int i = 0; i<HEADERTEAMPOINT.length(); i++){
++            TEAMPOINT_SEPERATE += "-";
++        }
++    }
++    private static final String LEAGUEFORMAT = "%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s";
++//    private static final String LEAGUEFORMAT2 = "%-5s\t%-5s\t%-5s\t%-5s\t%-5s\t%-5s";
++    private static final String LEAGUEPOINT= String.format(LEAGUEFORMAT, "Total-Teams", "Total-Players","Total-Wins", "Total-Losses", "Total-Ties", "Total-Points");
++    private static String LEAGUE_SEPERATE = "";
++    static {
++        for (int i = 0; i<LEAGUEPOINT.length(); i++){
++            LEAGUE_SEPERATE += "-";
++        }
++    }
+     private static final ArrayList<String> menuoptions = new ArrayList<>();
+ 
+     static {
+         menuoptions.add("Exit");
+         menuoptions.add("Add a basketball team");
+         menuoptions.add("Add a player for the team roster");
++        menuoptions.add("Remove a player from a team");
+         menuoptions.add("View list of the teams");
+         menuoptions.add("View list of the players in a team");
+-        menuoptions.add("View specific player stats");
++        menuoptions.add("Summation of all the League's Stats");
+         menuoptions.add("Whats the ranking of the teams based on win percentage");
+-        menuoptions.add("View team with most wins");
++        menuoptions.add("View the team with the most scoring players");
+         menuoptions.add("Whats the ranking of the most scoring players");
+         menuoptions.add("See number of rookie players and number of players nearing retirement");
+     }
+@@ -86,11 +103,12 @@
+                 case 2 -> menuaddteamplayer();
+                 case 3 -> menuviewteamlist();
+                 case 4 -> menuteamplayerlist();
+-                case 5 -> menuviewteamplayerstats();
+-                case 6 -> menuteamwinpercent();
+-                case 7 -> menuhighestscoringteam();
+-                case 8 -> menumostscoringplayers();
+-                case 9 -> menuplayeragecategory();
++                case 5 -> menuremoveplayer();
++                case 6 -> menusumofallstatsoftheleague();
++                case 7 -> menuteamwinpercent();
++                case 8 -> menuhighestscoringteam();
++                case 9 -> menumostscoringplayers();
++                case 10 -> menuplayeragecategory();
+                 default -> System.out.printf("Option %d not recognized!\n", choice);
+             }
+             System.out.println("Press enter to see menu again...");
+@@ -136,7 +154,7 @@
+         boolean success;
+         String playername;
+         String teamname;
+-        int playerpoints;
++        int player2pointers;
+         int player3pointers;
+         int playerfreethrows;
+         int playerage;
+@@ -151,7 +169,7 @@
+                 playerage = scanner.nextInt();
+                 scanner.nextLine();
+                 System.out.println("How many 2 pointers has this player made");
+-                playerpoints = scanner.nextInt();
++                player2pointers = scanner.nextInt();
+                 scanner.nextLine();
+                 System.out.println("How many 3 pointers has the player made:");
+                 player3pointers = scanner.nextInt();
+@@ -162,15 +180,62 @@
+                 System.out.println("What is the ball possesion percentage of the player:");
+                 playerballpossesion = scanner.nextInt();
+                 scanner.nextLine();
+-                success = Data.storeplayerinteam(teamname, playername, playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion);
++                success = Data.storeplayerinteam(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows, playerballpossesion);
+                 if (!success) {
+-                    System.out.println("Player already exists. Try Again.\n");
++                    System.out.println("Player already exists in the system. Try Again.\n");
+                 }
+             } while (!success);
+             System.out.println("Stored player in specified team\n");
+         } else {
+             System.out.println("Team does not exist. Please make team first then try again.");
+         }
++    }
++    public static void menusumofallstatsoftheleague(){
++        int points = 0;
++        int numofteams = 0;
++        int numofplayers = 0;
++        int numofwins = 0;
++        int numofties = 0;
++        int numofloss = 0;
++        for (String teamnames : Data.teams.keySet()){
++            numofteams += 1;
++            numofwins += Data.teams.get(teamnames)[1];
++            numofties += Data.teams.get(teamnames)[0];
++            numofloss += Data.teams.get(teamnames)[2];
++        }
++        for (String teamnamer : Data.teamplayers.keySet()){
++            for(String playername: Data.teamplayers.get(teamnamer).keySet()){
++                numofplayers += 1;
++                int [] playerstats = Data.teamplayers.get(teamnamer).get(playername);
++                points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);
++            }
++        }
++        System.out.println("Here is the culmanation of all the League's Stats");
++        System.out.println(LEAGUEPOINT);
++        System.out.println(LEAGUE_SEPERATE);
++        System.out.printf(LEAGUEFORMAT, numofteams, numofplayers, numofwins, numofloss, numofties, points);
++        System.out.println("\n");
++    }
++
++    public static void menuremoveplayer(){
++        String teamname;
++        String playername;
++        boolean success;
++        System.out.println("What team would you like the player to be removed from:");
++        teamname = scanner.nextLine();
++        if (Data.DoesTeamNameExist(teamname)) {
++            System.out.println("What player would you like to remove");
++            playername = scanner.nextLine();
++            success = Data.removeplayer(teamname, playername);
++            if (success){
++                System.out.println("Player has been removed successfully\n");
++            } else{
++                System.out.println("Player does not exist in the team.\n");
++            }
++        } else {
++            System.out.println("This team does not exist. Try again.\n");
++        }
++
+     }
+     public static void menuviewteamlist() {
+         if (Data.teams.isEmpty()){
+@@ -209,8 +274,6 @@
+             System.out.println("This team does not exist, please make team first, add players then look at the list.\n");
+         }
+     }
+-    public static void menuviewteamplayerstats(){
+-    }
+ 
+     public static void menuteamwinpercent() {
+         HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
+@@ -258,6 +321,81 @@
+ 
+ 
+     public static void menuhighestscoringteam(){
++//        if (!Data.teams.isEmpty()){
++//            if (!Data.teamplayers.isEmpty()){
++//                HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
++//                for (String teamname : Data.teamplayers.keySet()){
++//                    int points = 0;
++//                    for (String playername : (Data.teamplayers.get(teamname)).keySet()){
++//                        int[] statlist = (Data.teamplayers.get(teamname)).get(playername);
++//                        points += (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];
++//                    }
++//                    ArrayList<String> teamList;
++//                    if (ReversePlayerMap.containsKey(points)){
++//                        teamList = ReversePlayerMap.get(points);
++//                    } else {
++//                        teamList = new ArrayList<>();
++//                    }
++//                    teamList.add(teamname);
++//                    ReversePlayerMap.put(points, teamList);
++//                }
++//                List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
++//                sortedKeys.sort(Integer::compareTo);
++//                System.out.println("Here is the ranking of all the players according to their points:\n");
++//                System.out.println(HEADERTEAMPOINT);
++//                System.out.println(TEAMPOINT_SEPERATE);
++//                for (int x = (sortedKeys.size()); x > 0; x--){
++//                    Integer Integernum = sortedKeys.get(x - 1);
++//                    for (String team : ReversePlayerMap.get(Integernum)){
++//                        System.out.printf(TEAMPOINTFORMAT, (sortedKeys.size()+1) - x, team, Integernum);
++//                        System.out.println("\n");
++//                    }
++//                }
++//            }else{
++//                System.out.println("**There are currently no players in the system, please go back to the menu to add some**");
++//            }
++//        } else{
++//            System.out.println("**There are currently no teams in the system, please go back to the menu to add some**");
++//        }
++
++
++        HashMap<String, Integer> team_points = new HashMap<>();
++        ArrayList<String> teams_descending = new ArrayList<>();
++        ArrayList<Integer> total_points = new ArrayList<>();
++        ArrayList<Integer> total_points_descending = new ArrayList<>();
++        if (!Data.teamplayers.isEmpty()){
++            for (String teams: Data.teamplayers.keySet()){
++                int points = 0;
++                HashMap<String, int[]> hashplayer = Data.teamplayers.get(teams);
++                for (String players: hashplayer.keySet()){
++                    int [] playerstats = hashplayer.get(players);
++                    points += ((2*playerstats[1]) + (3*playerstats[2]) + playerstats[3]);
++                    total_points.add(points);
++                }
++                team_points.put(teams, points);
++            }
++            total_points.sort(Integer::compareTo);
++            for (int i = (total_points.size() - 1); i >= 0; i--) {
++                total_points_descending.add(total_points.get(i));
++            }
++            for (int i = 0; i < team_points.size(); i++) {
++                for (String teams: team_points.keySet()) {
++                    if (team_points.get(teams) == total_points_descending.get(i) && !teams_descending.contains(teams)) {
++                        teams_descending.add(teams);
++                    }
++                }
++            }
++            System.out.println("Here is the ranking of all the teams with their points:\n");
++            System.out.println(HEADERTEAMPOINT);
++            System.out.println(TEAMPOINT_SEPERATE);
++            for(int x = 0; x < teams_descending.size(); x++){
++                System.out.printf(TEAMPOINTFORMAT, x+1, teams_descending.get(x), total_points_descending.get(x));
++                System.out.println("\n");
++            }
++        }
++        else{
++            System.out.println("**There are currently no teams with players in the system, please go back to the menu and add them**");
++        }
+     }
+ 
+     public static void menumostscoringplayers(){ // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
+@@ -337,21 +475,4 @@
+ } // ****IMPORTANT**** have not accounted for two teams with players of the same name etc
+ 
+ 
+-    /*
+---would you like to remove a player from a team
+-sub options:
+-        --team from which they are leaving and being added to (might add some extra options
+-(for this i was thinking that we can add a feature where players can
+-switch teams while still holding their previous stats)
+-
+---would you like to add a game played
+-sub options:
+-        would you like to update individual player stats and team stats?
+-                **add all the shi from the participation 3**
+-(individual player stats should only be updated after a game is played)
+- */
+-
+-// team with the most overall points and their individual mvp
+-// highest scoring teams per game
+-// ranking team points/game
+ 
+Index: src/Data.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import java.util.HashMap;\nimport java.util.ArrayList;\nimport java.util.HashSet;\n\n/**\n * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed\n * Date: February 29th, 2024\n * Tutorial: 04\n */\n\npublic class Data {\n    public static final HashMap<String, HashMap<String, int[]>> teamplayers = new HashMap<>();\n    public static final HashMap<String, int[]> teams = new HashMap<>();\n\n    public static boolean storeteamdata(String teamname, int teampoints, int teamwins, int teamlosses) {\n        if (!teams.containsKey(teamname)) {\n            int[] teamstat = {teampoints, teamwins, teamlosses};\n            teams.put(teamname, teamstat);\n            return true;\n        }\n        return false;\n    }\n    public static boolean DoesTeamNameExist(String teamname){\n        return (teams.containsKey(teamname));\n    }\n    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int playerpoints, int player3pointers, int playerfreethrows, int playerballpossesion) {\n        HashMap<String, int[]> players = teamplayers.get(teamname);\n        if (players == null) {\n            players = new HashMap<>();\n        }\n        if (players.containsKey(playername)) {\n            return false;\n        } else {\n            int[] playerstat = {playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion};\n            players.put(playername, playerstat);\n            teamplayers.put(teamname, players);\n            return true;\n        }\n    }\n}\n\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/Data.java b/src/Data.java
+--- a/src/Data.java	
++++ b/src/Data.java	
+@@ -1,6 +1,7 @@
+ import java.util.HashMap;
+ import java.util.ArrayList;
+ import java.util.HashSet;
++import java.util.List;
+ 
+ /**
+  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+@@ -9,6 +10,12 @@
+  */
+ 
+ public class Data {
++
++    public static void reset() {
++        teams.clear();
++        teamplayers.clear();
++    }
++
+     public static final HashMap<String, HashMap<String, int[]>> teamplayers = new HashMap<>();
+     public static final HashMap<String, int[]> teams = new HashMap<>();
+ 
+@@ -20,22 +27,142 @@
+         }
+         return false;
+     }
+-    public static boolean DoesTeamNameExist(String teamname){
++
++    public static boolean DoesTeamNameExist(String teamname) {
+         return (teams.containsKey(teamname));
+     }
+-    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int playerpoints, int player3pointers, int playerfreethrows, int playerballpossesion) {
++
++    public static boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows, int playerballpossesion) {
+         HashMap<String, int[]> players = teamplayers.get(teamname);
+         if (players == null) {
+             players = new HashMap<>();
+         }
++        if (DoesPlayerExist(playername)) {
++            return false;
++        }
+         if (players.containsKey(playername)) {
+             return false;
+         } else {
+-            int[] playerstat = {playerage, playerpoints, player3pointers, playerfreethrows, playerballpossesion};
++            int[] playerstat = {playerage, player2pointers, player3pointers, playerfreethrows, playerballpossesion};
+             players.put(playername, playerstat);
+             teamplayers.put(teamname, players);
+             return true;
+         }
+     }
+-}
+-
++
++    public static boolean removeplayer(String teamname, String playername) {
++        HashMap<String, int[]> newroster = new HashMap<>();
++        newroster = teamplayers.get(teamname);
++        if (newroster.containsKey(playername)) {
++            newroster.remove(playername);
++            teamplayers.put(teamname, newroster);
++            return true;
++        } else {
++            return false;
++        }
++    }
++
++    public static boolean DoesPlayerExist(String playername) {
++        for (String team : teamplayers.keySet()) {
++            for (String player : teamplayers.get(team).keySet()) {
++                if (player == playername) {
++                    return true;
++                }
++            }
++        }
++        return false;
++    }
++
++    public static boolean getteamlist() {
++        if (Data.teams.isEmpty()) {
++            return true;
++        }
++        return false;
++    }
++    public static List<Integer> mostscoringplayer(HashMap<String, HashMap<String, int[]>> teamplayers){
++        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
++        for (String teamname : teamplayers.keySet()){
++            for (String playername : (teamplayers.get(teamname)).keySet()){
++                int[] statlist = (teamplayers.get(teamname)).get(playername);
++                int points = (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];
++                ArrayList<String> playerList;
++                if (ReversePlayerMap.containsKey(points)){
++                    playerList = ReversePlayerMap.get(points);
++                } else {
++                    playerList = new ArrayList<>();
++                }
++                playerList.add(playername);
++                ReversePlayerMap.put(points, playerList);
++            }
++        }
++        List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
++        sortedKeys.sort(Integer::compareTo);
++        return sortedKeys;
++    }
++    public static List<Integer> playernearretirement(HashMap<String, HashMap<String, int[]>> teamplayers){
++        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
++        for (String teamname : teamplayers.keySet()){
++            for (String playername : (teamplayers.get(teamname)).keySet()){
++                int[] statlist = (teamplayers.get(teamname)).get(playername);
++                int age = statlist[0];
++                ArrayList<String> playerList;
++                if (ReversePlayerMap.containsKey(age)){
++                    playerList = ReversePlayerMap.get(age);
++                } else {
++                    playerList = new ArrayList<>();
++                }
++                playerList.add(playername);
++                ReversePlayerMap.put(age, playerList);
++            }
++        }
++        List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
++        sortedKeys.sort(Integer::compareTo);
++        return sortedKeys;
++    }
++    public static List<Integer> mostscoringteams(HashMap<String, HashMap<String, int[]>> teamplayers){
++        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
++        for (String teamname : teamplayers.keySet()){
++            int points = 0;
++            for (String playername : (teamplayers.get(teamname)).keySet()){
++                int[] statlist = (teamplayers.get(teamname)).get(playername);
++                points += (2 * statlist[1]) + (3 * statlist[2]) + statlist[3];
++            }
++            ArrayList<String> teamList;
++            if (ReversePlayerMap.containsKey(points)){
++                teamList = ReversePlayerMap.get(points);
++            } else {
++                teamList = new ArrayList<>();
++            }
++            teamList.add(teamname);
++            ReversePlayerMap.put(points, teamList);
++        }
++        List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
++        sortedKeys.sort(Integer::compareTo);
++        return sortedKeys;
++    }
++    public static List<Double> winratio(HashMap<String, int[]> team){
++        HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
++        double ratio;
++        for (String teamnames : teams.keySet()) {
++            int[] teamstats = teams.get(teamnames);
++            int tie = teamstats[0];
++            int win = teamstats[1];
++            int loss = teamstats[2];
++            if ((tie + win + loss) != 0){
++                ratio = (double) win / (tie + win + loss);
++            }
++            else{
++                ratio = 0;
++            }
++            ArrayList<String> teamsList;
++            if (ReverseMap.containsKey(ratio)){
++                teamsList = ReverseMap.get(ratio);
++            } else {
++                teamsList = new ArrayList<>();
++            }
++            teamsList.add(teamnames);
++            ReverseMap.put(ratio, teamsList);
++        }
++        List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
++        sortedKeys.sort(Double::compareTo);
++        return sortedKeys;
+Index: CPSC233GroupProject.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<module type=\"JAVA_MODULE\" version=\"4\">\n  <component name=\"NewModuleRootManager\" inherit-compiler-output=\"true\">\n    <exclude-output />\n    <content url=\"file://$MODULE_DIR$\">\n      <sourceFolder url=\"file://$MODULE_DIR$/src\" isTestSource=\"false\" />\n    </content>\n    <orderEntry type=\"inheritedJdk\" />\n    <orderEntry type=\"sourceFolder\" forTests=\"false\" />\n  </component>\n</module>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/CPSC233GroupProject.iml b/CPSC233GroupProject.iml
+--- a/CPSC233GroupProject.iml	
++++ b/CPSC233GroupProject.iml	
+@@ -7,5 +7,21 @@
+     </content>
+     <orderEntry type="inheritedJdk" />
+     <orderEntry type="sourceFolder" forTests="false" />
++    <orderEntry type="module-library">
++      <library name="JUnit5.8.1">
++        <CLASSES>
++          <root url="jar://$MAVEN_REPOSITORY$/org/junit/jupiter/junit-jupiter/5.8.1/junit-jupiter-5.8.1.jar!/" />
++          <root url="jar://$MAVEN_REPOSITORY$/org/junit/jupiter/junit-jupiter-api/5.8.1/junit-jupiter-api-5.8.1.jar!/" />
++          <root url="jar://$MAVEN_REPOSITORY$/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar!/" />
++          <root url="jar://$MAVEN_REPOSITORY$/org/junit/platform/junit-platform-commons/1.8.1/junit-platform-commons-1.8.1.jar!/" />
++          <root url="jar://$MAVEN_REPOSITORY$/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar!/" />
++          <root url="jar://$MAVEN_REPOSITORY$/org/junit/jupiter/junit-jupiter-params/5.8.1/junit-jupiter-params-5.8.1.jar!/" />
++          <root url="jar://$MAVEN_REPOSITORY$/org/junit/jupiter/junit-jupiter-engine/5.8.1/junit-jupiter-engine-5.8.1.jar!/" />
++          <root url="jar://$MAVEN_REPOSITORY$/org/junit/platform/junit-platform-engine/1.8.1/junit-platform-engine-1.8.1.jar!/" />
++        </CLASSES>
++        <JAVADOC />
++        <SOURCES />
++      </library>
++    </orderEntry>
+   </component>
+ </module>
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"e51a4563-47b4-4566-8198-db8ce6719ce8\" name=\"Changes\" comment=\"Finished all three functions (with rehan)\">\n      <change beforePath=\"$PROJECT_DIR$/src/Menu.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/Menu.java\" afterDir=\"false\" />\n    </list>\n    <list id=\"64db79db-28a3-42c0-b272-17b983571207\" name=\"Changes by gurwinder\" comment=\"Changes by group members\" />\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"Class\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"PUSH_AUTO_UPDATE\" value=\"true\" />\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"GitLabMergeRequestFiltersHistory\">{\n  &quot;lastFilter&quot;: {\n    &quot;state&quot;: &quot;OPENED&quot;,\n    &quot;assignee&quot;: {\n      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,\n      &quot;username&quot;: &quot;henis.patel&quot;,\n      &quot;fullname&quot;: &quot;Henis Patel&quot;\n    }\n  }\n}</component>\n  <component name=\"GitLabMergeRequestsSettings\">{\n  &quot;selectedUrlAndAccountId&quot;: {\n    &quot;first&quot;: &quot;https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git&quot;,\n    &quot;second&quot;: &quot;b2b2636a-84b6-4486-9864-d81a5e7cb401&quot;\n  }\n}</component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 3\n}</component>\n  <component name=\"ProjectId\" id=\"2cbqETsJG6RREa51l5n3aXmA6W1\" />\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\">{\n  &quot;keyToString&quot;: {\n    &quot;Application.Main.executor&quot;: &quot;Run&quot;,\n    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\n    &quot;git-widget-placeholder&quot;: &quot;main&quot;,\n    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\n    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233GroupProject/src/Main.java&quot;,\n    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;\n  }\n}</component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"jdk-21.0.2-openjdk-21.0.2-4caba194b151-322ed176\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"e51a4563-47b4-4566-8198-db8ce6719ce8\" name=\"Changes\" comment=\"\" />\n      <created>1708390522310</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1708390522310</updated>\n      <workItem from=\"1708390523642\" duration=\"1008000\" />\n      <workItem from=\"1708539948087\" duration=\"498000\" />\n      <workItem from=\"1708540527059\" duration=\"21288000\" />\n      <workItem from=\"1708619727707\" duration=\"8995000\" />\n      <workItem from=\"1708662630061\" duration=\"2923000\" />\n      <workItem from=\"1708666810468\" duration=\"37000\" />\n      <workItem from=\"1708806025100\" duration=\"13001000\" />\n      <workItem from=\"1708926019638\" duration=\"4239000\" />\n      <workItem from=\"1708981221888\" duration=\"59000\" />\n      <workItem from=\"1709013616048\" duration=\"4000\" />\n      <workItem from=\"1709052392908\" duration=\"2359000\" />\n      <workItem from=\"1709067493988\" duration=\"1705000\" />\n      <workItem from=\"1709069284616\" duration=\"168000\" />\n      <workItem from=\"1709069457323\" duration=\"3201000\" />\n      <workItem from=\"1709072760762\" duration=\"5058000\" />\n      <workItem from=\"1709081168015\" duration=\"443000\" />\n      <workItem from=\"1709081617817\" duration=\"3156000\" />\n    </task>\n    <task id=\"LOCAL-00001\" summary=\"Initial commit\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708390553925</created>\n      <option name=\"number\" value=\"00001\" />\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708390553925</updated>\n    </task>\n    <task id=\"LOCAL-00002\" summary=\"created all the files\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708391478146</created>\n      <option name=\"number\" value=\"00002\" />\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708391478146</updated>\n    </task>\n    <task id=\"LOCAL-00003\" summary=\"started the menu option function\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708545213876</created>\n      <option name=\"number\" value=\"00003\" />\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708545213876</updated>\n    </task>\n    <task id=\"LOCAL-00004\" summary=\"Changes by group members\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708545233048</created>\n      <option name=\"number\" value=\"00004\" />\n      <option name=\"presentableId\" value=\"LOCAL-00004\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708545233048</updated>\n    </task>\n    <task id=\"LOCAL-00005\" summary=\"the menu function is operational now\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708578715415</created>\n      <option name=\"number\" value=\"00005\" />\n      <option name=\"presentableId\" value=\"LOCAL-00005\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708578715415</updated>\n    </task>\n    <task id=\"LOCAL-00006\" summary=\"added function in data file to store team data\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708581832906</created>\n      <option name=\"number\" value=\"00006\" />\n      <option name=\"presentableId\" value=\"LOCAL-00006\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708581832906</updated>\n    </task>\n    <task id=\"LOCAL-00007\" summary=\"Changes by group members\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708583851004</created>\n      <option name=\"number\" value=\"00007\" />\n      <option name=\"presentableId\" value=\"LOCAL-00007\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708583851004</updated>\n    </task>\n    <task id=\"LOCAL-00008\" summary=\"I can store the team now\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708583875282</created>\n      <option name=\"number\" value=\"00008\" />\n      <option name=\"presentableId\" value=\"LOCAL-00008\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708583875282</updated>\n    </task>\n    <task id=\"LOCAL-00009\" summary=\"I can check if team is already stored.\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708586478094</created>\n      <option name=\"number\" value=\"00009\" />\n      <option name=\"presentableId\" value=\"LOCAL-00009\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708586478094</updated>\n    </task>\n    <task id=\"LOCAL-00010\" summary=\"Made the pausing feature working properly\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708623874415</created>\n      <option name=\"number\" value=\"00010\" />\n      <option name=\"presentableId\" value=\"LOCAL-00010\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708623874415</updated>\n    </task>\n    <task id=\"LOCAL-00011\" summary=\"started on the add team player function\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708665182232</created>\n      <option name=\"number\" value=\"00011\" />\n      <option name=\"presentableId\" value=\"LOCAL-00011\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708665182232</updated>\n    </task>\n    <task id=\"LOCAL-00012\" summary=\"Cleaned up the add player mess\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708666829077</created>\n      <option name=\"number\" value=\"00012\" />\n      <option name=\"presentableId\" value=\"LOCAL-00012\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708666829077</updated>\n    </task>\n    <task id=\"LOCAL-00013\" summary=\"The view team list is working now\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708838024902</created>\n      <option name=\"number\" value=\"00013\" />\n      <option name=\"presentableId\" value=\"LOCAL-00013\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708838024902</updated>\n    </task>\n    <task id=\"LOCAL-00014\" summary=\"fixed the view player list\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708841621553</created>\n      <option name=\"number\" value=\"00014\" />\n      <option name=\"presentableId\" value=\"LOCAL-00014\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708841621553</updated>\n    </task>\n    <task id=\"LOCAL-00015\" summary=\"made teamplayers into one hashmaps\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1708930210102</created>\n      <option name=\"number\" value=\"00015\" />\n      <option name=\"presentableId\" value=\"LOCAL-00015\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1708930210102</updated>\n    </task>\n    <task id=\"LOCAL-00016\" summary=\"win/loss ratios done\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1709067838816</created>\n      <option name=\"number\" value=\"00016\" />\n      <option name=\"presentableId\" value=\"LOCAL-00016\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1709067838817</updated>\n    </task>\n    <task id=\"LOCAL-00017\" summary=\"Changed a few functions regarding questions\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1709071113830</created>\n      <option name=\"number\" value=\"00017\" />\n      <option name=\"presentableId\" value=\"LOCAL-00017\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1709071113830</updated>\n    </task>\n    <task id=\"LOCAL-00018\" summary=\"Fixed all broken functions\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1709074240927</created>\n      <option name=\"number\" value=\"00018\" />\n      <option name=\"presentableId\" value=\"LOCAL-00018\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1709074240927</updated>\n    </task>\n    <task id=\"LOCAL-00019\" summary=\"Finished menumostscoringplayers\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1709078375778</created>\n      <option name=\"number\" value=\"00019\" />\n      <option name=\"presentableId\" value=\"LOCAL-00019\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1709078375778</updated>\n    </task>\n    <task id=\"LOCAL-00020\" summary=\"Finished menumostscoringplayers\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1709082397533</created>\n      <option name=\"number\" value=\"00020\" />\n      <option name=\"presentableId\" value=\"LOCAL-00020\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1709082397534</updated>\n    </task>\n    <task id=\"LOCAL-00021\" summary=\"Finished all three functions (with rehan)\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1709082854715</created>\n      <option name=\"number\" value=\"00021\" />\n      <option name=\"presentableId\" value=\"LOCAL-00021\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1709082854715</updated>\n    </task>\n    <option name=\"localTasksCounter\" value=\"22\" />\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n  <component name=\"Vcs.Log.Tabs.Properties\">\n    <option name=\"TAB_STATES\">\n      <map>\n        <entry key=\"MAIN\">\n          <value>\n            <State />\n          </value>\n        </entry>\n      </map>\n    </option>\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <MESSAGE value=\"Initial commit\" />\n    <MESSAGE value=\"created all the files\" />\n    <MESSAGE value=\"started the menu option function\" />\n    <MESSAGE value=\"the menu function is operational now\" />\n    <MESSAGE value=\"added function in data file to store team data\" />\n    <MESSAGE value=\"Changes by group members\" />\n    <MESSAGE value=\"I can store the team now\" />\n    <MESSAGE value=\"I can check if team is already stored.\" />\n    <MESSAGE value=\"Made the pausing feature working properly\" />\n    <MESSAGE value=\"started on the add team player function\" />\n    <MESSAGE value=\"Cleaned up the add player mess\" />\n    <MESSAGE value=\"The view team list is working now\" />\n    <MESSAGE value=\"fixed the view player list\" />\n    <MESSAGE value=\"made teamplayers into one hashmaps\" />\n    <MESSAGE value=\"win/loss ratios done\" />\n    <MESSAGE value=\"Changed a few functions regarding questions\" />\n    <MESSAGE value=\"Fixed all broken functions\" />\n    <MESSAGE value=\"Finished menumostscoringplayers\" />\n    <MESSAGE value=\"Finished all three functions (with rehan)\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"Finished all three functions (with rehan)\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	
++++ b/.idea/workspace.xml	
+@@ -5,6 +5,11 @@
+   </component>
+   <component name="ChangeListManager">
+     <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="Finished all three functions (with rehan)">
++      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24,_11_14_p_m__[Changes]1/shelved.patch" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-02-24__11_14_p_m___Changes_1.xml" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/CPSC233GroupProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/CPSC233GroupProject.iml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+     </list>
+     <list id="64db79db-28a3-42c0-b272-17b983571207" name="Changes by gurwinder" comment="Changes by group members" />
+@@ -52,6 +57,10 @@
+   <component name="PropertiesComponent">{
+   &quot;keyToString&quot;: {
+     &quot;Application.Main.executor&quot;: &quot;Run&quot;,
++    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
++    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
++    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
++    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+@@ -97,6 +106,11 @@
+       <workItem from="1709072760762" duration="5058000" />
+       <workItem from="1709081168015" duration="443000" />
+       <workItem from="1709081617817" duration="3156000" />
++      <workItem from="1709089357088" duration="932000" />
++      <workItem from="1709161228225" duration="522000" />
++      <workItem from="1709165699700" duration="2989000" />
++      <workItem from="1710117649825" duration="452000" />
++      <workItem from="1710912414674" duration="151000" />
+     </task>
+     <task id="LOCAL-00001" summary="Initial commit">
+       <option name="closed" value="true" />
+@@ -266,7 +280,15 @@
+       <option name="project" value="LOCAL" />
+       <updated>1709082854715</updated>
+     </task>
+-    <option name="localTasksCounter" value="22" />
++    <task id="LOCAL-00022" summary="Finished all three functions (with rehan)">
++      <option name="closed" value="true" />
++      <created>1709089360802</created>
++      <option name="number" value="00022" />
++      <option name="presentableId" value="LOCAL-00022" />
++      <option name="project" value="LOCAL" />
++      <updated>1709089360802</updated>
++    </task>
++    <option name="localTasksCounter" value="23" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">

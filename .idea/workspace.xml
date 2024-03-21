@@ -4,13 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="more comments + tests with jashan">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
-    </list>
-    <list id="88080727-260c-4ec9-a2ff-48597dfe2278" name="Changes by gurwinder" comment="">
-      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
-    </list>
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="more comments + tests with jashan" />
+    <list id="88080727-260c-4ec9-a2ff-48597dfe2278" name="Changes by gurwinder" comment="" />
     <list id="6ff0af3c-e2dc-477f-99f8-e5a5bebb5c41" name="Changes by henis" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,7 +24,6 @@
   <component name="Git.Settings">
     <option name="PUSH_AUTO_UPDATE" value="true" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
   <component name="GitLabMergeRequestFiltersHistory">{
   &quot;lastFilter&quot;: {
@@ -58,55 +52,55 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Downloaded.Files.Path.Enabled": "false",
-    "JUnit.DataTest.MostsScoringPlayer.executor": "Run",
-    "JUnit.DataTest.MostsScoringPlayer2.executor": "Run",
-    "JUnit.DataTest.MostsScoringTeams.executor": "Run",
-    "JUnit.DataTest.MostsScoringTeams2.executor": "Run",
-    "JUnit.DataTest.PlayeraAgeCategoryTest1.executor": "Run",
-    "JUnit.DataTest.PlayeraAgeCategoryTest2.executor": "Run",
-    "JUnit.DataTest.PlayeraAgeCategoryTest3.executor": "Run",
-    "JUnit.DataTest.WinPercentTest1.executor": "Run",
-    "JUnit.DataTest.WinRatioTest1.executor": "Run",
-    "JUnit.DataTest.executor": "Run",
-    "JUnit.DataTest.reset.executor": "Run",
-    "JUnit.DataTest.store2teamdata.executor": "Run",
-    "JUnit.DataTest.storeplayerinteam.executor": "Run",
-    "JUnit.dataTest.DoesPlayerExist.executor": "Run",
-    "JUnit.dataTest.RemoveNonExistentPlayerFromTeam1.executor": "Run",
-    "JUnit.dataTest.RemovePlayerFromTeam1.executor": "Run",
-    "JUnit.dataTest.Removeplayer2.executor": "Run",
-    "JUnit.dataTest.StoreAlreadyExistingPlayerInTeam1.executor": "Run",
-    "JUnit.dataTest.StoreNewPlayerInTeam1.executor": "Run",
-    "JUnit.dataTest.executor": "Run",
-    "JUnit.dataTest.storeplayerinteam.executor": "Run",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "create.test.in.the.same.root": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233GroupProject/src/Main.java",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.gitlab.GitLabSettingsConfigurable",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;JUnit.DataTest.MostsScoringPlayer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.MostsScoringPlayer2.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.MostsScoringTeams.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.MostsScoringTeams2.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.PlayeraAgeCategoryTest1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.PlayeraAgeCategoryTest2.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.PlayeraAgeCategoryTest3.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.WinPercentTest1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.WinRatioTest1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.reset.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.store2teamdata.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DataTest.storeplayerinteam.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.DoesPlayerExist.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.RemoveNonExistentPlayerFromTeam1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.RemovePlayerFromTeam1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.Removeplayer2.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.StoreAlreadyExistingPlayerInTeam1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.StoreNewPlayerInTeam1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dataTest.storeplayerinteam.executor&quot;: &quot;Run&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;create.test.in.the.same.root&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233GroupProject/src/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.gitlab.GitLabSettingsConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
