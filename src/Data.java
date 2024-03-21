@@ -98,7 +98,7 @@ public class Data {
         for(String name: teams.keySet()) {
             Team team = teams.get(name);
             ArrayList<Object> values = new ArrayList<>();
-            values.add(team.getTeamName());
+            values.add(team.getName());
             values.add((team.getTeamTies()));
             values.add(team.getTeamWins());
             values.add(team.getTeamLosses());
@@ -116,7 +116,7 @@ public class Data {
                 Player player = playerlist.get(playername);
                 ArrayList<Object> listitem = new ArrayList<>();
                 listitem.add(player.getPlayerTeamName());
-                listitem.add(player.getPlayerName());
+                listitem.add(player.getName());
                 listitem.add(player.getPlayerAge());
                 listitem.add(player.getPlayerTwoPointers());
                 listitem.add(player.getPlayerThreePointers());
@@ -129,39 +129,25 @@ public class Data {
     }
 
 
-    public  ArrayList<ArrayList<Object>> getwinpercentlist(){
-        HashMap<Double, ArrayList<String>> ReverseMap = new HashMap<>();
-        for (Team team : teams.values() ) {
-            double winpercentage = team.calculateWinPercentage();
-            ArrayList<String> teamsList;
-            if (ReverseMap.containsKey(winpercentage)){
-                teamsList = ReverseMap.get(winpercentage);
-            } else {
-                teamsList = new ArrayList<>();
-            }
-            teamsList.add(team.getTeamName());
-            ReverseMap.put(winpercentage, teamsList);
-        }
-
-        List<Double> sortedKeys = new ArrayList<>(ReverseMap.keySet());
-        sortedKeys.sort(Double::compareTo);
+    public ArrayList<ArrayList<Object>> getwinpercentlist() {
+        List<Team> sortedTeams = new ArrayList<>(teams.values());
+        sortedTeams.sort(Team::compareTo);
 
         ArrayList<ArrayList<Object>> winpercentlist = new ArrayList<>();
-        for (int rank = (sortedKeys.size()); rank > 0; rank--){
-            Double doublenum = sortedKeys.get(rank - 1);
-            for (String teamname : ReverseMap.get(doublenum)){
-                Team team = teams.get(teamname);
-                int totalgames = team.getTeamTies() + team.getTeamWins() + team.getTeamLosses();
+        int rank = 1;
+        for (int i = sortedTeams.size() - 1; i >= 0; i--) {
+            Team team = sortedTeams.get(i);
+            double winPercentage = team.calculateWinPercentage();
+            int totalGames = team.getTeamTies() + team.getTeamWins() + team.getTeamLosses();
 
-                ArrayList<Object> listitem = new ArrayList<>();
-                listitem.add((sortedKeys.size()+1 - rank));
-                listitem.add(team);
-                listitem.add(team.getTeamWins());
-                listitem.add(totalgames);
-                listitem.add(doublenum);
+            ArrayList<Object> listitem = new ArrayList<>();
+            listitem.add(rank++);
+            listitem.add(team.getName());
+            listitem.add(team.getTeamWins());
+            listitem.add(totalGames);
+            listitem.add(winPercentage);
 
-                winpercentlist.add(listitem);
-            }
+            winpercentlist.add(listitem);
         }
         return winpercentlist;
     }
@@ -178,7 +164,7 @@ public class Data {
             } else {
                 teamList = new ArrayList<>();
             }
-            teamList.add(team.getTeamName());
+            teamList.add(team.getName());
             ReversePlayerMap.put(points, teamList);
         }
 
@@ -215,7 +201,7 @@ public class Data {
                 } else {
                     playerList = new ArrayList<>();
                 }
-                playerList.add(player.getPlayerName());
+                playerList.add(player.getName());
                 ReversePlayerMap.put(points, playerList);
             }
         }
@@ -267,7 +253,7 @@ public class Data {
             for (Player player : players) {
                 ArrayList<Object> listitem = new ArrayList<>();
                 listitem.add(rank++);
-                listitem.add(player.getPlayerName());
+                listitem.add(player.getName());
                 listitem.add(player.getPlayerAge());
                 playeragecategorylist.add(listitem);
             }

@@ -15,13 +15,13 @@ public class Filesaver{
         try(FileWriter fw = new FileWriter(file)){
             fw.write("Teams\n");
             for(Team team : data.getallteams().values()) {
-                fw.write(String.format("%s,%s,%s,%s%n", team.getTeamName(),team.getTeamTies(),team.getTeamWins(),team.getTeamLosses()));
+                fw.write(String.format("%s,%s,%s,%s%n", team.getName(),team.getTeamTies(),team.getTeamWins(),team.getTeamLosses()));
             }
             fw.flush();
             fw.write("Players\n");
             for (HashMap<String, Player> playerMap : data.getteamplayers().values()){
                 for (Player player : playerMap.values()) {
-                    fw.write(String.format("%s,%s,%s,%s,%s,%s%n", player.getPlayerTeamName(), player.getPlayerName(), player.getPlayerAge(),player.getPlayerTwoPointers(),player.getPlayerThreePointers(),player.getPlayerFreeThrows()));
+                    fw.write(String.format("%s,%s,%s,%s,%s,%s%n", player.getPlayerTeamName(), player.getName(), player.getPlayerAge(),player.getPlayerTwoPointers(),player.getPlayerThreePointers(),player.getPlayerFreeThrows()));
                 }
             }
             fw.flush();

@@ -5,9 +5,8 @@
  * Tutorial: 04
  */
 
-public class Player implements Comparable<Player>{
+public class Player extends Basketball{
 
-    protected final String player_name;
     protected final String team_name;
     protected final int player_age;
     protected final int player_2_pointers;
@@ -15,7 +14,7 @@ public class Player implements Comparable<Player>{
     protected final int player_free_throws;
 
     public Player(String team_name, String player_name, int player_age, int player_two_pointers, int player_three_pointers, int player_free_throws) {
-        this.player_name = player_name;
+        super(player_name);
         this.team_name = team_name;
         this.player_age = player_age;
         this.player_2_pointers = player_two_pointers;
@@ -23,9 +22,7 @@ public class Player implements Comparable<Player>{
         this.player_free_throws = player_free_throws;
 
     }
-    public String getPlayerName(){
-        return player_name;
-    }
+
     public String getPlayerTeamName(){
         return team_name;
     }
@@ -47,13 +44,13 @@ public class Player implements Comparable<Player>{
     }
 
     @Override
-    public int compareTo(Player otherPlayer) {
+    public int getComparableValue() {
         // Compare players based on their age
-        return Integer.compare(otherPlayer.player_age, this.player_age);
+        return player_age;
     }
     @Override
     public String toString() {
-        return player_name;
+        return name;
     }
 
 }

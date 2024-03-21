@@ -6,22 +6,18 @@ import java.util.ArrayList;
  * Tutorial: 04
  */
 
-public class Team {
-    protected String team_name;
+public class Team extends Basketball{
     protected int team_ties;
     protected int team_wins;
     protected int team_losses;
     protected final ArrayList<Player> playerlist;
 
     public Team(String team_name, int team_ties, int team_wins, int team_losses) {
-        this.team_name = team_name;
+        super(team_name);
         this.team_ties = team_ties;
         this.team_wins = team_wins;
         this.team_losses = team_losses;
         this.playerlist = new ArrayList<>();
-    }
-    public String getTeamName() {
-        return team_name;
     }
     public int getTeamTies() {
         return team_ties;
@@ -54,7 +50,12 @@ public class Team {
     }
 
     @Override
+    public int getComparableValue() {
+        // Compare teams based on their win percentage
+        return (int) (calculateWinPercentage() * 100);
+    }
+    @Override
     public String toString() {
-        return team_name;
+        return name;
     }
 }
