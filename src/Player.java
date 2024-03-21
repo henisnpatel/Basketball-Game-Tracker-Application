@@ -5,15 +5,19 @@
  * Tutorial: 04
  */
 
+
+/**
+ * player class that extends the parent basketball class
+ */
 public class Player extends Basketball{
 
-    protected final String team_name;
+    protected final String team_name;//instance fields
     protected final int player_age;
     protected final int player_2_pointers;
     protected final int player_3_pointers;
     protected final int player_free_throws;
 
-    public Player(String team_name, String player_name, int player_age, int player_two_pointers, int player_three_pointers, int player_free_throws) {
+    public Player(String team_name, String player_name, int player_age, int player_two_pointers, int player_three_pointers, int player_free_throws) {//constructor
         super(player_name);
         this.team_name = team_name;
         this.player_age = player_age;
@@ -23,7 +27,7 @@ public class Player extends Basketball{
 
     }
 
-    public String getPlayerTeamName(){
+    public String getPlayerTeamName(){//getters
         return team_name;
     }
     public int getPlayerAge(){
@@ -39,7 +43,7 @@ public class Player extends Basketball{
         return player_free_throws;
     }
 
-    public int calculatePlayerPoints() {
+    public int calculatePlayerPoints() {//methods
         return (2 * player_2_pointers) + (3 * player_3_pointers) + player_free_throws;
     }
 
@@ -49,7 +53,7 @@ public class Player extends Basketball{
         return player_age;
     }
     @Override
-    public String toString() {
+    public String toString() {//override the tostring
         return name;
     }
 

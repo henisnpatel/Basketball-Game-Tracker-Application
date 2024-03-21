@@ -6,7 +6,7 @@ public abstract class Basketball implements Comparable<Basketball> {
 
     public Basketball(String name) {
         this.name = name;
-    }
+    }//super constructor
 
     public String getName() {
         return name;

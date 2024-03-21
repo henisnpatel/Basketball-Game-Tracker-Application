@@ -1,5 +1,8 @@
 import java.util.Comparator;
 
+/**
+ * using the team comparator
+ */
 public class TeampointsComparator implements Comparator<Integer> {
 
     @Override

@@ -127,6 +127,13 @@ class DataTest {
     }
 
     @org.junit.jupiter.api.Test
+    void DoesTeamNameExistTest6() {
+        assertFalse(data.DoesTeamNameExist(teamname2));
+        data.storeteamdata(teamname2, teamties1, teamwins1, teamlosses1);
+        assertTrue(data.DoesTeamNameExist(teamname2));
+    }
+
+    @org.junit.jupiter.api.Test
     void DoesTeamNameExistTest3() {
         data.storeteamdata(teamname1, teamties1, teamwins1, teamlosses1);
         data.storeteamdata(teamname2, teamties2, teamwins2, teamlosses2);
@@ -349,6 +356,31 @@ class DataTest {
         assertEquals(expected_ans, actual_ans);
     }
 
+    @org.junit.jupiter.api.Test
+    void MostsScoringTeamsTest4() {
+        assertEquals(0, data.teamplayers.size());
+        data.storeteamdata("The Suns",1,1,1);
+        data.storeteamdata(teamname1,2,2,2);
+        data.storeteamdata("JetBrains",3,3,3);
+        boolean success = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 3, 4);//17
+        assertTrue(success);
+        boolean success2 = data.storeplayerinteam("The Suns", "Rehan", 21, 4, 3, 5);//22
+        assertTrue(success2);
+        boolean success3 = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);//45
+        assertTrue(success3);
+        boolean success4 = data.storeplayerinteam(teamname1, player2_name, player2_age, player2_2pointers, player2_3pointers, player2_freethrows);//46
+        assertTrue(success4);
+        boolean success5 = data.storeplayerinteam("The Suns", "Ajminder", 25, 2, 3, 4);
+        assertFalse(success5);
+        ArrayList<ArrayList<Object>> actual_ans = data.gethighestscoringteam();
+        ArrayList<ArrayList<Object>> expected_ans = new ArrayList<>(Arrays.asList(
+                new ArrayList<>(Arrays.asList(1, teamname1, 91)),
+                new ArrayList<>(Arrays.asList(2, "The Suns", 39)),
+                new ArrayList<>(Arrays.asList(3, "JetBrains", 0))
+        ));
+        assertEquals(expected_ans, actual_ans);
+    }
+
 
     @org.junit.jupiter.api.Test
     void PlayeraAgeCategoryTest1() {
@@ -423,6 +455,24 @@ class DataTest {
 
     @org.junit.jupiter.api.Test
     void WinPercentTest1() {
+        assertEquals(0,data.teams.size());
+        data.storeteamdata(teamname1,teamties1,teamwins1,teamlosses1);
+        assertEquals(1,data.teams.size());
+        data.storeteamdata("Angels", 7, 7, 2);
+        assertEquals(2,data.teams.size());
+        data.storeteamdata("JetBrains", 3,7,3);
+        assertEquals(3,data.teams.size());
+        ArrayList<ArrayList<Object>> actual_ans = data.getwinpercentlist();
+        ArrayList<ArrayList<Object>> expected_ans = new ArrayList<>(Arrays.asList(
+                new ArrayList<>(Arrays.asList(1, "JetBrains", 7, 13, 0.5384615384615384)),
+                new ArrayList<>(Arrays.asList(2, "Angels", 7, 16, 0.4375)),
+                new ArrayList<>(Arrays.asList(3, teamname1, teamwins1, 9, 0.3333333333333333))
+        ));
+        assertEquals(expected_ans, actual_ans);
+    }
+
+    @org.junit.jupiter.api.Test
+    void WinPercentTest4() {
         assertEquals(0,data.teams.size());
         data.storeteamdata(teamname1,teamties1,teamwins1,teamlosses1);
         assertEquals(1,data.teams.size());
