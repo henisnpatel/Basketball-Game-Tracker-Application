@@ -164,6 +164,7 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void StoreAlreadyExistingPlayerInTeam1() {
         assertEquals(0, data.teamplayers.size());
+        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
         assertEquals(1, data.teamplayers.size());
         assertEquals(1, data.teamplayers.get(teamname1).size());
@@ -177,6 +178,7 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void RemovePlayerFromTeam1() {
         assertEquals(0, data.teamplayers.size());
+        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
         assertEquals(1, data.teamplayers.size());
         assertEquals(1, data.teamplayers.get(teamname1).size());
@@ -190,6 +192,7 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void RemoveNonExistentPlayerFromTeam1() {
         assertEquals(0, data.teamplayers.size());
+        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
         assertEquals(1, data.teamplayers.size());
         assertEquals(1, data.teamplayers.get(teamname1).size());
@@ -203,6 +206,7 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void Removeplayer2() {
         assertEquals(0, data.teamplayers.size());
+        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
         assertEquals(1, data.teamplayers.size());
         assertEquals(1, data.teamplayers.get(teamname1).size());
@@ -223,6 +227,7 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void DoesPlayerExist() {
         assertEquals(0, data.teamplayers.size());
+        data.storeteamdata(teamname1, teamties1,teamwins1,teamlosses1);
         boolean success = data.storeplayerinteam(teamname1, player1_name, player1_age, player1_2pointers, player1_3pointers, player1_freethrow);
         assertEquals(1, data.teamplayers.size());
         boolean success2 = data.DoesPlayerExist(player1_name);
