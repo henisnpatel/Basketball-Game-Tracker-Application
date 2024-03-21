@@ -1,4 +1,6 @@
-
+/**
+ * Parent class of the team and player classes
+ */
 public abstract class Basketball implements Comparable<Basketball> {
     protected String name;
 

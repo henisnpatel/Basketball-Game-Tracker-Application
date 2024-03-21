@@ -4,13 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="commenting and testing">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="minor updates">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Basketball.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Basketball.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Fileloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Fileloader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Filesaver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Filesaver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
     </list>
-    <list id="88080727-260c-4ec9-a2ff-48597dfe2278" name="Changes by gurwinder" comment="" />
-    <list id="6ff0af3c-e2dc-477f-99f8-e5a5bebb5c41" name="Changes by henis" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -28,6 +30,10 @@
   <component name="Git.Settings">
     <option name="PUSH_AUTO_UPDATE" value="true" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="GitLabDefaultAccount">
+    <option name="defaultAccountId" value="498d1e1b-b70c-4b0e-a33a-662bf02a088b" />
   </component>
   <component name="GitLabMergeRequestFiltersHistory">{
   &quot;lastFilter&quot;: {
@@ -39,12 +45,12 @@
     }
   }
 }</component>
-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "first": "https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git",
-    "second": "b2b2636a-84b6-4486-9864-d81a5e7cb401"
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git&quot;,
+    &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -60,15 +66,6 @@
   &quot;keyToString&quot;: {
     &quot;Application.Main.executor&quot;: &quot;Run&quot;,
     &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;JUnit.DataTest.MostsScoringPlayer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.MostsScoringPlayer2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.MostsScoringTeams.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.MostsScoringTeams2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.PlayeraAgeCategoryTest1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.PlayeraAgeCategoryTest2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.PlayeraAgeCategoryTest3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.WinPercentTest1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.WinRatioTest1.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.DataTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.DataTest.reset.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.DataTest.store2teamdata.executor&quot;: &quot;Run&quot;,
@@ -122,7 +119,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="CPSC233GroupProject" />
@@ -131,51 +128,51 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.PlayeraAgeCategoryTest1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.reset" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="PlayeraAgeCategoryTest1" />
+      <option name="METHOD_NAME" value="reset" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.PlayeraAgeCategoryTest2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="DataTest.storeplayerinteam" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
       <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="PlayeraAgeCategoryTest2" />
+      <option name="METHOD_NAME" value="storeplayerinteam" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.PlayeraAgeCategoryTest3" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="dataTest.DoesPlayerExist" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="PlayeraAgeCategoryTest3" />
+      <option name="MAIN_CLASS_NAME" value="dataTest" />
+      <option name="METHOD_NAME" value="DoesPlayerExist" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.WinPercentTest1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="dataTest.RemoveNonExistentPlayerFromTeam1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="WinPercentTest1" />
+      <option name="MAIN_CLASS_NAME" value="dataTest" />
+      <option name="METHOD_NAME" value="RemoveNonExistentPlayerFromTeam1" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataTest.WinRatioTest1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="dataTest.Removeplayer2" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="CPSC233GroupProject" />
       <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="DataTest" />
-      <option name="METHOD_NAME" value="WinRatioTest1" />
+      <option name="MAIN_CLASS_NAME" value="dataTest" />
+      <option name="METHOD_NAME" value="Removeplayer2" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -183,26 +180,26 @@
     </configuration>
     <list>
       <item itemvalue="Application.Main" />
-      <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
-      <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
-      <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
-      <item itemvalue="JUnit.DataTest.WinPercentTest1" />
-      <item itemvalue="JUnit.DataTest.WinRatioTest1" />
+      <item itemvalue="JUnit.DataTest.storeplayerinteam" />
+      <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
+      <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
+      <item itemvalue="JUnit.dataTest.Removeplayer2" />
+      <item itemvalue="JUnit.DataTest.reset" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.DataTest.WinPercentTest1" />
-        <item itemvalue="JUnit.DataTest.WinRatioTest1" />
-        <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest3" />
-        <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest2" />
-        <item itemvalue="JUnit.DataTest.PlayeraAgeCategoryTest1" />
+        <item itemvalue="JUnit.DataTest.storeplayerinteam" />
+        <item itemvalue="JUnit.DataTest.reset" />
+        <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
+        <item itemvalue="JUnit.dataTest.Removeplayer2" />
+        <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-322ed176" />
+        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
       </set>
     </attachedChunks>
   </component>
@@ -247,8 +244,17 @@
       <workItem from="1710910534739" duration="50000" />
       <workItem from="1710910696754" duration="2470000" />
       <workItem from="1710954131225" duration="10338000" />
-      <workItem from="1710974605820" duration="18393000" />
-      <workItem from="1711007166035" duration="750000" />
+      <workItem from="1710974605820" duration="19612000" />
+      <workItem from="1711010966279" duration="170000" />
+      <workItem from="1711033003217" duration="801000" />
+    </task>
+    <task id="LOCAL-00001" summary="Initial commit">
+      <option name="closed" value="true" />
+      <created>1708390553925</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1708390553925</updated>
     </task>
     <task id="LOCAL-00002" summary="created all the files">
       <option name="closed" value="true" />
@@ -618,31 +624,15 @@
       <option name="project" value="LOCAL" />
       <updated>1710999701302</updated>
     </task>
-    <task id="LOCAL-00048" summary="made more tests + fixed some functions + made some comments with, with jashan and henis">
+    <task id="LOCAL-00048" summary="minor updates">
       <option name="closed" value="true" />
-      <created>1711005623477</created>
+      <created>1711000550031</created>
       <option name="number" value="00048" />
       <option name="presentableId" value="LOCAL-00048" />
       <option name="project" value="LOCAL" />
-      <updated>1711005623477</updated>
+      <updated>1711000550031</updated>
     </task>
-    <task id="LOCAL-00049" summary="more comments + tests with jashan">
-      <option name="closed" value="true" />
-      <created>1711006139376</created>
-      <option name="number" value="00049" />
-      <option name="presentableId" value="LOCAL-00049" />
-      <option name="project" value="LOCAL" />
-      <updated>1711006139376</updated>
-    </task>
-    <task id="LOCAL-00050" summary="commenting and testing">
-      <option name="closed" value="true" />
-      <created>1711007435916</created>
-      <option name="number" value="00050" />
-      <option name="presentableId" value="LOCAL-00050" />
-      <option name="project" value="LOCAL" />
-      <updated>1711007435917</updated>
-    </task>
-    <option name="localTasksCounter" value="51" />
+    <option name="localTasksCounter" value="49" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -660,6 +650,9 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <MESSAGE value="Made the view playerlist function working" />
+    <MESSAGE value="added testing class" />
+    <MESSAGE value="Updated test file" />
     <MESSAGE value="added comments with group" />
     <MESSAGE value="added functions to the data class with group" />
     <MESSAGE value="updated functions and testing" />
@@ -672,7 +665,6 @@
     <MESSAGE value="changed using object oriented principles" />
     <MESSAGE value="made the object files" />
     <MESSAGE value="working on changing the test" />
-    <MESSAGE value="minor updates" />
     <MESSAGE value="removed all packages due to configuration issues" />
     <MESSAGE value="everything is working as supposed now left to handle errors" />
     <MESSAGE value="saving to file" />
@@ -682,9 +674,7 @@
     <MESSAGE value="added inheritance in the project" />
     <MESSAGE value="fixed the space crashing error" />
     <MESSAGE value="did everything" />
-    <MESSAGE value="made more tests + fixed some functions + made some comments with, with jashan and henis" />
-    <MESSAGE value="more comments + tests with jashan" />
-    <MESSAGE value="commenting and testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="commenting and testing" />
+    <MESSAGE value="minor updates" />
+    <option name="LAST_COMMIT_MESSAGE" value="minor updates" />
   </component>
 </project>

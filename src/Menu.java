@@ -193,6 +193,9 @@ public class Menu {
         do {// collects data from the user about the team like the name, ties, wins, and losses
             System.out.println("What is the name of the team:");
             teamname = scanner.nextLine().trim();
+            while(teamname.isEmpty()){
+                teamname = scanner.nextLine().trim();
+            }
             System.out.println("How games has this team tied:");
             teamties = scanner.nextInt();
             scanner.nextLine();
@@ -224,10 +227,16 @@ public class Menu {
         int playerage;
         System.out.println("What is the name of the team with the player you want to add:");
         teamname = scanner.nextLine().trim();//stores the chosen team from the user
+        while(teamname.isEmpty()){
+            teamname = scanner.nextLine().trim();
+        }
         if (data.DoesTeamNameExist(teamname)) {//checks if the team name exists before adding a player to that team
             do {// collects data from the user about the player like the name, age, points, freethrows and ball possession
                 System.out.println("Full name of the player:");
                 playername = scanner.nextLine().trim();
+                while(playername.isEmpty()){
+                    playername = scanner.nextLine().trim();
+                }
                 System.out.println("What is the age of the player:");
                 playerage = scanner.nextInt();
                 scanner.nextLine();
@@ -260,10 +269,16 @@ public class Menu {
         boolean success;//used to check if the player was removed successfully
         System.out.println("What team would you like the player to be removed from:");
         teamname = scanner.nextLine();//stores the chosen team from the team for the player to be removed
+        while(teamname.isEmpty()){
+            teamname = scanner.nextLine().trim();
+        }
         if (data.DoesTeamNameExist(teamname)) {//checks if the team name exists before removing a player to that team
             if (data.teamplayers.get(teamname) != null) {//checks if there are no players in the team
                 System.out.println("What player would you like to remove");
                 playername = scanner.nextLine();//stores the player name to be removed
+                while(playername.isEmpty()){
+                    playername = scanner.nextLine().trim();
+                }
                 success = data.removeplayer(teamname, playername);//stores the outcome of whether player was removed or not
                 if (success) {//states that player was removed
                     System.out.println("Player has been removed successfully\n");
@@ -302,6 +317,9 @@ public class Menu {
         String teamname;
         System.out.println("Which team's roster would you like to see");
         teamname = scanner.nextLine();//stores the team name from the user to be used to get the team players
+        while(teamname.isEmpty()){
+            teamname = scanner.nextLine().trim();
+        }
         if (data.DoesTeamNameExist(teamname)) {//checks if the team exists or not in the system
             if (data.teamplayers.get(teamname) != null) {//if the team has players then only the code will run
                 System.out.printf("\nHere is the list of the players in the team: %s\n", teamname);
