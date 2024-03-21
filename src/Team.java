@@ -11,7 +11,7 @@ public class Team {
     protected int team_ties;
     protected int team_wins;
     protected int team_losses;
-    private final ArrayList<Player> playerlist;
+    protected final ArrayList<Player> playerlist;
 
     public Team(String team_name, int team_ties, int team_wins, int team_losses) {
         this.team_name = team_name;
@@ -49,4 +49,8 @@ public class Team {
         return totalPoints;
     }
 
+    @Override
+    public String toString() {
+        return team_name;
+    }
 }

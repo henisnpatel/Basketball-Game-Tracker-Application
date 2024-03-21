@@ -18,7 +18,7 @@ public class Filesaver{
             fw.write("Players\n");
             for (HashMap<String, Player> playerMap : data.getteamplayers().values()){
                 for (Player player : playerMap.values()) {
-                    fw.write(String.format("%s,%s,%s,%s,%s,%s%n", player.getPlayerName(),player.getPlayerTeamName(),player.getPlayerAge(),player.getPlayerTwoPointers(),player.getPlayerThreePointers(),player.getPlayerFreeThrows()));
+                    fw.write(String.format("%s,%s,%s,%s,%s,%s%n", player.getPlayerTeamName(), player.getPlayerName(), player.getPlayerAge(),player.getPlayerTwoPointers(),player.getPlayerThreePointers(),player.getPlayerFreeThrows()));
                 }
             }
             fw.flush();

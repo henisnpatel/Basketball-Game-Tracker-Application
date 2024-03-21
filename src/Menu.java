@@ -11,8 +11,8 @@ import java.util.ArrayList;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
-    private static final String PLAYER_FORMAT = "%-14s\t%-10s\t%-3s\t%-6s\t%-9s\t%-10s";
-    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT, "Playername","Team", "Age", "Points", "3Pointers", "Freethrows");
+    private static final String PLAYER_FORMAT = "%-10s\t%-14s\t%-3s\t%-6s\t%-9s\t%-10s";
+    private static final String PLAYER_HEADER = String.format(PLAYER_FORMAT,"Team", "Playername", "Age", "Points", "3Pointers", "Freethrows");
     private static String PLAYER_SEP = "";
     static {
         for (int i = 0; i<PLAYER_HEADER.length(); i++){
@@ -161,6 +161,7 @@ public class Menu {
         if(data == null){
             System.err.printf("Failed to load data from file %s%n", filename);
         }else{
+            System.out.printf("Loaded data from file %s%n", filename);
             Menu.data = data;
         }
     }

@@ -32,12 +32,13 @@ public class Fileloader {
                 if (parts.length != 4){
                     System.err.println("Teams entry was not the right length!");
                     return null;
+                } else {
+                    String teamname = parts[0];
+                    int teamties = Integer.parseInt(parts[1]);
+                    int teamwins = Integer.parseInt(parts[2]);
+                    int teamlosses = Integer.parseInt(parts[3]);
+                    data.storeteamdata(teamname, teamties, teamwins, teamlosses);
                 }
-                String teamname = parts[0];
-                int teamties = Integer.parseInt(parts[1]);
-                int teamwins = Integer.parseInt(parts[2]);
-                int teamlosses = Integer.parseInt(parts[3]);
-                data.storeteamdata(teamname, teamties, teamwins, teamlosses);
             }
             if(!found_players){
                 System.err.println("Could not find Players header!");
@@ -47,13 +48,13 @@ public class Fileloader {
                 line = sc.nextLine();
                 String[] parts = line.split(",");
                 if (parts.length == 6) {
-                    String playername = parts[0];
-                    String teamname = parts[1];
+                    String teamname = parts[0];
+                    String playername = parts[1];
                     int age = Integer.parseInt(parts[2]);
                     int two_pointers = Integer.parseInt(parts[3]);
                     int three_pointers = Integer.parseInt(parts[4]);
                     int freethrows = Integer.parseInt(parts[5]);
-                    data.storeplayerinteam(playername, teamname, age, two_pointers, three_pointers, freethrows);
+                    data.storeplayerinteam(teamname, playername, age, two_pointers, three_pointers, freethrows);
                 }else {
                     System.err.println("Players entry was not the right length!");
                     return null;

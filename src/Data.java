@@ -15,8 +15,8 @@ public class Data {
         teams.clear();
     }
 
-    public final HashMap<String, HashMap<String, Player>> teamplayers ;
-    public final HashMap<String, Team> teams ;
+    public final HashMap<String, HashMap<String, Player>> teamplayers;
+    public final HashMap<String, Team> teams;
 
     public Data(){
         teamplayers = new HashMap<>();
@@ -40,11 +40,11 @@ public class Data {
         return totalplayers;
     }
 
-    public  boolean isteamsempty() {
+    public boolean isteamsempty() {
         return teams.isEmpty();
     }
 
-    public  boolean storeteamdata(String teamname, int teamties, int teamwins, int teamlosses) {
+    public boolean storeteamdata(String teamname, int teamties, int teamwins, int teamlosses) {
         if (!DoesTeamNameExist(teamname)) {
             Team team = new Team(teamname, teamties, teamwins, teamlosses);
             teams.put(teamname, team);
@@ -61,11 +61,12 @@ public class Data {
         HashMap<String, Player> players = teamplayers.get(teamname);
         if (players == null) {
             players = new HashMap<>();
+            teamplayers.put(teamname,players);
         }
         if (DoesPlayerExist(playername)) {
             return false;
         } else {
-            Player player = new Player(playername, teamname, playerage, player2pointers, player3pointers, playerfreethrows);
+            Player player = new Player(teamname, playername, playerage, player2pointers, player3pointers, playerfreethrows);
             players.put(playername, player);
             teamplayers.put(teamname, players);
             return true;
@@ -98,10 +99,10 @@ public class Data {
     }
 
     public  ArrayList<ArrayList<Object>> getteamlist(){
-        ArrayList<Object> values = new ArrayList<>();
         ArrayList<ArrayList<Object>> listitem = new ArrayList<>();
         for(String name: teams.keySet()) {
             Team team = teams.get(name);
+            ArrayList<Object> values = new ArrayList<>();
             values.add(team.getTeamName());
             values.add(team.getTeamWins());
             values.add(team.getTeamLosses());
@@ -115,15 +116,17 @@ public class Data {
     public  ArrayList<ArrayList<Object>> getplayerlist(String teamname){
         HashMap<String, Player> playerlist = teamplayers.get(teamname);
         ArrayList<ArrayList<Object>> teamplayerlist = new ArrayList<>();
-        if (teamplayers.containsKey(teamname)) {
+        if (DoesTeamNameExist(teamname) && playerlist!=null && !playerlist.isEmpty()) {
             for (String playername : playerlist.keySet()) {
                 Player player = playerlist.get(playername);
                 ArrayList<Object> listitem = new ArrayList<>();
+                listitem.add(player.getPlayerTeamName());
                 listitem.add(player.getPlayerName());
                 listitem.add(player.getPlayerAge());
                 listitem.add(player.getPlayerTwoPointers());
                 listitem.add(player.getPlayerThreePointers());
                 listitem.add(player.getPlayerFreeThrows());
+
                 teamplayerlist.add(listitem);
             }
         }

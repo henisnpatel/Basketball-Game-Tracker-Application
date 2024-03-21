@@ -7,14 +7,14 @@
 
 public class Player {
 
-    private final String player_name;
-    private final String team_name;
-    private final int player_age;
-    private final int player_2_pointers;
-    private final int player_3_pointers;
-    private final int player_free_throws;
+    protected final String player_name;
+    protected final String team_name;
+    protected final int player_age;
+    protected final int player_2_pointers;
+    protected final int player_3_pointers;
+    protected final int player_free_throws;
 
-    public Player(String player_name, String team_name, int player_age, int player_two_pointers, int player_three_pointers, int player_free_throws) {
+    public Player(String team_name, String player_name, int player_age, int player_two_pointers, int player_three_pointers, int player_free_throws) {
         this.player_name = player_name;
         this.team_name = team_name;
         this.player_age = player_age;
@@ -44,6 +44,10 @@ public class Player {
 
     public int calculatePlayerPoints() {
         return (2 * player_2_pointers) + (3 * player_3_pointers) + player_free_throws;
+    }
+    @Override
+    public String toString() {
+        return player_name;
     }
 
 
