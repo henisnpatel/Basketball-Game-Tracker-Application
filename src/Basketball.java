@@ -1,3 +1,11 @@
+
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: April 11, 2024
+ * Tutorial: 04
+ */
+
+
 /**
  * Parent class of the team and player classes
  */
@@ -12,12 +20,12 @@ public abstract class Basketball implements Comparable<Basketball> {
         return name;
     }
 
-    // Abstract method to be implemented by subclasses for custom comparison
+    //abstract method to be implemented by subclasses for custom comparison
     public abstract int getComparableValue();
 
     @Override
     public int compareTo(Basketball otherEntity) {
-        // Compare based on the custom comparison value
+        //compare based on the custom comparison value
         return Integer.compare(this.getComparableValue(), otherEntity.getComparableValue());
     }
 }

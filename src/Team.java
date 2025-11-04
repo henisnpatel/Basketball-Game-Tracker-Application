@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: March 21st, 2024
+ * Date: April 11, 2024
  * Tutorial: 04
  */
 
@@ -22,6 +22,7 @@ public class Team extends Basketball{
         this.team_losses = team_losses;
         this.playerlist = new ArrayList<>();
     }
+    //getters and setters
     public int getTeamTies() {//getters
         return team_ties;
     }
@@ -32,6 +33,7 @@ public class Team extends Basketball{
         return team_losses;
     }
 
+    //calculates the win percentage
     public double calculateWinPercentage() {//methods
         int totalGames = team_ties + team_wins + team_losses;
         if (totalGames == 0) {
@@ -39,7 +41,7 @@ public class Team extends Basketball{
         }
         return (double) team_wins / totalGames;
     }
-
+    //calculates total points
     public int calculateTotalPoints() {
         int totalPoints = 0;
         for (Player player : playerlist) {
@@ -48,15 +50,18 @@ public class Team extends Basketball{
         return totalPoints;
     }
 
+    //playerlist for adding players and used somewhere else
     public void addPlayer(Player player) {
         playerlist.add(player);
     }
 
+    //comparable
     @Override
     public int getComparableValue() {
-        // Compare teams based on their win percentage
+        //compare teams based on their win percentage
         return (int) (calculateWinPercentage() * 100);
     }
+    //overrides to string
     @Override
     public String toString() {//overriding the tostring
         return name;

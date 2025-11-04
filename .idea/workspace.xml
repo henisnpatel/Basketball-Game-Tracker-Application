@@ -4,10 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="testing">
+    <list default="true" id="e51a4563-47b4-4566-8198-db8ce6719ce8" name="Changes" comment="finished">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20,_11_56 p_m__[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20,_11_56 p_m__[Changes_by_gurwinder]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20,_3_53_p_m__[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20,_3_58 p_m__[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__11_56p_m___Changes_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__11_56p_m___Changes_by_gurwinder_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__3_53_p_m___Changes_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2024-03-20__3_58p_m___Changes_1.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Basketball.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Basketball.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Fileloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Fileloader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Filesaver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Filesaver.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Team.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Team.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TeampointsComparator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TeampointsComparator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Test.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/DataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DataTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,12 +59,12 @@
     }
   }
 }</component>
-  <component name="GitLabMergeRequestsSettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;first&quot;: &quot;https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git&quot;,
-    &quot;second&quot;: &quot;498d1e1b-b70c-4b0e-a33a-662bf02a088b&quot;
+  <component name="GitLabMergeRequestsSettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "first": "https://csgit.ucalgary.ca/henis.patel/cpsc233groupproject.git",
+    "second": "b9854853-caf2-4595-8ee5-19d5fb853b85"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
 }</component>
@@ -58,46 +76,48 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;JUnit.DataTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.reset.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.store2teamdata.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DataTest.storeplayerinteam.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.DoesPlayerExist.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.RemoveNonExistentPlayerFromTeam1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.RemovePlayerFromTeam1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.Removeplayer2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.StoreAlreadyExistingPlayerInTeam1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.StoreNewPlayerInTeam1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dataTest.storeplayerinteam.executor&quot;: &quot;Run&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;create.test.in.the.same.root&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233GroupProject/src/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.gitlab.GitLabSettingsConfigurable&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.DataTest.executor": "Run",
+    "JUnit.DataTest.reset.executor": "Run",
+    "JUnit.DataTest.store2teamdata.executor": "Run",
+    "JUnit.DataTest.storeplayerinteam.executor": "Run",
+    "JUnit.Test.executor": "Run",
+    "JUnit.dataTest.DoesPlayerExist.executor": "Run",
+    "JUnit.dataTest.RemoveNonExistentPlayerFromTeam1.executor": "Run",
+    "JUnit.dataTest.RemovePlayerFromTeam1.executor": "Run",
+    "JUnit.dataTest.Removeplayer2.executor": "Run",
+    "JUnit.dataTest.StoreAlreadyExistingPlayerInTeam1.executor": "Run",
+    "JUnit.dataTest.StoreNewPlayerInTeam1.executor": "Run",
+    "JUnit.dataTest.executor": "Run",
+    "JUnit.dataTest.storeplayerinteam.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "create.test.in.the.same.root": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233Demo3",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/henis/OneDrive/Desktop/cpsc233/CPSC233GroupProject/src/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.uml",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -176,11 +196,11 @@
     </configuration>
     <list>
       <item itemvalue="Application.Main" />
+      <item itemvalue="JUnit.DataTest.reset" />
       <item itemvalue="JUnit.DataTest.storeplayerinteam" />
       <item itemvalue="JUnit.dataTest.DoesPlayerExist" />
       <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
       <item itemvalue="JUnit.dataTest.Removeplayer2" />
-      <item itemvalue="JUnit.DataTest.reset" />
     </list>
     <recent_temporary>
       <list>
@@ -191,13 +211,6 @@
         <item itemvalue="JUnit.dataTest.RemoveNonExistentPlayerFromTeam1" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -244,15 +257,24 @@
       <workItem from="1711010966279" duration="170000" />
       <workItem from="1711033003217" duration="2000000" />
       <workItem from="1711040439231" duration="22000" />
-      <workItem from="1711040476032" duration="1309000" />
-    </task>
-    <task id="LOCAL-00002" summary="created all the files">
-      <option name="closed" value="true" />
-      <created>1708391478146</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1708391478146</updated>
+      <workItem from="1711040476032" duration="2665000" />
+      <workItem from="1711054204069" duration="527000" />
+      <workItem from="1711135662435" duration="257000" />
+      <workItem from="1711136073940" duration="151000" />
+      <workItem from="1711645465531" duration="419000" />
+      <workItem from="1711762407128" duration="604000" />
+      <workItem from="1712253111163" duration="651000" />
+      <workItem from="1712633367820" duration="919000" />
+      <workItem from="1712960974025" duration="3566000" />
+      <workItem from="1713233622242" duration="568000" />
+      <workItem from="1718841738712" duration="499000" />
+      <workItem from="1719097982225" duration="333000" />
+      <workItem from="1722616154710" duration="241000" />
+      <workItem from="1723164666170" duration="270000" />
+      <workItem from="1724814671080" duration="2000" />
+      <workItem from="1724895520165" duration="130000" />
+      <workItem from="1728323863015" duration="33000" />
+      <workItem from="1742237757842" duration="155000" />
     </task>
     <task id="LOCAL-00003" summary="started the menu option function">
       <option name="closed" value="true" />
@@ -638,7 +660,15 @@
       <option name="project" value="LOCAL" />
       <updated>1711040658186</updated>
     </task>
-    <option name="localTasksCounter" value="51" />
+    <task id="LOCAL-00051" summary="finished">
+      <option name="closed" value="true" />
+      <created>1711042015750</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1711042015750</updated>
+    </task>
+    <option name="localTasksCounter" value="52" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -656,7 +686,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Updated test file" />
     <MESSAGE value="added comments with group" />
     <MESSAGE value="added functions to the data class with group" />
     <MESSAGE value="updated functions and testing" />
@@ -681,6 +710,11 @@
     <MESSAGE value="minor updates" />
     <MESSAGE value="error checking" />
     <MESSAGE value="testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="testing" />
+    <MESSAGE value="finished" />
+    <option name="LAST_COMMIT_MESSAGE" value="finished" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: March 21st, 2024
+ * Date: April 11, 2024
  * Tutorial: 04
  */
 
@@ -139,6 +139,9 @@ public class Menu {
         System.out.println("Thanks for using this menu program.");
     }
 
+    /**
+     * saves the current menu status to a file
+     */
     private static void save() {
         String filename;
         File file;
@@ -156,7 +159,9 @@ public class Menu {
         }
     }
 
-
+    /**
+     * loads the existing data from a data.csv file
+     */
     private static void load() {
         String filename;
         File file;
@@ -170,6 +175,10 @@ public class Menu {
         load(file);
     }
 
+    /**
+     * this basically does the reading of the data file and loads the data and tells whether successful or not
+     * @param file gets the file that will be used for loading data
+     */
     private static void load(File file){
         Data data = Fileloader.load(file);
         if(data == null){
@@ -451,4 +460,3 @@ public class Menu {
         System.out.println("\n");
     }
 }
-//adding some comments too n

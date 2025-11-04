@@ -5,11 +5,15 @@ import java.util.List;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: March 21st, 2024
+ * Date: April 11, 2024
  * Tutorial: 04
  */
 
 public class Data {
+
+    /**
+     * Resets the league data by clearing the teams and teamplayers hashmaps.
+     */
 
     public void reset(){
         teamplayers.clear();
@@ -19,23 +23,50 @@ public class Data {
     public final HashMap<String, HashMap<String, Player>> teamplayers;//was made public because it is accessed in other .class files
     public final HashMap<String, Team> teams;//same with this one
 
+    /**
+     * Constructor for new Data object which initializes the teamplayers and teams HashMaps.
+     */
+
     public Data(){
         teamplayers = new HashMap<>();//this is the basis of the data class
         teams = new HashMap<>();//initializing
     }
 
-//just n
+    /**
+     * Retrieves all teams in the league.
+     * @return HashMap of all the teams.
+     */
+
     public HashMap<String, Team> getallteams(){
         return teams;//returns the team hashmap
     }
+
+    /**
+     * Retrieves all players grouped into their teams.
+     * @return A HashMap of players grouped by team.
+     */
 
     public HashMap<String, HashMap<String, Player>> getteamplayers(){
         return teamplayers;//returns the player hashmap
     }
 
+    /**
+     * Checks if the league has any teams stored.
+     * @return true if there are no teams in teams Hashmap, otherwise false.
+     */
+
     public boolean isteamsempty() {
         return teams.isEmpty();//checks if its empty
     }
+
+    /**
+     * Stores a new team in the league only if the team name does not already exist, otherwise nothing is stored.
+     * @param teamname Name of the team.
+     * @param teamties Number of ties for the team.
+     * @param teamwins Number of wins for the team.
+     * @param teamlosses Number of losses for the team.
+     * @return true if the team was successfully added teams hashmap, otherwise false.
+     */
 
     public boolean storeteamdata(String teamname, int teamties, int teamwins, int teamlosses) {
         if (!DoesTeamNameExist(teamname)) {//if the team does not already exist
@@ -46,9 +77,27 @@ public class Data {
         return false;//if its unsuccessful return false
     }
 
+    /**
+     * Checks if a team exists in the league.
+     * @param teamname The name of the team to check.
+     * @return true if the team exists in teams hashmap, otherwise false.
+     */
+
     public  boolean DoesTeamNameExist(String teamname) {
         return (teams.containsKey(teamname));//checks in the hashmap if the teamname exists
     }
+
+    /**
+     * Stores a player under a specific team only if the team exists and the player doesn't already exist in that team, otherwise nothing
+     * is stored.
+     * @param teamname The name of the team.
+     * @param playername The name of the player.
+     * @param playerage The age of the player.
+     * @param player2pointers The number of 2-pointers scored by the player.
+     * @param player3pointers The number of 3-pointers scored by the player.
+     * @param playerfreethrows The number of free throws scored by the player.
+     * @return true if the player was successfully added, otherwise false.
+     */
 
     public  boolean storeplayerinteam(String teamname, String playername, int playerage, int player2pointers, int player3pointers, int playerfreethrows) {
         HashMap<String, Player> players = teamplayers.get(teamname);//initialize
@@ -71,6 +120,12 @@ public class Data {
         }
     }
 
+    /**
+     * Checks if a player exists in any team within the league.
+     * @param playername The name of the player to check.
+     * @return true if the player exists under any team in teamplayers hashmap, false otherwise.
+     */
+
     public  boolean DoesPlayerExist(String playername) {
         for (String team : teamplayers.keySet()) {//for all teams
             for (String player : teamplayers.get(team).keySet()) {//for all players in that team
@@ -81,6 +136,13 @@ public class Data {
         }
         return false;//returns false if it does not exist
     }
+
+    /**
+     * Removes a player from a specific team. If the team or player does not exist, then nothing is executed.
+     * @param teamname The name of the team.
+     * @param playername The name of the player to be removed.
+     * @return true if the player was successfully removed from teamplayers hashmap, otherwise false.
+     */
 
     public  boolean removeplayer(String teamname, String playername) {
         if (teamplayers.containsKey(teamname)) {//if teamplayers has such team
@@ -96,6 +158,14 @@ public class Data {
         return false;
     }
 
+    /**
+     * Retrieves list of teams along with their respective stats.
+     * This method iterates over the (@code teams) hashmap, getting team name,
+     * ties, wins, and losses, and compiles this information into an ArrayList.
+     *
+     * @return An ArrayList containing ArrayLists of Objects with team statistics.
+     */
+
     public  ArrayList<ArrayList<Object>> getteamlist(){
         ArrayList<ArrayList<Object>> listitem = new ArrayList<>();//initializes it
         for(String name: teams.keySet()) {//for all teams in the teams hashmap
@@ -110,6 +180,12 @@ public class Data {
         }
         return listitem;//return this array
     }
+
+    /**
+     * Retrieves a list of all players from a specific team along with their statistics.
+     * @param teamname The name of the team.
+     * @return An ArrayList containing ArrayLists of Objects with player statistics for the specified team.
+     */
 
     public  ArrayList<ArrayList<Object>> getplayerlist(String teamname){
         HashMap<String, Player> playerlist = teamplayers.get(teamname);//initializing the player list
@@ -131,6 +207,10 @@ public class Data {
         return teamplayerlist;//returns the array list
     }
 
+    /**
+     * Calculates and returns a list of teams sorted based off their win percentage in ascending order.
+     * @return An ArrayList containing ArrayLists of Objects with team names, win counts, total games, and win percentages.
+     */
 
     public ArrayList<ArrayList<Object>> getwinpercentlist() {
         List<Team> sortedTeams = new ArrayList<>(teams.values());//initializes it
@@ -155,6 +235,12 @@ public class Data {
         return winpercentlist;//returns the array list
     }
 
+    /**
+     * Gets total points of each of teams and returns a list of the teams
+     * sorted based of their total points in ascending order
+     *
+     * @return An ArrayList containing ArrayLists of Objects with the rank, team name, and total points scored.
+     */
 
     public  ArrayList<ArrayList<Object>> gethighestscoringteam(){
         HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();//initializes the hashmap
@@ -191,56 +277,70 @@ public class Data {
         return highestscoringteamlist;
     }
 
+    /**
+     * Retrieves a list of players sorted by their scoring points in descending order.
+     * This method iterates through all players in all teams, calculates their total scoring points,
+     * and ranks them from the highest scorer to the lowest. Each player's name along with their total
+     * points and rank is then compiled into an ArrayList. The method handles players with the same
+     * scoring points by grouping them under the same rank.
+     *
+     * @return (@code ArrayList<ArrayList<Object>>) where each inner ArrayList contains the rank of
+     *         the player's name, and their total points. The list is ordered from the highest scoring player to the lowest.
+     */
 
     public  ArrayList<ArrayList<Object>> getmostscoringplayers(){
-        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>();
+        HashMap<Integer, ArrayList<String>> ReversePlayerMap = new HashMap<>(); // Map to store players against their total points for reverse lookup
+        // Iterate through all teams and their players to calculate and map points to players
         for (HashMap<String, Player> playerMap : teamplayers.values()){
             for (Player player : playerMap.values()){
-                int points = player.calculatePlayerPoints();
-
+                int points = player.calculatePlayerPoints(); // Calculate player points
+                // Retrieve or initialize the player list associated with the points
                 ArrayList<String> playerList;
                 if (ReversePlayerMap.containsKey(points)){
                     playerList = ReversePlayerMap.get(points);
                 } else {
                     playerList = new ArrayList<>();
                 }
-                playerList.add(player.getName());
-                ReversePlayerMap.put(points, playerList);
+                playerList.add(player.getName()); // Add player name to the list
+                ReversePlayerMap.put(points, playerList); // Map points to updated player list
             }
         }
-
+        // Sort the keys (points) in ascending order for ranking
         List<Integer> sortedKeys = new ArrayList<>(ReversePlayerMap.keySet());
-        sortedKeys.sort(Integer::compareTo);
+        sortedKeys.sort(Integer::compareTo);// Prepare the final list for output
 
         ArrayList<ArrayList<Object>> mostscoringplayerlist = new ArrayList<>();
 
-        for (int rank = (sortedKeys.size()); rank > 0; rank--){
-            Integer totalpoints = sortedKeys.get(rank - 1);
-            for (String player : ReversePlayerMap.get(totalpoints)){
+        for (int rank = (sortedKeys.size()); rank > 0; rank--){ //Iterate through sorted keys in reverse to rank players from highest to lowest points
+            Integer totalpoints = sortedKeys.get(rank - 1); // Get total points
+            for (String player : ReversePlayerMap.get(totalpoints)){ // Iterate through players with those points
 
-                ArrayList<Object> listitem = new ArrayList<>();
-                listitem.add((sortedKeys.size()+1) - rank);
-                listitem.add(player);
-                listitem.add(totalpoints);
+                ArrayList<Object> listitem = new ArrayList<>(); // Prepare list item
+                listitem.add((sortedKeys.size()+1) - rank); // Calculate and add rank
+                listitem.add(player); // Add player name
+                listitem.add(totalpoints); // Add total points
 
-                mostscoringplayerlist.add(listitem);
+                mostscoringplayerlist.add(listitem); // Add to the final list
             }
         }
 
-        return mostscoringplayerlist;
+        return mostscoringplayerlist; // Return the ranked list of players
     }
 
+    /**
+     * Groups players by their age and sorts them into a list based off their ages in ascending order .
+     * @return An ArrayList containing ArrayLists of Objects with the player's rank, name, and age.
+     */
     public ArrayList<ArrayList<Object>> getplayeragecategory() {
-        HashMap<Integer, ArrayList<Player>> playerAgeMap = new HashMap<>();
-
-        // Populate the playerAgeMap
+        HashMap<Integer, ArrayList<Player>> playerAgeMap = new HashMap<>(); //create map to group players by age
+        // for loops Populate the playerAgeMap
         for (HashMap<String, Player> playerMap : teamplayers.values()) {
             for (Player player : playerMap.values()) {
-                int age = player.getPlayerAge();
-                if (!playerAgeMap.containsKey(age)) {
-                    playerAgeMap.put(age, new ArrayList<>());
+                int age = player.getPlayerAge();//stores current players age
+                if (!playerAgeMap.containsKey(age)) {//checks if playerAgeMap hashmap does not already contain age group
+                    playerAgeMap.put(age, new ArrayList<>());//adds a new age group to playerAgeMap
                 }
-                playerAgeMap.get(age).add(player);
+                playerAgeMap.get(age).add(player);//put player in the playerAgeMap Hashmap with age as their key
             }
         }
 
@@ -250,40 +350,57 @@ public class Data {
 
         // Construct the result list
         ArrayList<ArrayList<Object>> playeragecategorylist = new ArrayList<>();
-        int rank = 1;
+        int rank = 1; //initializing rank starting at 1
+        // Loop through each age group, ordered from youngest to oldest.
         for (int age : sortedAges) {
-            ArrayList<Player> players = playerAgeMap.get(age);
+            ArrayList<Player> players = playerAgeMap.get(age); //getting list of players for current age group
+            //Looping through players in age group and adding their details
             for (Player player : players) {
-                ArrayList<Object> listitem = new ArrayList<>();
-                listitem.add(rank++);
-                listitem.add(player.getName());
-                listitem.add(player.getPlayerAge());
-                playeragecategorylist.add(listitem);
+                ArrayList<Object> listitem = new ArrayList<>(); //created new list for details of the players
+                listitem.add(rank++); //adding rank and incrementing rank by 1 for next player
+                listitem.add(player.getName()); //adding player's name
+                listitem.add(player.getPlayerAge()); //adding player's age
+                playeragecategorylist.add(listitem); //adding the list with players details list to overall statistics list
             }
         }
-        return playeragecategorylist;
+        return playeragecategorylist; //return ordered 2D list of players with their details in the inner lists in ascending order based off age
     }
 
+    /**
+     * Calculates and returns summary of key stats across entire league.
+     * This method aggregates data from all teams and players within league, getting totals for
+     * number of teams, players, wins, losses, ties, and points scored.
+     *
+     * @return (@code ArrayList<Object>) containing total number of teams, players, wins,
+     *         losses, ties, and points scored across the league
+     *         - The total number of teams (Integer)
+     *         - The total number of players (Integer)
+     *         - The total number of wins (Integer)
+     *         - The total number of losses (Integer)
+     *         - The total number of ties (Integer)
+     *         - The total number of points scored by all players (Integer)
+     */
+
     public  ArrayList<Object> getsumofallstatsoftheleague(){
-        int points = 0;
-        int numofteams = teams.size();
-        int numofplayers = 0;
-        int numofwins = 0;
-        int numofties = 0;
-        int numofloss = 0;
-        for (Team team : teams.values()){
+        int points = 0; // Total points scored by all players
+        int numofteams = teams.size(); // Total number of teams
+        int numofplayers = 0; // Total number of players
+        int numofwins = 0; // Total wins across all teams
+        int numofties = 0; // Total ties across all teams
+        int numofloss = 0; // Total losses across all teams
+        for (Team team : teams.values()){ // Iterate through all teams to get their wins, ties, and losses
             numofwins += team.getTeamWins();
             numofties += team.getTeamTies();
             numofloss += team.getTeamLosses();
         }
-        for (HashMap<String, Player> playerMap : teamplayers.values()) {
+        for (HashMap<String, Player> playerMap : teamplayers.values()) {// Iterate through all players to count players and get points
             numofplayers += playerMap.size();
             for (Player player : playerMap.values()) {
                 points += player.calculatePlayerPoints();
             }
         }
 
-        ArrayList<Object> leaguesummary = new ArrayList<>();
+        ArrayList<Object> leaguesummary = new ArrayList<>(); // Compile the league summary stats into an ArrayList
         leaguesummary.add(numofteams);
         leaguesummary.add(numofplayers);
         leaguesummary.add(numofwins);
@@ -291,8 +408,7 @@ public class Data {
         leaguesummary.add(numofties);
         leaguesummary.add(points);
 
-        return leaguesummary;
+        return leaguesummary;// Return the league summary statistics
     }
-
 }
 

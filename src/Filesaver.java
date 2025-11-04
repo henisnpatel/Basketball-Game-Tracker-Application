@@ -3,13 +3,18 @@ import java.util.HashMap;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: March 21st, 2024
+ * Date: April 11, 2024
  * Tutorial: 04
  */
 
 public class Filesaver{
 
     /**
+     * Saves the current state of the data to a specified file.
+     * This method writes a list of all teams and all players to the file,
+     * using csv format. Teams are listed with a header "Teams",
+     * with their name, ties, wins, and losses, separated by commas. After, "Players"
+     * header is written, and then each player's details are listed, also separated by commas.
      *
      * @param file retrieves the file from the user to be used in saving new data to that file
      * @param data gets the data object from the data class to be used in getting all the team and player object data

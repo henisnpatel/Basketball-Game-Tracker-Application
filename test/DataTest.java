@@ -6,7 +6,11 @@ import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: April 11, 2024
+ * Tutorial: 04
+ */
 
 class DataTest {
     static final String teamname1 = "Tigerclaws";
@@ -29,14 +33,12 @@ class DataTest {
     static final int player1_2pointers = 12;
     static final int player1_3pointers = 5;
     static final int player1_freethrow = 6;
-    static final int player1_ballposession = 30;
 
     static final String player2_name = "Bob";
     static final int player2_age = 26;
     static final int player2_2pointers = 10;
     static final int player2_3pointers = 7;
     static final int player2_freethrows = 5;
-    static final int player2_ballposession = 23;
 
     private static Data data;
 

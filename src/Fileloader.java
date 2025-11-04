@@ -3,15 +3,22 @@ import java.util.Scanner;
 
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: March 21st, 2024
+ * Date: April 11, 2024
  * Tutorial: 04
  */
 
-/**
- * used in loading the data from the file basically reading the data stored in the file
- */
-public class Fileloader {
 
+public class Fileloader {
+    /**
+     * Loads team and player data from specified file into a (@code Data) object.
+     * Each team entry is on a separate line and consist of the team name, number of ties, wins, and losses,
+     * separated by commas. The players section follows a similar format, with each player's information including
+     * team name, player name, age, number of two-pointers, three-pointers, and free throws.
+     *
+     * @param file The file from which to load the data.
+     * @return A new  object with the team and player data extracted from the file.
+     *
+     */
     public static Data load(File file) {
         Data data = new Data();//new instance of object
 

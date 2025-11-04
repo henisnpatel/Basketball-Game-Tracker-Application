@@ -6,9 +6,13 @@ import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
+ * Date: April 11, 2024
+ * Tutorial: 04
+ */
 
-
-class DataTest {
+class Test {
     static final String teamname1 = "Tigerclaws";
     static final int teamties1 = 3;
     static final int teamwins1 = 3;

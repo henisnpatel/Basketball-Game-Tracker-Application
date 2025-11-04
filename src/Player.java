@@ -1,7 +1,6 @@
-
 /**
  * Name: Henis Patel, Jashan Bhinder, Rehan Ahmed
- * Date: March 21st, 2024
+ * Date: April 11, 2024
  * Tutorial: 04
  */
 
@@ -17,6 +16,7 @@ public class Player extends Basketball{
     protected final int player_3_pointers;
     protected final int player_free_throws;
 
+    //constructor
     public Player(String team_name, String player_name, int player_age, int player_two_pointers, int player_three_pointers, int player_free_throws) {//constructor
         super(player_name);
         this.team_name = team_name;
@@ -27,6 +27,7 @@ public class Player extends Basketball{
 
     }
 
+    //getters and setters
     public String getPlayerTeamName(){//getters
         return team_name;
     }
@@ -47,11 +48,13 @@ public class Player extends Basketball{
         return (2 * player_2_pointers) + (3 * player_3_pointers) + player_free_throws;
     }
 
+    //comparable
     @Override
     public int getComparableValue() {
-        // Compare players based on their age
+        //compare players based on their age
         return player_age;
     }
+    //tostring
     @Override
     public String toString() {//override the tostring
         return name;
